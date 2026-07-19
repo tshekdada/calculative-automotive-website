@@ -1,0 +1,70 @@
+import { z } from 'zod'
+
+import type { SiteSettings } from '../../domain/site-settings'
+
+const optionalString = z
+  .string()
+  .nullish()
+  .transform((value) => value ?? undefined)
+
+const settingsDocumentSchema = z.object({
+  businessName: optionalString,
+  phone: optionalString,
+  whatsappNumber: optionalString,
+  email: optionalString,
+  addressLines: z
+    .array(z.string())
+    .nullish()
+    .transform((value) => value ?? []),
+  openingHours: optionalString,
+  appointmentNotice: optionalString,
+  socialLinks: z
+    .object({ facebook: optionalString, linkedin: optionalString })
+    .nullish()
+    .transform(
+      (value): { facebook?: string; linkedin?: string } => value ?? {},
+    ),
+  organisationLegalName: optionalString,
+  vatNumber: optionalString,
+  companyRegNumber: optionalString,
+  footerText: optionalString,
+})
+
+function toWhatsAppHref(number: string | undefined): string | undefined {
+  if (!number) {
+    return undefined
+  }
+
+  // "+44 (0) 7827 342 388" → 447827342388: drop the domestic "(0)" then all
+  // remaining non-digits.
+  const digits = number.replace(/\(0\)/g, '').replace(/\D/g, '')
+
+  return digits ? `https://wa.me/${digits}` : undefined
+}
+
+export function parseSiteSettingsDocument(data: unknown): SiteSettings | null {
+  if (data === null || data === undefined) {
+    return null
+  }
+
+  const document = settingsDocumentSchema.parse(data)
+
+  return {
+    businessName: document.businessName,
+    phone: document.phone,
+    whatsappNumber: document.whatsappNumber,
+    whatsappHref: toWhatsAppHref(document.whatsappNumber),
+    email: document.email,
+    addressLines: document.addressLines,
+    openingHours: document.openingHours,
+    appointmentNotice: document.appointmentNotice,
+    socialLinks: {
+      facebook: document.socialLinks.facebook,
+      linkedin: document.socialLinks.linkedin,
+    },
+    organisationLegalName: document.organisationLegalName,
+    vatNumber: document.vatNumber,
+    companyRegNumber: document.companyRegNumber,
+    footerText: document.footerText,
+  }
+}

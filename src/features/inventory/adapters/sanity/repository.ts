@@ -38,6 +38,7 @@ const vehicleProjection = `{
   priceOnApplication,
   priceQualifier,
   shortDescription,
+  description,
   features,
   "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },
   videoUrl,
@@ -45,7 +46,9 @@ const vehicleProjection = `{
   ukDeliveryAvailable,
   shippingQuoteAvailable,
   featured,
-  publishedAt
+  publishedAt,
+  seoTitle,
+  seoDescription
 }`
 
 export const listVehiclesQuery = defineQuery(

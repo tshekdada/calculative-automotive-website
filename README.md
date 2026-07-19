@@ -3,9 +3,8 @@
 Production foundation for JFXM Exports' commercial vehicle marketplace.
 
 The repository contains the architecture, development tooling, quality gates,
-the Sanity content model with an embedded Studio at `/studio`, and the
-read-only inventory domain. Public pages beyond a placeholder homepage are not
-implemented yet.
+the Sanity content model with an embedded Studio at `/studio`, and public
+server-rendered vehicle catalogue and detail routes.
 
 ## Prerequisites
 
@@ -20,9 +19,9 @@ npm ci
 npm run dev
 ```
 
-The development server serves the placeholder homepage at `/` and the content
-Studio at `/studio` (sign in with the project's Sanity account). Use the
-quality commands below to verify changes.
+The development server serves the catalogue at `/used-trucks-for-sale`,
+individual vehicles at `/used-trucks-for-sale/[slug]`, and the content Studio
+at `/studio` (sign in with the project's Sanity account).
 
 ```bash
 npm run check
@@ -47,7 +46,7 @@ adapter is implemented.
 
 ```text
 src/
-  app/          Route composition only (placeholder homepage, /studio)
+  app/          Route composition, catalogue, vehicle details, and /studio
   components/   Reusable presentation components
   features/     Domain modules (inventory, enquiries, sellers)
   lib/          Framework-independent shared utilities and service ports
@@ -61,6 +60,9 @@ docs/           Architecture, operations, standards, and decisions
 
 Start with [docs/architecture.md](docs/architecture.md), then read
 [CONTRIBUTING.md](CONTRIBUTING.md) before making changes.
+
+Catalogue operations are documented in [docs/cms-guide.md](docs/cms-guide.md)
+and automated coverage in [docs/testing.md](docs/testing.md).
 
 ## Delivery
 

@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest'
+
+import { parseSiteSettingsDocument } from './map-settings'
+
+describe('parseSiteSettingsDocument', () => {
+  it('maps a full settings document', () => {
+    const settings = parseSiteSettingsDocument({
+      businessName: 'JFXM Exports',
+      phone: '+44 (0) 1530 589 033',
+      whatsappNumber: '+44 7827 342 388',
+      email: 'info@example.com',
+      addressLines: ['Ashby De La Zouch', 'Leicestershire, England'],
+      openingHours: 'Mon–Sat 9.00–17.00, Sunday closed',
+      appointmentNotice: 'Viewing strictly by appointment only',
+      socialLinks: { facebook: 'https://facebook.com/x', linkedin: null },
+      organisationLegalName: 'JFXM Exports Ltd',
+      vatNumber: '980 6442 04',
+      companyRegNumber: '7053726',
+      footerText: 'Global suppliers of used commercial vehicles.',
+    })
+
+    expect(settings?.businessName).toBe('JFXM Exports')
+    expect(settings?.addressLines).toEqual([
+      'Ashby De La Zouch',
+      'Leicestershire, England',
+    ])
+    expect(settings?.socialLinks.facebook).toBe('https://facebook.com/x')
+    expect(settings?.socialLinks.linkedin).toBeUndefined()
+  })
+
+  it('tolerates a sparse document', () => {
+    const settings = parseSiteSettingsDocument({ businessName: 'JFXM Exports' })
+
+    expect(settings?.phone).toBeUndefined()
+    expect(settings?.addressLines).toEqual([])
+    expect(settings?.socialLinks).toEqual({})
+  })
+
+  it('returns null when the document is missing', () => {
+    expect(parseSiteSettingsDocument(null)).toBeNull()
+    expect(parseSiteSettingsDocument(undefined)).toBeNull()
+  })
+
+  it('builds a wa.me link from the WhatsApp number', () => {
+    const settings = parseSiteSettingsDocument({
+      whatsappNumber: '+44 (0) 7827 342 388',
+    })
+
+    expect(settings?.whatsappHref).toBe('https://wa.me/447827342388')
+  })
+})

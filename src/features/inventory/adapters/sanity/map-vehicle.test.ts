@@ -124,10 +124,35 @@ describe('parseVehicleDocument', () => {
     ).toThrow()
   })
 
-  it('rejects a vehicle without images', () => {
-    expect(() =>
-      parseVehicleDocument({ ...validDocument, images: [] }),
-    ).toThrow()
+  it('accepts a legacy vehicle without images for the public fallback', () => {
+    expect(
+      parseVehicleDocument({ ...validDocument, images: [] }).images,
+    ).toEqual([])
+  })
+
+  it('provides a project-owned image for a known development fixture', () => {
+    const vehicle = parseVehicleDocument({
+      ...validDocument,
+      stockNumber: '3001',
+      images: [],
+    })
+
+    expect(vehicle.images).toEqual([
+      expect.objectContaining({
+        url: '/images/vehicles/3001-volvo-fh-500.jpg',
+      }),
+    ])
+  })
+
+  it('limits legacy CMS image arrays to seven items', () => {
+    const images = Array.from({ length: 8 }, (_, index) => ({
+      url: `https://cdn.sanity.io/images/x/y/${index}.jpg`,
+      alt: `Vehicle view ${index + 1}`,
+    }))
+
+    expect(
+      parseVehicleDocument({ ...validDocument, images }).images,
+    ).toHaveLength(7)
   })
 
   it('rejects a negative mileage', () => {

@@ -39,18 +39,73 @@ const vehicleDocumentSchema = z.object({
   priceOnApplication: z.boolean().default(false),
   priceQualifier: z.enum(['exportVatFree', 'plusVat', 'none']).default('none'),
   shortDescription: z.string().optional(),
+  description: z
+    .array(
+      z.object({
+        _key: z.string().optional(),
+        _type: z.literal('block'),
+        style: z.string().optional(),
+        children: z
+          .array(
+            z.object({
+              _key: z.string().optional(),
+              text: z.string().optional(),
+            }),
+          )
+          .optional(),
+      }),
+    )
+    .default([]),
   features: z.array(z.string()).default([]),
-  images: z.array(z.object({ url: z.url(), alt: z.string() })).min(1),
+  images: z.array(z.object({ url: z.url(), alt: z.string() })).default([]),
   videoUrl: z.url().optional(),
   exportAvailable: z.boolean().optional(),
   ukDeliveryAvailable: z.boolean().optional(),
   shippingQuoteAvailable: z.boolean().optional(),
   featured: z.boolean().default(false),
   publishedAt: z.string().optional(),
+  seoTitle: z.string().optional(),
+  seoDescription: z.string().optional(),
 })
 
+const fixtureImages: Readonly<
+  Record<string, { readonly url: string; readonly alt: string }>
+> = {
+  '3001': {
+    url: '/images/vehicles/3001-volvo-fh-500.jpg',
+    alt: 'White Volvo FH 500 tractor unit, front three-quarter view',
+  },
+  '3002': {
+    url: '/images/vehicles/3002-daf-cf-450.jpg',
+    alt: 'Blue DAF CF 450 rigid box truck, front three-quarter view',
+  },
+  '3003': {
+    url: '/images/vehicles/3003-scania-p410.jpg',
+    alt: 'Red Scania P410 tipper truck, front three-quarter view',
+  },
+  '3004': {
+    url: '/images/vehicles/3004-mercedes-arocs.jpg',
+    alt: 'Silver Mercedes-Benz Arocs rigid truck, front three-quarter view',
+  },
+  '3005': {
+    url: '/images/vehicles/3005-man-tgx.jpg',
+    alt: 'Blue MAN TGX tractor unit, front three-quarter view',
+  },
+  '3006': {
+    url: '/images/vehicles/3006-volvo-fmx.jpg',
+    alt: 'Yellow Volvo FMX tipper truck, front three-quarter view',
+  },
+}
+
 export function parseVehicleDocument(data: unknown): Vehicle {
-  const document = vehicleDocumentSchema.parse(data)
+  const document = vehicleDocumentSchema.parse(withoutNulls(data))
+  const fixtureImage = fixtureImages[document.stockNumber]
+  const images =
+    document.images.length > 0
+      ? document.images.slice(0, 7)
+      : fixtureImage
+        ? [fixtureImage]
+        : []
 
   return {
     id: document._id,
@@ -83,13 +138,32 @@ export function parseVehicleDocument(data: unknown): Vehicle {
       qualifier: document.priceQualifier,
     },
     shortDescription: document.shortDescription,
+    description: document.description,
     features: document.features,
-    images: document.images,
+    images,
     videoUrl: document.videoUrl,
     exportAvailable: document.exportAvailable,
     ukDeliveryAvailable: document.ukDeliveryAvailable,
     shippingQuoteAvailable: document.shippingQuoteAvailable,
     featured: document.featured,
     publishedAt: document.publishedAt,
+    seoTitle: document.seoTitle,
+    seoDescription: document.seoDescription,
   }
+}
+
+function withoutNulls(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(withoutNulls)
+  }
+
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).flatMap(([key, entry]) =>
+        entry === null ? [] : [[key, withoutNulls(entry)]],
+      ),
+    )
+  }
+
+  return value
 }
