@@ -16,8 +16,8 @@ for local development; `.env.local` is git-ignored and must never be committed.
 | Variable                         | Scope  | Required | Used by                                          |
 | -------------------------------- | ------ | -------- | ------------------------------------------------ |
 | `NEXT_PUBLIC_APP_URL`            | Client | Yes      | Metadata base URL, canonical URLs                |
-| `SANITY_PROJECT_ID`              | Server | Later    | Sanity adapter (unused until implemented)        |
-| `SANITY_DATASET`                 | Server | Later    | Sanity adapter (unused until implemented)        |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID`  | Client | Yes      | Sanity client and embedded Studio                |
+| `NEXT_PUBLIC_SANITY_DATASET`     | Client | Yes      | Sanity client and embedded Studio                |
 | `SANITY_API_TOKEN`               | Server | Later    | Sanity preview/authenticated reads               |
 | `SANITY_WEBHOOK_SECRET`          | Server | Later    | CMS webhook signature verification               |
 | `RESEND_API_KEY`                 | Server | Later    | Resend email adapter (unused until implemented)  |

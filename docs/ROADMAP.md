@@ -29,7 +29,8 @@
 
 ## First vertical slices
 
-1. Read-only inventory repository and vehicle domain model
+1. ~~Read-only inventory repository and vehicle domain model~~ — done,
+   including Sanity schemas and the embedded Studio at `/studio`
 2. Inventory listing with SEO, filters, and pagination
 3. Vehicle detail with media and structured data
 4. Enquiry workflow with abuse controls and delivery audit

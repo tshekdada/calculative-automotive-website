@@ -46,3 +46,5 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_APP_URL: https://example.com
+          NEXT_PUBLIC_SANITY_PROJECT_ID: uuc9kdml
+          NEXT_PUBLIC_SANITY_DATASET: production

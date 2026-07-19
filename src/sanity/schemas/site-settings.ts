@@ -1,0 +1,190 @@
+import { defineField, defineType } from 'sanity'
+
+export const siteSettings = defineType({
+  name: 'siteSettings',
+  title: 'Site settings',
+  type: 'document',
+  groups: [
+    { name: 'contact', title: 'Contact', default: true },
+    { name: 'company', title: 'Company' },
+    { name: 'homepage', title: 'Homepage' },
+    { name: 'export', title: 'Export information' },
+    { name: 'operations', title: 'Operations' },
+  ],
+  fields: [
+    defineField({
+      name: 'phone',
+      title: 'Landline',
+      type: 'string',
+      group: 'contact',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'whatsappNumber',
+      title: 'Mobile / WhatsApp number',
+      type: 'string',
+      group: 'contact',
+      description:
+        'Used for wa.me links — official WhatsApp status is a pending client confirmation.',
+    }),
+    defineField({
+      name: 'email',
+      title: 'Email',
+      type: 'string',
+      group: 'contact',
+      validation: (rule) => rule.required().email(),
+    }),
+    defineField({
+      name: 'addressLines',
+      title: 'Address lines',
+      type: 'array',
+      of: [{ type: 'string' }],
+      group: 'contact',
+    }),
+    defineField({
+      name: 'openingHours',
+      title: 'Opening hours',
+      type: 'string',
+      group: 'contact',
+      description: 'e.g. "Mon–Sat 9.00–17.00, Sunday closed".',
+    }),
+    defineField({
+      name: 'appointmentNotice',
+      title: 'Appointment notice',
+      type: 'string',
+      group: 'contact',
+      description: 'e.g. "Viewing strictly by appointment only".',
+    }),
+    defineField({
+      name: 'socialLinks',
+      title: 'Social links',
+      type: 'object',
+      group: 'contact',
+      fields: [
+        defineField({ name: 'facebook', title: 'Facebook URL', type: 'url' }),
+        defineField({ name: 'linkedin', title: 'LinkedIn URL', type: 'url' }),
+      ],
+    }),
+    defineField({
+      name: 'organisationLegalName',
+      title: 'Legal entity name',
+      type: 'string',
+      group: 'company',
+      description: 'Registered company name for the footer and terms.',
+    }),
+    defineField({
+      name: 'vatNumber',
+      title: 'VAT number',
+      type: 'string',
+      group: 'company',
+    }),
+    defineField({
+      name: 'companyRegNumber',
+      title: 'Company registration number',
+      type: 'string',
+      group: 'company',
+    }),
+    defineField({
+      name: 'heroHeading',
+      title: 'Hero heading',
+      type: 'string',
+      group: 'homepage',
+    }),
+    defineField({
+      name: 'heroSubline',
+      title: 'Hero subline',
+      type: 'string',
+      group: 'homepage',
+    }),
+    defineField({
+      name: 'heroImage',
+      title: 'Hero image',
+      type: 'image',
+      group: 'homepage',
+      options: { hotspot: true },
+      fields: [
+        defineField({ name: 'alt', title: 'Alternative text', type: 'string' }),
+      ],
+    }),
+    defineField({
+      name: 'homepageServices',
+      title: 'Homepage services',
+      type: 'array',
+      group: 'homepage',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Title',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'description',
+              title: 'Description',
+              type: 'text',
+              rows: 2,
+            }),
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: 'exportInformation',
+      title: 'Export information block',
+      type: 'array',
+      of: [{ type: 'block' }],
+      group: 'export',
+      description: 'Shared on every vehicle detail page.',
+    }),
+    defineField({
+      name: 'exportSteps',
+      title: 'Export steps',
+      type: 'array',
+      group: 'export',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Title',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'description',
+              title: 'Description',
+              type: 'text',
+              rows: 2,
+            }),
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: 'enquiryAutoReply',
+      title: 'Enquiry auto-reply copy',
+      type: 'text',
+      rows: 4,
+      group: 'operations',
+      description: 'Pending client confirmation before launch.',
+    }),
+    defineField({
+      name: 'soldRetentionDays',
+      title: 'Sold retention (days)',
+      type: 'number',
+      group: 'operations',
+      description:
+        'How long sold vehicles stay behind the "recently sold" toggle. Recommend 60–90 — pending client confirmation.',
+      validation: (rule) => rule.integer().min(0),
+    }),
+  ],
+  preview: {
+    prepare() {
+      return { title: 'Site settings' }
+    },
+  },
+})

@@ -1,0 +1,291 @@
+import { defineField, defineType } from 'sanity'
+
+const currentYear = new Date().getFullYear()
+
+export const vehicle = defineType({
+  name: 'vehicle',
+  title: 'Vehicle',
+  type: 'document',
+  groups: [
+    { name: 'identity', title: 'Identity', default: true },
+    { name: 'specification', title: 'Specification' },
+    { name: 'pricing', title: 'Pricing' },
+    { name: 'media', title: 'Media' },
+    { name: 'editorial', title: 'Editorial' },
+  ],
+  fields: [
+    defineField({
+      name: 'title',
+      title: 'Title',
+      type: 'string',
+      group: 'identity',
+      description: 'Editorial display title, e.g. "Scania P410 8x4 Tipper".',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      group: 'identity',
+      description:
+        'Immutable after publish — never change it once the vehicle is live. Convention: make-model-bodytype-stocknumber.',
+      options: {
+        source: (document) =>
+          [document.title, document.stockNumber].filter(Boolean).join(' '),
+        maxLength: 96,
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'stockNumber',
+      title: 'Stock number',
+      type: 'string',
+      group: 'identity',
+      description: 'Unique and stable; guarantees slug uniqueness.',
+      validation: (rule) =>
+        rule.required().custom(async (value, context) => {
+          if (!value) {
+            return true
+          }
+
+          const client = context.getClient({ apiVersion: '2026-07-01' })
+          const id = context.document?._id?.replace(/^drafts\./, '')
+          const duplicates = await client.fetch<number>(
+            'count(*[_type == "vehicle" && stockNumber == $value && !(_id in [$id, "drafts." + $id])])',
+            { value, id },
+          )
+
+          return duplicates === 0 ? true : 'Stock number is already in use.'
+        }),
+    }),
+    defineField({
+      name: 'status',
+      title: 'Status',
+      type: 'string',
+      group: 'identity',
+      options: {
+        list: [
+          { title: 'Available', value: 'available' },
+          { title: 'Reserved', value: 'reserved' },
+          { title: 'Sold', value: 'sold' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'available',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'soldAt',
+      title: 'Sold date',
+      type: 'date',
+      group: 'identity',
+      description:
+        'Set when the vehicle is marked sold; drives the recently-sold retention window.',
+      hidden: ({ document }) => document?.status !== 'sold',
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          if (context.document?.status === 'sold' && !value) {
+            return 'Set the sold date so the retention window can be applied.'
+          }
+
+          return true
+        }),
+    }),
+    defineField({
+      name: 'make',
+      title: 'Make',
+      type: 'reference',
+      to: [{ type: 'make' }],
+      group: 'specification',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'model',
+      title: 'Model',
+      type: 'string',
+      group: 'specification',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'bodyType',
+      title: 'Body type',
+      type: 'reference',
+      to: [{ type: 'bodyType' }],
+      group: 'specification',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'year',
+      title: 'Year',
+      type: 'number',
+      group: 'specification',
+      validation: (rule) =>
+        rule
+          .integer()
+          .min(1980)
+          .max(currentYear + 1),
+    }),
+    defineField({
+      name: 'plateCode',
+      title: 'Plate code',
+      type: 'string',
+      group: 'specification',
+      description: 'Display plate, e.g. "66 Reg".',
+    }),
+    defineField({
+      name: 'axleConfig',
+      title: 'Axle configuration',
+      type: 'string',
+      group: 'specification',
+      description: 'e.g. 4x2, 6x2, 8x4 — needed for filters wherever known.',
+    }),
+    defineField({
+      name: 'transmission',
+      title: 'Transmission',
+      type: 'string',
+      group: 'specification',
+      options: {
+        list: [
+          { title: 'Manual', value: 'manual' },
+          { title: 'Automatic', value: 'automatic' },
+          { title: 'Semi-automatic', value: 'semiAutomatic' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'mileageKm',
+      title: 'Mileage (km)',
+      type: 'number',
+      group: 'specification',
+      validation: (rule) => rule.integer().min(0),
+    }),
+    defineField({
+      name: 'colour',
+      title: 'Colour',
+      type: 'string',
+      group: 'specification',
+    }),
+    defineField({
+      name: 'registration',
+      title: 'Registration',
+      type: 'string',
+      group: 'specification',
+      description:
+        'Public display or masking is a pending client decision — see docs/04-content-confirmation-list.md.',
+    }),
+    defineField({
+      name: 'price',
+      title: 'Price (GBP)',
+      type: 'number',
+      group: 'pricing',
+      validation: (rule) => rule.min(0),
+    }),
+    defineField({
+      name: 'priceOnApplication',
+      title: 'Price on application',
+      type: 'boolean',
+      group: 'pricing',
+      initialValue: false,
+      description: 'When on, the site shows POA instead of the numeric price.',
+    }),
+    defineField({
+      name: 'priceQualifier',
+      title: 'Price qualifier',
+      type: 'string',
+      group: 'pricing',
+      options: {
+        list: [
+          { title: 'Export VAT-free', value: 'exportVatFree' },
+          { title: 'Plus VAT', value: 'plusVat' },
+          { title: 'None', value: 'none' },
+        ],
+      },
+      initialValue: 'none',
+    }),
+    defineField({
+      name: 'images',
+      title: 'Images',
+      type: 'array',
+      group: 'media',
+      description: 'The first image is the primary photo. Drag to reorder.',
+      of: [
+        {
+          type: 'image',
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alternative text',
+              type: 'string',
+              description:
+                'Describe the photo for screen readers, e.g. "Front three-quarter view".',
+            }),
+          ],
+        },
+      ],
+      validation: (rule) => rule.required().min(1),
+    }),
+    defineField({
+      name: 'description',
+      title: 'Description',
+      type: 'array',
+      group: 'editorial',
+      of: [
+        {
+          type: 'block',
+          styles: [
+            { title: 'Normal', value: 'normal' },
+            { title: 'Heading', value: 'h3' },
+          ],
+          lists: [{ title: 'Bullet', value: 'bullet' }],
+          marks: {
+            decorators: [
+              { title: 'Bold', value: 'strong' },
+              { title: 'Italic', value: 'em' },
+            ],
+          },
+        },
+      ],
+    }),
+    defineField({
+      name: 'features',
+      title: 'Features',
+      type: 'array',
+      group: 'editorial',
+      of: [{ type: 'string' }],
+      description: 'Short bullet facts, e.g. "Steel body", "Easy sheet".',
+    }),
+    defineField({
+      name: 'featured',
+      title: 'Featured',
+      type: 'boolean',
+      group: 'editorial',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'publishedAt',
+      title: 'Published at',
+      type: 'datetime',
+      group: 'editorial',
+      initialValue: () => new Date().toISOString(),
+      validation: (rule) => rule.required(),
+    }),
+  ],
+  preview: {
+    select: {
+      title: 'title',
+      stockNumber: 'stockNumber',
+      status: 'status',
+      media: 'images.0',
+    },
+    prepare({ title, stockNumber, status, media }) {
+      return {
+        title: title ?? 'Untitled vehicle',
+        subtitle: [stockNumber && `#${stockNumber}`, status]
+          .filter(Boolean)
+          .join(' · '),
+        media,
+      }
+    },
+  },
+})
