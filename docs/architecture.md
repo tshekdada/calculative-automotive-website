@@ -84,6 +84,22 @@ from mutable titles.
   Handlers for webhooks and external clients
 - Client components: only interactive islands; data fetching remains server-side
 
+### Catalogue implementation
+
+`/used-trucks-for-sale` validates URL parameters in the inventory domain,
+retrieves published Sanity vehicles through the server-only repository, and
+applies filtering, status policy, sorting, and 12-item pagination on the
+server. No inventory dataset is sent to a browser-side filtering library.
+
+`/used-trucks-for-sale/[slug]` uses a parameterised GROQ query. Drafts are
+excluded in GROQ; archived records are rejected by the route. Sold records keep
+their detail page but use sold-specific actions. Related vehicles are loaded in
+a Suspense boundary and are restricted to available records.
+
+Both queries carry the `vehicles` cache tag. The signed Sanity webhook calls
+`revalidateTag`, allowing published content changes to invalidate cached reads
+without a full redeployment.
+
 Caching keys and tags are feature-owned. Content updates invalidate the narrowest
 possible tags.
 

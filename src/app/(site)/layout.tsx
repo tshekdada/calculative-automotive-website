@@ -1,11 +1,16 @@
-import Link from 'next/link'
 import type { ReactNode } from 'react'
+
+import { SiteFooter } from '@/components/layout/site-footer'
+import { SiteHeader } from '@/components/layout/site-header'
+import { getSiteSettings } from '@/server/settings'
 
 type SiteLayoutProps = Readonly<{
   children: ReactNode
 }>
 
-export default function SiteLayout({ children }: SiteLayoutProps) {
+export default async function SiteLayout({ children }: SiteLayoutProps) {
+  const settings = await getSiteSettings()
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -14,21 +19,11 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
       >
         Skip to main content
       </a>
-      <header className="border-b">
-        <div className="mx-auto max-w-3xl px-4 py-4">
-          <Link href="/" className="font-semibold">
-            JFXM Exports
-          </Link>
-        </div>
-      </header>
+      <SiteHeader settings={settings} />
       <main id="main-content" className="flex-1">
         {children}
       </main>
-      <footer className="border-t">
-        <div className="text-muted mx-auto max-w-3xl px-4 py-4 text-sm">
-          © {new Date().getFullYear()} JFXM Exports. All rights reserved.
-        </div>
-      </footer>
+      <SiteFooter settings={settings} />
     </div>
   )
 }

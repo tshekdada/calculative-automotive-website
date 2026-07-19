@@ -39,18 +39,37 @@ const vehicleDocumentSchema = z.object({
   priceOnApplication: z.boolean().default(false),
   priceQualifier: z.enum(['exportVatFree', 'plusVat', 'none']).default('none'),
   shortDescription: z.string().optional(),
+  description: z
+    .array(
+      z.object({
+        _key: z.string().optional(),
+        _type: z.literal('block'),
+        style: z.string().optional(),
+        children: z
+          .array(
+            z.object({
+              _key: z.string().optional(),
+              text: z.string().optional(),
+            }),
+          )
+          .optional(),
+      }),
+    )
+    .default([]),
   features: z.array(z.string()).default([]),
-  images: z.array(z.object({ url: z.url(), alt: z.string() })).min(1),
+  images: z.array(z.object({ url: z.url(), alt: z.string() })).default([]),
   videoUrl: z.url().optional(),
   exportAvailable: z.boolean().optional(),
   ukDeliveryAvailable: z.boolean().optional(),
   shippingQuoteAvailable: z.boolean().optional(),
   featured: z.boolean().default(false),
   publishedAt: z.string().optional(),
+  seoTitle: z.string().optional(),
+  seoDescription: z.string().optional(),
 })
 
 export function parseVehicleDocument(data: unknown): Vehicle {
-  const document = vehicleDocumentSchema.parse(data)
+  const document = vehicleDocumentSchema.parse(withoutNulls(data))
 
   return {
     id: document._id,
@@ -83,6 +102,7 @@ export function parseVehicleDocument(data: unknown): Vehicle {
       qualifier: document.priceQualifier,
     },
     shortDescription: document.shortDescription,
+    description: document.description,
     features: document.features,
     images: document.images,
     videoUrl: document.videoUrl,
@@ -91,5 +111,23 @@ export function parseVehicleDocument(data: unknown): Vehicle {
     shippingQuoteAvailable: document.shippingQuoteAvailable,
     featured: document.featured,
     publishedAt: document.publishedAt,
+    seoTitle: document.seoTitle,
+    seoDescription: document.seoDescription,
   }
+}
+
+function withoutNulls(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(withoutNulls)
+  }
+
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).flatMap(([key, entry]) =>
+        entry === null ? [] : [[key, withoutNulls(entry)]],
+      ),
+    )
+  }
+
+  return value
 }

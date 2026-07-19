@@ -124,10 +124,10 @@ describe('parseVehicleDocument', () => {
     ).toThrow()
   })
 
-  it('rejects a vehicle without images', () => {
-    expect(() =>
-      parseVehicleDocument({ ...validDocument, images: [] }),
-    ).toThrow()
+  it('accepts a legacy vehicle without images for the public fallback', () => {
+    expect(
+      parseVehicleDocument({ ...validDocument, images: [] }).images,
+    ).toEqual([])
   })
 
   it('rejects a negative mileage', () => {

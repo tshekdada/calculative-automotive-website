@@ -1,0 +1,120 @@
+import type { Metadata, Route } from 'next'
+import Link from 'next/link'
+
+import { CatalogueFilters } from '@/components/catalogue/catalogue-filters'
+import { CatalogueSortControl } from '@/components/catalogue/catalogue-sort'
+import { Container } from '@/components/layout/container'
+import { Section } from '@/components/layout/section'
+import { Pagination } from '@/components/ui/pagination'
+import { VehicleGrid } from '@/components/vehicle/vehicle-grid'
+import {
+  applyCatalogueQuery,
+  buildFacetOptions,
+  catalogueQueryString,
+  parseCatalogueParams,
+} from '@/features/inventory/domain/catalogue'
+import { getInventoryRepository } from '@/server/inventory'
+
+export const metadata: Metadata = {
+  title: 'Used Trucks For Sale',
+  description:
+    'Browse used commercial vehicles available for UK sale and worldwide export from JFXM Exports.',
+  alternates: { canonical: '/used-trucks-for-sale' },
+}
+
+type CataloguePageProps = Readonly<{
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}>
+
+export default async function CataloguePage({
+  searchParams,
+}: CataloguePageProps) {
+  const rawParams = await searchParams
+  const query = parseCatalogueParams(rawParams)
+  const allVehicles = await getInventoryRepository().listVehicles()
+  const result = applyCatalogueQuery(allVehicles, query)
+  const facets = buildFacetOptions(allVehicles)
+  const queryString = catalogueQueryString(query)
+
+  return (
+    <>
+      <Section className="border-b border-slate-100 pb-8">
+        <Container>
+          <h1 className="text-3xl font-bold md:text-4xl">
+            Used Trucks For Sale
+          </h1>
+          <p className="mt-3 max-w-3xl text-lg text-slate-600">
+            Browse commercial vehicles for UK use and worldwide export. Search
+            by make, model, body type, registration, or stock number.
+          </p>
+        </Container>
+      </Section>
+      <Section className="pt-8">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
+            <aside
+              className="rounded-card bg-grey-50 h-fit border border-slate-100 p-5"
+              aria-label="Vehicle filters"
+            >
+              <CatalogueFilters facets={facets} query={query} />
+            </aside>
+            <div>
+              <div className="mb-6 flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                <p aria-live="polite" className="text-navy-900 font-semibold">
+                  {result.totalCount === 1
+                    ? '1 truck found'
+                    : `${result.totalCount} trucks found`}
+                </p>
+                <CatalogueSortControl
+                  sort={query.sort}
+                  queryString={queryString}
+                />
+              </div>
+              {result.vehicles.length > 0 ? (
+                <>
+                  <VehicleGrid vehicles={result.vehicles} />
+                  <div className="mt-10">
+                    <Pagination
+                      currentPage={result.page}
+                      totalPages={result.totalPages}
+                      hrefForPage={(page) => {
+                        const pageQuery = catalogueQueryString({
+                          ...query,
+                          page,
+                        })
+                        return `/used-trucks-for-sale${pageQuery ? `?${pageQuery}` : ''}`
+                      }}
+                    />
+                  </div>
+                </>
+              ) : (
+                <div className="rounded-card bg-grey-50 border border-slate-200 p-8 text-center">
+                  <h2 className="text-2xl font-semibold">
+                    No trucks match your filters
+                  </h2>
+                  <p className="mt-2 text-slate-600">
+                    Clear the filters or contact us about the vehicle you need.
+                  </p>
+                  <div className="mt-5 flex flex-wrap justify-center gap-3">
+                    <Link
+                      className="rounded-button bg-navy-700 px-5 py-3 font-semibold text-white"
+                      href={'/used-trucks-for-sale' as Route}
+                    >
+                      Clear filters
+                    </Link>
+                    <a
+                      className="rounded-button border-navy-700 text-navy-700 border px-5 py-3 font-semibold"
+                      href="/contact-us"
+                    >
+                      Contact us
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </Container>
+      </Section>
+    </>
+  )
+}

@@ -27,6 +27,13 @@ export type VehicleImage = Readonly<{
   alt: string
 }>
 
+export type PortableTextBlock = Readonly<{
+  _key?: string
+  _type: 'block'
+  style?: string
+  children?: readonly Readonly<{ _key?: string; text?: string }>[]
+}>
+
 export type Vehicle = Readonly<{
   id: string
   title: string
@@ -54,6 +61,7 @@ export type Vehicle = Readonly<{
   grossVehicleWeightTonnes?: number
   price: VehiclePrice
   shortDescription?: string
+  description?: readonly PortableTextBlock[]
   features: readonly string[]
   images: readonly VehicleImage[]
   videoUrl?: string
@@ -62,4 +70,6 @@ export type Vehicle = Readonly<{
   shippingQuoteAvailable?: boolean
   featured: boolean
   publishedAt?: string
+  seoTitle?: string
+  seoDescription?: string
 }>

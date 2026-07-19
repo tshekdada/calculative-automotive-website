@@ -25,8 +25,8 @@ export function getServerEnvironment(
 
   cachedEnvironment ??= serverEnvironmentSchema.parse({
     NODE_ENV: process.env.NODE_ENV,
-    SANITY_API_READ_TOKEN: process.env.SANITY_API_READ_TOKEN,
-    SANITY_REVALIDATE_SECRET: process.env.SANITY_REVALIDATE_SECRET,
+    SANITY_API_READ_TOKEN: process.env.SANITY_API_READ_TOKEN || undefined,
+    SANITY_REVALIDATE_SECRET: process.env.SANITY_REVALIDATE_SECRET || undefined,
   })
 
   return cachedEnvironment
