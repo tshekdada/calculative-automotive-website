@@ -22,6 +22,7 @@ fix and disclosure timeline.
   boundary, not only in request proxying.
 - Enquiry endpoints will require rate limiting, abuse controls, and minimal data
   retention before launch.
-- Dependencies are scanned by Dependabot, dependency review, and CodeQL.
+- Dependencies are scanned by Dependabot (version updates and vulnerability
+  alerts).
 
 See [docs/OPERATIONS.md](docs/OPERATIONS.md) for incident and release practices.

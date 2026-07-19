@@ -60,9 +60,9 @@ Start with [docs/architecture.md](docs/architecture.md), then read
 
 ## Delivery
 
-Pull requests run formatting, linting, type checking, tests, a production build,
-dependency review, and CodeQL analysis. Dependabot keeps npm and GitHub Actions
-dependencies current.
+Pull requests run formatting, linting, type checking, tests, and a production
+build. Dependabot keeps npm and GitHub Actions dependencies current and raises
+vulnerability alerts.
 
 ## Ownership and support
 

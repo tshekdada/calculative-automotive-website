@@ -25,8 +25,13 @@ ever revisited.
   dependency tree honest.
 - **Env validation**: Zod schemas behind accessors in `src/lib/env/`;
   server-only module guarded with `server-only`.
-- **Quality gate**: zero-warning ESLint, Prettier, strict `tsc`, Vitest with an
-  80% coverage floor, dependency review, and CodeQL — all enforced in CI.
+- **Quality gate**: zero-warning ESLint, Prettier, strict `tsc`, and Vitest
+  with an 80% coverage floor — all enforced in CI. Dependabot covers dependency
+  updates and vulnerability alerts.
+- **No CodeQL or dependency-review workflows**: the repository is private and
+  those features require a GitHub Advanced Security license; the business chose
+  to stay private without it (2026-07-19). Revisit if the repo goes public or
+  GHAS is purchased.
 - **Generated files**: `next-env.d.ts` is excluded from formatting because
   Next.js regenerates it.
 

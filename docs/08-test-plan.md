@@ -12,7 +12,7 @@ observable, and operable across supported environments.
 - Prettier formatting
 - ESLint with zero warnings
 - Strict TypeScript
-- Dependency audit, dependency review, and CodeQL
+- Dependency audit and Dependabot alerts
 - Architecture and import-boundary checks when modules are implemented
 
 ### Unit tests
@@ -98,8 +98,6 @@ Every pull request must pass:
 - type checking
 - unit/integration tests and coverage
 - production build
-- dependency review
-- CodeQL
 
 The configured coverage floor is 80% for lines, statements, functions, and
 branches. Coverage is a guardrail, not a substitute for meaningful assertions.

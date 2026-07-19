@@ -35,7 +35,7 @@ npm run test:e2e     # Playwright, once routes exist for the change
 
 - Open a PR against `master` using the repository template.
 - CI must pass: formatting, lint, typecheck, unit tests with the 80% coverage
-  floor, production build, dependency review, and CodeQL.
+  floor, and the production build.
 - Squash merge with a Conventional Commit subject.
 - Consequential technical choices need an ADR in `docs/decisions/` (indexed in
   [decision-log.md](decision-log.md)) in the same PR.

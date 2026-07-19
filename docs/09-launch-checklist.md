@@ -41,7 +41,7 @@
 
 ## Security
 
-- [ ] Dependency audit, dependency review, and CodeQL pass.
+- [ ] Dependency audit passes and Dependabot alerts are clear.
 - [ ] Secrets are environment-scoped, least-privileged, and rotated if exposed.
 - [ ] CMS webhooks and preview endpoints authenticate correctly.
 - [ ] Rate limiting, bot protection, CSRF, and idempotency controls are tested.
