@@ -7,6 +7,7 @@ decision, numbered sequentially. This log is the index.
 | -------------------------------------------------- | ----------------------------------------------------------- | -------- |
 | [0001](decisions/0001-modular-monolith.md)         | Build as a modular monolith with feature modules            | Accepted |
 | [0002](decisions/0002-app-router-and-rendering.md) | App Router, Server Components by default, ISR for inventory | Accepted |
+| [0003](decisions/0003-embedded-sanity-studio.md)   | Sanity Studio embedded at /studio behind a client boundary  | Accepted |
 
 ## Foundation decisions without a dedicated ADR
 

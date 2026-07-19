@@ -34,6 +34,7 @@ and are indexed in [decision-log.md](decision-log.md).
 | `src/components` | Business-agnostic UI and shared layout                |
 | `src/lib`        | Stable shared primitives, schemas, and service ports  |
 | `src/server`     | Server-only composition and cross-entry orchestration |
+| `src/sanity`     | Sanity Studio schemas, desk structure, and config     |
 | `src/styles`     | Global tokens and styles                              |
 
 Route modules remain thin. Domain logic does not directly depend on Next.js,

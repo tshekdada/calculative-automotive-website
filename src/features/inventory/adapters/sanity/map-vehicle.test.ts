@@ -1,0 +1,105 @@
+import { describe, expect, it } from 'vitest'
+
+import { parseVehicleDocument } from './map-vehicle'
+
+const validDocument = {
+  _id: 'vehicle-1',
+  title: 'Scania P410 8x4 Tipper',
+  slug: 'scania-p410-8x4-tipper-2458',
+  stockNumber: '2458',
+  status: 'available',
+  make: 'Scania',
+  model: 'P410',
+  bodyType: 'Tipper',
+  year: 2016,
+  plateCode: '66 Reg',
+  axleConfig: '8x4',
+  transmission: 'automatic',
+  mileageKm: 412000,
+  colour: 'White',
+  registration: 'AB16 CDE',
+  price: 24500,
+  priceOnApplication: false,
+  priceQualifier: 'exportVatFree',
+  features: ['Steel body', 'Easy sheet'],
+  images: [
+    { url: 'https://cdn.sanity.io/images/x/y/z.jpg', alt: 'Front view' },
+  ],
+  featured: true,
+  publishedAt: '2026-07-01T09:00:00Z',
+}
+
+describe('parseVehicleDocument', () => {
+  it('maps a valid CMS document to a domain vehicle', () => {
+    const vehicle = parseVehicleDocument(validDocument)
+
+    expect(vehicle).toMatchObject({
+      id: 'vehicle-1',
+      title: 'Scania P410 8x4 Tipper',
+      slug: 'scania-p410-8x4-tipper-2458',
+      stockNumber: '2458',
+      status: 'available',
+      make: 'Scania',
+      bodyType: 'Tipper',
+      year: 2016,
+      featured: true,
+    })
+    expect(vehicle.price).toEqual({
+      priceOnApplication: false,
+      amountGbp: 24500,
+      qualifier: 'exportVatFree',
+    })
+    expect(vehicle.images).toHaveLength(1)
+  })
+
+  it('defaults optional collections and flags', () => {
+    const { features, featured, priceOnApplication, priceQualifier, ...rest } =
+      validDocument
+    void features
+    void featured
+    void priceOnApplication
+    void priceQualifier
+
+    const vehicle = parseVehicleDocument(rest)
+
+    expect(vehicle.features).toEqual([])
+    expect(vehicle.featured).toBe(false)
+    expect(vehicle.price.qualifier).toBe('none')
+  })
+
+  it('rejects a document without a stock number', () => {
+    const { stockNumber, ...rest } = validDocument
+    void stockNumber
+
+    expect(() => parseVehicleDocument(rest)).toThrow()
+  })
+
+  it('rejects an unknown status', () => {
+    expect(() =>
+      parseVehicleDocument({ ...validDocument, status: 'withdrawn' }),
+    ).toThrow()
+  })
+
+  it('rejects a vehicle without images', () => {
+    expect(() =>
+      parseVehicleDocument({ ...validDocument, images: [] }),
+    ).toThrow()
+  })
+
+  it('rejects a negative mileage', () => {
+    expect(() =>
+      parseVehicleDocument({ ...validDocument, mileageKm: -1 }),
+    ).toThrow()
+  })
+
+  it('accepts a sold vehicle with a soldAt date', () => {
+    const vehicle = parseVehicleDocument({
+      ...validDocument,
+      status: 'sold',
+      soldAt: '2026-06-20',
+    })
+
+    expect(vehicle.status).toBe('sold')
+    expect(vehicle.soldAt).toBe('2026-06-20')
+  })
+})

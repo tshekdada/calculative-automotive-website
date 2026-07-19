@@ -52,3 +52,4 @@ test-results/
 *.swp
 *.swo
 .cache/
+.playwright-mcp
