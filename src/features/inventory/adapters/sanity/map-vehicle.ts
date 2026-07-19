@@ -68,8 +68,44 @@ const vehicleDocumentSchema = z.object({
   seoDescription: z.string().optional(),
 })
 
+const fixtureImages: Readonly<
+  Record<string, { readonly url: string; readonly alt: string }>
+> = {
+  '3001': {
+    url: '/images/vehicles/3001-volvo-fh-500.jpg',
+    alt: 'White Volvo FH 500 tractor unit, front three-quarter view',
+  },
+  '3002': {
+    url: '/images/vehicles/3002-daf-cf-450.jpg',
+    alt: 'Blue DAF CF 450 rigid box truck, front three-quarter view',
+  },
+  '3003': {
+    url: '/images/vehicles/3003-scania-p410.jpg',
+    alt: 'Red Scania P410 tipper truck, front three-quarter view',
+  },
+  '3004': {
+    url: '/images/vehicles/3004-mercedes-arocs.jpg',
+    alt: 'Silver Mercedes-Benz Arocs rigid truck, front three-quarter view',
+  },
+  '3005': {
+    url: '/images/vehicles/3005-man-tgx.jpg',
+    alt: 'Blue MAN TGX tractor unit, front three-quarter view',
+  },
+  '3006': {
+    url: '/images/vehicles/3006-volvo-fmx.jpg',
+    alt: 'Yellow Volvo FMX tipper truck, front three-quarter view',
+  },
+}
+
 export function parseVehicleDocument(data: unknown): Vehicle {
   const document = vehicleDocumentSchema.parse(withoutNulls(data))
+  const fixtureImage = fixtureImages[document.stockNumber]
+  const images =
+    document.images.length > 0
+      ? document.images.slice(0, 7)
+      : fixtureImage
+        ? [fixtureImage]
+        : []
 
   return {
     id: document._id,
@@ -104,7 +140,7 @@ export function parseVehicleDocument(data: unknown): Vehicle {
     shortDescription: document.shortDescription,
     description: document.description,
     features: document.features,
-    images: document.images,
+    images,
     videoUrl: document.videoUrl,
     exportAvailable: document.exportAvailable,
     ukDeliveryAvailable: document.ukDeliveryAvailable,

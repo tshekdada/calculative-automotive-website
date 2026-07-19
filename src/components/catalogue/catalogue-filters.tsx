@@ -6,17 +6,24 @@ import type {
 type CatalogueFiltersProps = Readonly<{
   facets: CatalogueFacets
   query: CatalogueQuery
+  idPrefix?: string
 }>
 
-export function CatalogueFilters({ facets, query }: CatalogueFiltersProps) {
+export function CatalogueFilters({
+  facets,
+  idPrefix = 'catalogue',
+  query,
+}: CatalogueFiltersProps) {
+  const searchId = `${idPrefix}-search`
+
   return (
     <form action="/used-trucks-for-sale" className="space-y-5">
       <div>
-        <label htmlFor="catalogue-search" className="font-medium">
+        <label htmlFor={searchId} className="font-medium">
           Search stock
         </label>
         <input
-          id="catalogue-search"
+          id={searchId}
           name="search"
           type="search"
           defaultValue={query.search}

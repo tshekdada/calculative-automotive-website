@@ -325,7 +325,8 @@ export const vehicle = defineType({
       title: 'Images',
       type: 'array',
       group: 'media',
-      description: 'The first image is the primary photo. Drag to reorder.',
+      description:
+        'Add up to 7 photos. The first image is the primary catalogue photo. Drag to reorder.',
       of: [
         {
           type: 'image',
@@ -342,7 +343,12 @@ export const vehicle = defineType({
           ],
         },
       ],
-      validation: (rule) => rule.required().min(1),
+      validation: (rule) =>
+        rule
+          .required()
+          .min(1)
+          .max(7)
+          .error('Add between 1 and 7 vehicle photos.'),
     }),
     defineField({
       name: 'videoUrl',

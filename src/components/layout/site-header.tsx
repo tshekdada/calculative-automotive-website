@@ -46,12 +46,9 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
               {settings.phone}
             </a>
           ) : null}
-          <ButtonLink
-            href="/used-trucks-for-sale"
-            className="hidden xl:inline-flex"
-          >
-            View Trucks
-          </ButtonLink>
+          <div className="hidden xl:block">
+            <ButtonLink href="/used-trucks-for-sale">View Trucks</ButtonLink>
+          </div>
           {settings?.phone ? (
             <a
               href={`tel:${settings.phone}`}

@@ -3,9 +3,10 @@
 ## Creating a vehicle
 
 Open `/studio`, choose **Vehicles**, and create a record. Title, slug, stock
-number, status, make, model, body type, year, currency, published date, and at
-least one image are required by the current schema. The first image is the card
-and social-sharing image. Give every image a short description.
+number, status, make, model, body type, year, currency, published date, and
+between one and seven images are required by the current schema. The first
+image is the card and social-sharing image. Give every image a short
+description.
 
 Use different structured values rather than embedding facts in the title:
 transmission, axle configuration, year, body type, price, and status power the
@@ -14,8 +15,9 @@ available.
 
 Stage 3 development fixtures use stock numbers 3001–3005 and cover Available,
 Coming soon, Reserved, and Sold. They intentionally include sparse fields and
-currently use the public missing-image fallback. Upload representative vehicle
-photos in Studio before visual acceptance.
+use project-owned representative catalogue images when no Sanity asset has
+been uploaded. Upload the vehicle's real photos in Studio before final visual
+acceptance; CMS images always replace the fixture fallback.
 
 ## Status behaviour
 

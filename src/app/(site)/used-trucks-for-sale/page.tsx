@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { CatalogueFilters } from '@/components/catalogue/catalogue-filters'
 import { CatalogueSortControl } from '@/components/catalogue/catalogue-sort'
+import { MobileCatalogueFilters } from '@/components/catalogue/mobile-catalogue-filters'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { Pagination } from '@/components/ui/pagination'
@@ -51,12 +52,24 @@ export default async function CataloguePage({
       </Section>
       <Section className="pt-8">
         <Container>
+          <div className="mb-5 lg:hidden">
+            <MobileCatalogueFilters
+              key={queryString}
+              facets={facets}
+              query={query}
+            />
+          </div>
           <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
             <aside
-              className="rounded-card bg-grey-50 h-fit border border-slate-100 p-5"
+              className="rounded-card bg-grey-50 hidden h-fit border border-slate-100 p-5 lg:block"
               aria-label="Vehicle filters"
             >
-              <CatalogueFilters facets={facets} query={query} />
+              <CatalogueFilters
+                key={queryString}
+                facets={facets}
+                query={query}
+                idPrefix="desktop-catalogue"
+              />
             </aside>
             <div>
               <div className="mb-6 flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
