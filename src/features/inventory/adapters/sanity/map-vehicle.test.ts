@@ -80,6 +80,50 @@ describe('parseVehicleDocument', () => {
     ).toThrow()
   })
 
+  it.each(['comingSoon', 'archived'])('accepts the %s status', (status) => {
+    expect(parseVehicleDocument({ ...validDocument, status }).status).toBe(
+      status,
+    )
+  })
+
+  it('maps extended specification and service fields', () => {
+    const vehicle = parseVehicleDocument({
+      ...validDocument,
+      fuelType: 'diesel',
+      engineSize: '12.7L',
+      powerHp: 410,
+      condition: 'used',
+      emissionsClass: 'Euro 6',
+      cabType: 'Sleeper cab',
+      wheelbaseMm: 3900,
+      grossVehicleWeightTonnes: 32,
+      shortDescription: 'Clean 8x4 tipper, ready for export.',
+      videoUrl: 'https://www.youtube.com/watch?v=abc123',
+      exportAvailable: true,
+      ukDeliveryAvailable: false,
+      shippingQuoteAvailable: true,
+      currency: 'GBP',
+    })
+
+    expect(vehicle).toMatchObject({
+      fuelType: 'diesel',
+      powerHp: 410,
+      condition: 'used',
+      emissionsClass: 'Euro 6',
+      wheelbaseMm: 3900,
+      grossVehicleWeightTonnes: 32,
+      shortDescription: 'Clean 8x4 tipper, ready for export.',
+      exportAvailable: true,
+      ukDeliveryAvailable: false,
+    })
+  })
+
+  it('rejects a non-GBP currency until multi-currency is approved', () => {
+    expect(() =>
+      parseVehicleDocument({ ...validDocument, currency: 'USD' }),
+    ).toThrow()
+  })
+
   it('rejects a vehicle without images', () => {
     expect(() =>
       parseVehicleDocument({ ...validDocument, images: [] }),

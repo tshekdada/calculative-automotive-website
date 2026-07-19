@@ -3,11 +3,12 @@
 Architectural decision records live in `docs/decisions/`, one file per
 decision, numbered sequentially. This log is the index.
 
-| ADR                                                | Decision                                                    | Status   |
-| -------------------------------------------------- | ----------------------------------------------------------- | -------- |
-| [0001](decisions/0001-modular-monolith.md)         | Build as a modular monolith with feature modules            | Accepted |
-| [0002](decisions/0002-app-router-and-rendering.md) | App Router, Server Components by default, ISR for inventory | Accepted |
-| [0003](decisions/0003-embedded-sanity-studio.md)   | Sanity Studio embedded at /studio behind a client boundary  | Accepted |
+| ADR                                                | Decision                                                      | Status   |
+| -------------------------------------------------- | ------------------------------------------------------------- | -------- |
+| [0001](decisions/0001-modular-monolith.md)         | Build as a modular monolith with feature modules              | Accepted |
+| [0002](decisions/0002-app-router-and-rendering.md) | App Router, Server Components by default, ISR for inventory   | Accepted |
+| [0003](decisions/0003-embedded-sanity-studio.md)   | Sanity Studio embedded at /studio behind a client boundary    | Accepted |
+| [0004](decisions/0004-content-model-completion.md) | Five-status lifecycle, no CMS nav, private production dataset | Accepted |
 
 ## Foundation decisions without a dedicated ADR
 

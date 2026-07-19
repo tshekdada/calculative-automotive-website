@@ -72,11 +72,15 @@ Sanity Studio (`/studio`) → create vehicle (specs, images, price, status, feat
 
 ## 3. Vehicle Lifecycle & Indexing
 
-| State     | Public behaviour                                                                                                                                                                                                                     |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Draft     | Preview only; excluded from listings, search and sitemap                                                                                                                                                                             |
-| Available | Listed, indexable, enquiry-enabled; eligible for homepage latest section                                                                                                                                                             |
-| Reserved  | Visible in catalogue with explicit badge; enquiry reworded to register interest; excluded from homepage and related-vehicles                                                                                                         |
-| Sold      | Excluded from default catalogue view; behind "recently sold" toggle for the retention window (recommend 60–90 days — CLIENT TO CONFIRM); detail URL stays live with clear sold state and links onward; schema availability `SoldOut` |
+| State       | Public behaviour                                                                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Draft       | Preview only; excluded from listings, search and sitemap                                                                                                                                                                             |
+| Coming soon | Visible in catalogue with "Coming soon" badge; register-interest enquiry; excluded from homepage latest and related-vehicles                                                                                                         |
+| Available   | Listed, indexable, enquiry-enabled; eligible for homepage latest section                                                                                                                                                             |
+| Reserved    | Visible in catalogue with explicit badge; enquiry reworded to register interest; excluded from homepage and related-vehicles                                                                                                         |
+| Sold        | Excluded from default catalogue view; behind "recently sold" toggle for the retention window (recommend 60–90 days — CLIENT TO CONFIRM); detail URL stays live with clear sold state and links onward; schema availability `SoldOut` |
+| Archived    | Past the retention window; excluded from all listings including the toggle; detail URL stays live with a "no longer available" state                                                                                                 |
 
-Full state matrix in [01-product-requirements.md §9](01-product-requirements.md).
+Full state matrix in [01-product-requirements.md §9](01-product-requirements.md);
+five-value status set approved 2026-07-19
+([decisions/0004-content-model-completion.md](decisions/0004-content-model-completion.md)).

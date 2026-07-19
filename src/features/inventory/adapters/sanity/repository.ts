@@ -1,3 +1,5 @@
+import { defineQuery } from 'next-sanity'
+
 import type { InventoryRepository } from '../../domain/repository'
 import { parseVehicleDocument } from './map-vehicle'
 
@@ -23,18 +25,36 @@ const vehicleProjection = `{
   mileageKm,
   colour,
   registration,
+  fuelType,
+  engineSize,
+  powerHp,
+  condition,
+  emissionsClass,
+  cabType,
+  wheelbaseMm,
+  grossVehicleWeightTonnes,
   price,
+  currency,
   priceOnApplication,
   priceQualifier,
+  shortDescription,
   features,
   "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },
+  videoUrl,
+  exportAvailable,
+  ukDeliveryAvailable,
+  shippingQuoteAvailable,
   featured,
   publishedAt
 }`
 
-export const listVehiclesQuery = `*[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) ${vehicleProjection}`
+export const listVehiclesQuery = defineQuery(
+  `*[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) ${vehicleProjection}`,
+)
 
-export const vehicleBySlugQuery = `*[_type == "vehicle" && !(_id in path("drafts.**")) && slug.current == $slug][0] ${vehicleProjection}`
+export const vehicleBySlugQuery = defineQuery(
+  `*[_type == "vehicle" && !(_id in path("drafts.**")) && slug.current == $slug][0] ${vehicleProjection}`,
+)
 
 export function createSanityInventoryRepository(
   fetch: SanityFetch,

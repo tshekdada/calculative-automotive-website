@@ -9,8 +9,11 @@ const validEnvironment = {
 }
 
 describe('getClientEnvironment', () => {
-  it('accepts a valid environment', () => {
-    expect(getClientEnvironment(validEnvironment)).toEqual(validEnvironment)
+  it('accepts a valid environment and defaults the API version', () => {
+    expect(getClientEnvironment(validEnvironment)).toEqual({
+      ...validEnvironment,
+      NEXT_PUBLIC_SANITY_API_VERSION: '2026-07-01',
+    })
   })
 
   it('rejects an invalid application URL', () => {
@@ -27,6 +30,30 @@ describe('getClientEnvironment', () => {
       getClientEnvironment({
         ...validEnvironment,
         NEXT_PUBLIC_SANITY_PROJECT_ID: undefined,
+      }),
+    ).toThrow()
+  })
+
+  it('defaults the Sanity API version when unset', () => {
+    expect(
+      getClientEnvironment(validEnvironment).NEXT_PUBLIC_SANITY_API_VERSION,
+    ).toBe('2026-07-01')
+  })
+
+  it('accepts an explicit Sanity API version', () => {
+    expect(
+      getClientEnvironment({
+        ...validEnvironment,
+        NEXT_PUBLIC_SANITY_API_VERSION: '2025-02-19',
+      }).NEXT_PUBLIC_SANITY_API_VERSION,
+    ).toBe('2025-02-19')
+  })
+
+  it('rejects a malformed Sanity API version', () => {
+    expect(() =>
+      getClientEnvironment({
+        ...validEnvironment,
+        NEXT_PUBLIC_SANITY_API_VERSION: 'latest-and-greatest',
       }),
     ).toThrow()
   })

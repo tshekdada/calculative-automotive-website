@@ -16,32 +16,32 @@ code does not spread raw Sanity shapes throughout the repository.
 
 ### Vehicle
 
-| Field                | Type          | Rules                                                                |
-| -------------------- | ------------- | -------------------------------------------------------------------- |
-| `title`              | string        | Required; editorial display title                                    |
-| `slug`               | slug          | Required, unique, immutable after publish (301 if renamed)           |
-| `stockNumber`        | string        | Required, unique, stable                                             |
-| `status`             | enum          | `available` \| `reserved` \| `sold`; drafts use Sanity's draft state |
-| `soldAt`             | date          | Set automatically when status becomes sold                           |
-| `make`               | reference     | Required; make taxonomy                                              |
-| `model`              | string        | Required                                                             |
-| `bodyType`           | reference     | Required; body type taxonomy                                         |
-| `year`               | integer       | Valid year range                                                     |
-| `plateCode`          | string        | Display plate, e.g. "66 Reg"                                         |
-| `axleConfig`         | string        | Needed for filters wherever known                                    |
-| `transmission`       | enum          | Manual/automatic vocabulary                                          |
-| `mileageKm`          | integer       | Non-negative                                                         |
-| `colour`             | string        |                                                                      |
-| `registration`       | string        | Public display or masking CLIENT TO CONFIRM                          |
-| `price`              | number        | GBP; hidden when POA                                                 |
-| `priceOnApplication` | boolean       | Mutually exclusive with a displayed numeric price                    |
-| `priceQualifier`     | enum          | `exportVatFree` \| `plusVat` \| `none`                               |
-| `description`        | portable text | Editorial content with restricted blocks                             |
-| `features`           | string array  | Short bullet facts                                                   |
-| `images`             | image array   | ≥1 required, alt text, ordering; first image is primary              |
-| `featured`           | boolean       | Editorial promotion flag                                             |
-| `publishedAt`        | datetime      | UTC                                                                  |
-| `seo`                | object        | Optional title, description, image, indexing override                |
+| Field                | Type          | Rules                                                                                              |
+| -------------------- | ------------- | -------------------------------------------------------------------------------------------------- |
+| `title`              | string        | Required; editorial display title                                                                  |
+| `slug`               | slug          | Required, unique, immutable after publish (301 if renamed)                                         |
+| `stockNumber`        | string        | Required, unique, stable                                                                           |
+| `status`             | enum          | `comingSoon` \| `available` \| `reserved` \| `sold` \| `archived`; drafts use Sanity's draft state |
+| `soldAt`             | date          | Required when sold; drives the retention window                                                    |
+| `make`               | reference     | Required; make taxonomy                                                                            |
+| `model`              | string        | Required                                                                                           |
+| `bodyType`           | reference     | Required; body type taxonomy                                                                       |
+| `year`               | integer       | Valid year range                                                                                   |
+| `plateCode`          | string        | Display plate, e.g. "66 Reg"                                                                       |
+| `axleConfig`         | string        | Needed for filters wherever known                                                                  |
+| `transmission`       | enum          | Manual/automatic vocabulary                                                                        |
+| `mileageKm`          | integer       | Non-negative                                                                                       |
+| `colour`             | string        |                                                                                                    |
+| `registration`       | string        | Public display or masking CLIENT TO CONFIRM                                                        |
+| `price`              | number        | GBP; hidden when POA                                                                               |
+| `priceOnApplication` | boolean       | Mutually exclusive with a displayed numeric price                                                  |
+| `priceQualifier`     | enum          | `exportVatFree` \| `plusVat` \| `none`                                                             |
+| `description`        | portable text | Editorial content with restricted blocks                                                           |
+| `features`           | string array  | Short bullet facts                                                                                 |
+| `images`             | image array   | ≥1 required, alt text, ordering; first image is primary                                            |
+| `featured`           | boolean       | Editorial promotion flag                                                                           |
+| `publishedAt`        | datetime      | UTC                                                                                                |
+| `seo`                | object        | Optional title, description, image, indexing override                                              |
 
 ### Make
 
@@ -128,12 +128,15 @@ recovery objectives must be agreed before launch.
 
 ## Resolved modelling decisions
 
-- Status vocabulary is `available | reserved | sold`; the lifecycle and public
-  behaviour per state are defined in
+- Status vocabulary is `comingSoon | available | reserved | sold | archived`
+  (five-value set approved 2026-07-19 —
+  [decisions/0004-content-model-completion.md](decisions/0004-content-model-completion.md));
+  the lifecycle and public behaviour per state are defined in
   [01-product-requirements.md §9](01-product-requirements.md).
 - Sold stock remains public behind a "recently sold" toggle for a retention
   window (length CLIENT TO CONFIRM — recommend 60–90 days), after which the
-  detail URL stays live with a "no longer available" state.
+  owner moves it to `archived`: the detail URL stays live with a "no longer
+  available" state.
 
 ## Open modelling decisions
 

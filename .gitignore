@@ -53,3 +53,7 @@ test-results/
 *.swo
 .cache/
 .playwright-mcp
+
+# Sanity generated artifacts
+schema.json
+.sanity/

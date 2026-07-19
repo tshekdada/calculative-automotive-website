@@ -30,7 +30,7 @@ describe('createSanityInventoryRepository', () => {
 
   it('rejects a listing containing an invalid document', async () => {
     const repository = createSanityInventoryRepository(async () => [
-      { ...vehicleDocument, status: 'archived' },
+      { ...vehicleDocument, status: 'withdrawn' },
     ])
 
     await expect(repository.listVehicles()).rejects.toThrow()

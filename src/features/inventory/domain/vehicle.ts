@@ -1,8 +1,22 @@
 import type { VehiclePrice } from './price'
 
-export const vehicleStatuses = ['available', 'reserved', 'sold'] as const
+export const vehicleStatuses = [
+  'comingSoon',
+  'available',
+  'reserved',
+  'sold',
+  'archived',
+] as const
 
 export type VehicleStatus = (typeof vehicleStatuses)[number]
+
+export const fuelTypes = ['diesel', 'petrol', 'electric', 'hybrid'] as const
+
+export type FuelType = (typeof fuelTypes)[number]
+
+export const vehicleConditions = ['new', 'used'] as const
+
+export type VehicleCondition = (typeof vehicleConditions)[number]
 
 export const transmissions = ['manual', 'automatic', 'semiAutomatic'] as const
 
@@ -30,9 +44,22 @@ export type Vehicle = Readonly<{
   mileageKm?: number
   colour?: string
   registration?: string
+  fuelType?: FuelType
+  engineSize?: string
+  powerHp?: number
+  condition?: VehicleCondition
+  emissionsClass?: string
+  cabType?: string
+  wheelbaseMm?: number
+  grossVehicleWeightTonnes?: number
   price: VehiclePrice
+  shortDescription?: string
   features: readonly string[]
   images: readonly VehicleImage[]
+  videoUrl?: string
+  exportAvailable?: boolean
+  ukDeliveryAvailable?: boolean
+  shippingQuoteAvailable?: boolean
   featured: boolean
   publishedAt?: string
 }>

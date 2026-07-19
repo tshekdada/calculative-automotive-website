@@ -1,13 +1,19 @@
-import type { StructureResolver } from 'sanity/structure'
+import type { StructureBuilder, StructureResolver } from 'sanity/structure'
 
-const vehicleListByStatus = (
+const vehicleStatusList = (
+  S: StructureBuilder,
   title: string,
-  status: 'available' | 'reserved' | 'sold',
-) => ({
-  title,
-  filter: '_type == "vehicle" && status == $status',
-  params: { status },
-})
+  status: string,
+) =>
+  S.listItem()
+    .title(title)
+    .child(
+      S.documentList()
+        .title(title)
+        .filter('_type == "vehicle" && status == $status')
+        .params({ status })
+        .apiVersion('2026-07-01'),
+    )
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -19,46 +25,43 @@ export const structure: StructureResolver = (S) =>
           S.list()
             .title('Vehicles')
             .items([
+              S.documentTypeListItem('vehicle').title('All vehicles'),
+              S.divider(),
+              vehicleStatusList(S, 'Coming soon', 'comingSoon'),
+              vehicleStatusList(S, 'Available', 'available'),
+              vehicleStatusList(S, 'Reserved', 'reserved'),
+              vehicleStatusList(S, 'Sold', 'sold'),
+              vehicleStatusList(S, 'Archived', 'archived'),
+              S.divider(),
               S.listItem()
-                .title('Available')
+                .title('Featured')
                 .child(
                   S.documentList()
-                    .title('Available')
-                    .filter(
-                      vehicleListByStatus('Available', 'available').filter,
-                    )
-                    .params({ status: 'available' }),
-                ),
-              S.listItem()
-                .title('Reserved')
-                .child(
-                  S.documentList()
-                    .title('Reserved')
-                    .filter(vehicleListByStatus('Reserved', 'reserved').filter)
-                    .params({ status: 'reserved' }),
-                ),
-              S.listItem()
-                .title('Sold')
-                .child(
-                  S.documentList()
-                    .title('Sold')
-                    .filter(vehicleListByStatus('Sold', 'sold').filter)
-                    .params({ status: 'sold' }),
+                    .title('Featured')
+                    .filter('_type == "vehicle" && featured == true')
+                    .apiVersion('2026-07-01'),
                 ),
               S.divider(),
-              S.documentTypeListItem('vehicle').title('All vehicles'),
+              S.documentTypeListItem('make').title('Makes'),
+              S.documentTypeListItem('bodyType').title('Body types'),
             ]),
         ),
       S.divider(),
-      S.documentTypeListItem('make').title('Makes'),
-      S.documentTypeListItem('bodyType').title('Body types'),
-      S.divider(),
-      S.documentTypeListItem('faqCategory').title('FAQ categories'),
-      S.documentTypeListItem('faq').title('FAQs'),
-      S.documentTypeListItem('page').title('Pages'),
+      S.listItem()
+        .title('Website')
+        .child(
+          S.list()
+            .title('Website')
+            .items([
+              S.documentTypeListItem('page').title('Pages'),
+              S.documentTypeListItem('faqCategory').title('FAQ categories'),
+              S.documentTypeListItem('faq').title('FAQs'),
+              S.documentTypeListItem('testimonial').title('Testimonials'),
+            ]),
+        ),
       S.divider(),
       S.listItem()
-        .title('Site settings')
+        .title('Settings')
         .child(
           S.document().schemaType('siteSettings').documentId('siteSettings'),
         ),
