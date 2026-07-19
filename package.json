@@ -21,7 +21,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "typegen": "node --env-file=.env.local node_modules/.bin/sanity schema extract --enforce-required-fields && node --env-file=.env.local node_modules/.bin/sanity typegen generate"
   },
   "dependencies": {
     "@sanity/image-url": "^2.1.1",

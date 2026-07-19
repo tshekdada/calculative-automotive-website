@@ -171,20 +171,23 @@ Audited 2026-07-18 against the live site.
 
 ---
 
-## 9. Available, Reserved & Sold States
+## 9. Vehicle Status Lifecycle
 
-Single `status` field in Sanity: `available | reserved | sold`.
+Single `status` field in Sanity:
+`comingSoon | available | reserved | sold | archived`
+(five-value set approved 2026-07-19, superseding the earlier three-value set —
+see [decisions/0004-content-model-completion.md](decisions/0004-content-model-completion.md)).
 
-| Surface            | Available              | Reserved                                                       | Sold                                                                                                                                                    |
-| ------------------ | ---------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Homepage latest    | Shown                  | Hidden                                                         | Hidden                                                                                                                                                  |
-| Catalogue default  | Shown                  | Shown (badge)                                                  | Hidden (behind "recently sold" toggle)                                                                                                                  |
-| Card image         | Normal                 | Normal + Reserved badge                                        | 60% opacity + Sold badge                                                                                                                                |
-| Detail price panel | Price + full CTA stack | Price + "Reserved" line; enquiry reworded to register interest | Price hidden or struck (CLIENT TO CONFIRM); "This truck has sold"; enquiry form replaced by similar-vehicles + contact                                  |
-| Related vehicles   | Eligible               | Excluded                                                       | Excluded                                                                                                                                                |
-| Sitemap/index      | Indexed                | Indexed                                                        | Indexed while published; after retention window page stays live but `noindex` optional — recommend keeping indexed for long-tail, with clear sold state |
+| Surface            | Coming soon                              | Available              | Reserved                                                       | Sold                                                                                                                   | Archived                                    |
+| ------------------ | ---------------------------------------- | ---------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Homepage latest    | Hidden                                   | Shown                  | Hidden                                                         | Hidden                                                                                                                 | Hidden                                      |
+| Catalogue default  | Shown ("Coming soon" badge)              | Shown                  | Shown (badge)                                                  | Hidden (behind "recently sold" toggle)                                                                                 | Hidden everywhere                           |
+| Card image         | Normal + Coming soon badge               | Normal                 | Normal + Reserved badge                                        | 60% opacity + Sold badge                                                                                               | —                                           |
+| Detail price panel | Price or POA + register-interest enquiry | Price + full CTA stack | Price + "Reserved" line; enquiry reworded to register interest | Price hidden or struck (CLIENT TO CONFIRM); "This truck has sold"; enquiry form replaced by similar-vehicles + contact | "No longer available" + links onward        |
+| Related vehicles   | Excluded                                 | Eligible               | Excluded                                                       | Excluded                                                                                                               | Excluded                                    |
+| Sitemap/index      | Indexed                                  | Indexed                | Indexed                                                        | Indexed while published; recommend keeping indexed for long-tail with clear sold state                                 | Page stays live; keep indexed for long-tail |
 
-Sold retention: sold vehicles excluded from the default catalogue view, visible behind an explicit "recently sold" toggle for a retention window (CLIENT TO CONFIRM — recommend 60–90 days), after which they unpublish from the catalogue but keep their detail URL live with a "no longer available" state. Status changes are instant on publish (ISR revalidation via Sanity webhook).
+Sold retention: sold vehicles excluded from the default catalogue view, visible behind an explicit "recently sold" toggle for a retention window (CLIENT TO CONFIRM — recommend 60–90 days), after which the owner moves them to `archived`: removed from all listings, detail URL stays live with a "no longer available" state. Status changes are instant on publish (ISR revalidation via Sanity webhook).
 
 ## 10. Loading, Empty & Error States
 
@@ -204,7 +207,7 @@ Sold retention: sold vehicles excluded from the default catalogue view, visible 
 
 ### Documents
 
-- **vehicle**: title, slug, make (ref → make), model, year, plateCode ("66 Reg"), bodyType (ref → bodyType), axleConfig, transmission (enum), mileageKm, colour, registration, stockNumber (unique), price (number, GBP), priceOnApplication (bool), priceQualifier (enum: exportVatFree | plusVat | none), status (available | reserved | sold), soldAt (date, auto), featured (bool), images[] (with alt), description (portable text), features[] (strings), publishedAt.
+- **vehicle**: title, slug, make (ref → make), model, year, plateCode ("66 Reg"), bodyType (ref → bodyType), axleConfig, transmission (enum), mileageKm, colour, registration, stockNumber (unique), price (number, GBP), priceOnApplication (bool), priceQualifier (enum: exportVatFree | plusVat | none), status (comingSoon | available | reserved | sold | archived), soldAt (date, auto), featured (bool), images[] (with alt), description (portable text), features[] (strings), publishedAt.
 - **make** (taxonomy): name, logo optional.
 - **bodyType** (taxonomy): name.
 - **faqCategory**: title, order.

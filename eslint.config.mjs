@@ -25,6 +25,7 @@ export default defineConfig([
     'next-env.d.ts',
     'node_modules/**',
     'playwright-report/**',
+    'sanity.types.ts',
     'test-results/**',
   ]),
 ])

@@ -5,13 +5,22 @@ export const siteSettings = defineType({
   title: 'Site settings',
   type: 'document',
   groups: [
-    { name: 'contact', title: 'Contact', default: true },
-    { name: 'company', title: 'Company' },
+    { name: 'company', title: 'Business details', default: true },
+    { name: 'contact', title: 'Contact details' },
     { name: 'homepage', title: 'Homepage' },
     { name: 'export', title: 'Export information' },
+    { name: 'seo', title: 'Search (SEO)' },
     { name: 'operations', title: 'Operations' },
   ],
   fields: [
+    defineField({
+      name: 'businessName',
+      title: 'Business name',
+      type: 'string',
+      group: 'company',
+      description: 'The public trading name, e.g. "JFXM Exports".',
+      validation: (rule) => rule.required(),
+    }),
     defineField({
       name: 'phone',
       title: 'Landline',
@@ -29,10 +38,20 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: 'email',
-      title: 'Email',
+      title: 'Enquiry email',
       type: 'string',
       group: 'contact',
+      description: 'Where website enquiries are sent.',
       validation: (rule) => rule.required().email(),
+    }),
+    defineField({
+      name: 'salesEmail',
+      title: 'Sales email',
+      type: 'string',
+      group: 'contact',
+      description:
+        'Optional separate address for sales; leave empty to use the enquiry email.',
+      validation: (rule) => rule.email(),
     }),
     defineField({
       name: 'addressLines',
@@ -67,10 +86,17 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: 'organisationLegalName',
-      title: 'Legal entity name',
+      title: 'Legal name',
       type: 'string',
       group: 'company',
       description: 'Registered company name for the footer and terms.',
+    }),
+    defineField({
+      name: 'footerText',
+      title: 'Footer text',
+      type: 'string',
+      group: 'company',
+      description: 'Optional short line shown in the website footer.',
     }),
     defineField({
       name: 'vatNumber',
@@ -165,12 +191,36 @@ export const siteSettings = defineType({
       ],
     }),
     defineField({
+      name: 'defaultSeoTitle',
+      title: 'Default search result title',
+      type: 'string',
+      group: 'seo',
+      description:
+        'Used when a page has no title of its own, e.g. "Used Trucks for Sale & Export | JFXM Exports".',
+      validation: (rule) =>
+        rule
+          .max(60)
+          .warning('Titles over 60 characters get cut off in Google.'),
+    }),
+    defineField({
+      name: 'defaultSeoDescription',
+      title: 'Default search result description',
+      type: 'text',
+      rows: 2,
+      group: 'seo',
+      validation: (rule) =>
+        rule
+          .max(160)
+          .warning('Descriptions over 160 characters get cut off in Google.'),
+    }),
+    defineField({
       name: 'enquiryAutoReply',
-      title: 'Enquiry auto-reply copy',
+      title: 'Customer confirmation message',
       type: 'text',
       rows: 4,
       group: 'operations',
-      description: 'Pending client confirmation before launch.',
+      description:
+        'The message customers receive after sending an enquiry. Pending client confirmation before launch.',
     }),
     defineField({
       name: 'soldRetentionDays',

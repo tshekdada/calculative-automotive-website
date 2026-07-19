@@ -54,12 +54,14 @@ indexable URLs.
 
 ## Vehicle lifecycle
 
-| State     | Public behaviour                                                                                                                           |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Draft     | Preview only; excluded from search and sitemap                                                                                             |
-| Available | Listed, indexable, and enquiry-enabled                                                                                                     |
-| Reserved  | Visible with explicit badge; enquiry reworded to register interest                                                                         |
-| Sold      | Out of the default catalogue view, behind a "recently sold" toggle for the retention window; detail URL stays live with a clear sold state |
+| State       | Public behaviour                                                                                                                           |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Draft       | Preview only; excluded from search and sitemap                                                                                             |
+| Coming soon | Visible with "Coming soon" badge; register-interest enquiry                                                                                |
+| Available   | Listed, indexable, and enquiry-enabled                                                                                                     |
+| Reserved    | Visible with explicit badge; enquiry reworded to register interest                                                                         |
+| Sold        | Out of the default catalogue view, behind a "recently sold" toggle for the retention window; detail URL stays live with a clear sold state |
+| Archived    | Excluded from all listings; detail URL stays live with a "no longer available" state                                                       |
 
 The approved lifecycle and per-surface behaviour matrix live in
 [02-sitemap-and-user-journeys.md §3](02-sitemap-and-user-journeys.md) and

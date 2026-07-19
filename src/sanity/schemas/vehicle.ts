@@ -7,11 +7,12 @@ export const vehicle = defineType({
   title: 'Vehicle',
   type: 'document',
   groups: [
-    { name: 'identity', title: 'Identity', default: true },
+    { name: 'identity', title: 'Basics', default: true },
     { name: 'specification', title: 'Specification' },
-    { name: 'pricing', title: 'Pricing' },
-    { name: 'media', title: 'Media' },
-    { name: 'editorial', title: 'Editorial' },
+    { name: 'pricing', title: 'Price & availability' },
+    { name: 'media', title: 'Photos & video' },
+    { name: 'editorial', title: 'Description' },
+    { name: 'seo', title: 'Search (SEO)' },
   ],
   fields: [
     defineField({
@@ -63,11 +64,15 @@ export const vehicle = defineType({
       title: 'Status',
       type: 'string',
       group: 'identity',
+      description:
+        'Controls where the truck appears on the website. Archived trucks keep their page live with a "no longer available" notice.',
       options: {
         list: [
+          { title: 'Coming soon', value: 'comingSoon' },
           { title: 'Available', value: 'available' },
           { title: 'Reserved', value: 'reserved' },
           { title: 'Sold', value: 'sold' },
+          { title: 'Archived', value: 'archived' },
         ],
         layout: 'radio',
       },
@@ -81,7 +86,8 @@ export const vehicle = defineType({
       group: 'identity',
       description:
         'Set when the vehicle is marked sold; drives the recently-sold retention window.',
-      hidden: ({ document }) => document?.status !== 'sold',
+      hidden: ({ document }) =>
+        document?.status !== 'sold' && document?.status !== 'archived',
       validation: (rule) =>
         rule.custom((value, context) => {
           if (context.document?.status === 'sold' && !value) {
@@ -121,6 +127,7 @@ export const vehicle = defineType({
       group: 'specification',
       validation: (rule) =>
         rule
+          .required()
           .integer()
           .min(1980)
           .max(currentYear + 1),
@@ -174,11 +181,101 @@ export const vehicle = defineType({
         'Public display or masking is a pending client decision — see docs/04-content-confirmation-list.md.',
     }),
     defineField({
+      name: 'fuelType',
+      title: 'Fuel type',
+      type: 'string',
+      group: 'specification',
+      options: {
+        list: [
+          { title: 'Diesel', value: 'diesel' },
+          { title: 'Petrol', value: 'petrol' },
+          { title: 'Electric', value: 'electric' },
+          { title: 'Hybrid', value: 'hybrid' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'engineSize',
+      title: 'Engine size',
+      type: 'string',
+      group: 'specification',
+      description: 'e.g. "12.7 litre".',
+    }),
+    defineField({
+      name: 'powerHp',
+      title: 'Power (hp)',
+      type: 'number',
+      group: 'specification',
+      validation: (rule) => rule.min(0),
+    }),
+    defineField({
+      name: 'condition',
+      title: 'Condition',
+      type: 'string',
+      group: 'specification',
+      options: {
+        list: [
+          { title: 'New', value: 'new' },
+          { title: 'Used', value: 'used' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'emissionsClass',
+      title: 'Emissions class',
+      type: 'string',
+      group: 'specification',
+      description: 'e.g. "Euro 6".',
+    }),
+    defineField({
+      name: 'cabType',
+      title: 'Cab type',
+      type: 'string',
+      group: 'specification',
+      description: 'e.g. "Day cab", "Sleeper cab", "Crew cab".',
+    }),
+    defineField({
+      name: 'wheelbaseMm',
+      title: 'Wheelbase (mm)',
+      type: 'number',
+      group: 'specification',
+      validation: (rule) => rule.min(0),
+    }),
+    defineField({
+      name: 'grossVehicleWeightTonnes',
+      title: 'Gross vehicle weight (tonnes)',
+      type: 'number',
+      group: 'specification',
+      validation: (rule) => rule.min(0),
+    }),
+    defineField({
       name: 'price',
       title: 'Price (GBP)',
       type: 'number',
       group: 'pricing',
-      validation: (rule) => rule.min(0),
+      description:
+        'Leave empty only when "Price on application" is switched on.',
+      validation: (rule) =>
+        rule.min(0).custom((value, context) => {
+          if (context.document?.priceOnApplication) {
+            return true
+          }
+
+          return value === undefined || value === null
+            ? 'Enter a price, or switch on "Price on application".'
+            : true
+        }),
+    }),
+    defineField({
+      name: 'currency',
+      title: 'Currency',
+      type: 'string',
+      group: 'pricing',
+      options: { list: [{ title: 'GBP (£)', value: 'GBP' }] },
+      initialValue: 'GBP',
+      description:
+        'GBP only for now — showing indicative EUR/USD prices is a pending client decision.',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'priceOnApplication',
@@ -203,6 +300,27 @@ export const vehicle = defineType({
       initialValue: 'none',
     }),
     defineField({
+      name: 'exportAvailable',
+      title: 'Available for export',
+      type: 'boolean',
+      group: 'pricing',
+      initialValue: true,
+    }),
+    defineField({
+      name: 'ukDeliveryAvailable',
+      title: 'UK delivery available',
+      type: 'boolean',
+      group: 'pricing',
+      initialValue: true,
+    }),
+    defineField({
+      name: 'shippingQuoteAvailable',
+      title: 'Shipping quote available',
+      type: 'boolean',
+      group: 'pricing',
+      initialValue: true,
+    }),
+    defineField({
       name: 'images',
       title: 'Images',
       type: 'array',
@@ -215,15 +333,34 @@ export const vehicle = defineType({
           fields: [
             defineField({
               name: 'alt',
-              title: 'Alternative text',
+              title: 'Photo description',
               type: 'string',
               description:
-                'Describe the photo for screen readers, e.g. "Front three-quarter view".',
+                'Describe the photo in a few words, e.g. "Front three-quarter view". Required — it helps screen-reader users and search engines.',
+              validation: (rule) => rule.required(),
             }),
           ],
         },
       ],
       validation: (rule) => rule.required().min(1),
+    }),
+    defineField({
+      name: 'videoUrl',
+      title: 'Video link',
+      type: 'url',
+      group: 'media',
+      description: 'Optional YouTube or Vimeo link for a walk-around video.',
+    }),
+    defineField({
+      name: 'shortDescription',
+      title: 'Short description',
+      type: 'text',
+      rows: 2,
+      group: 'editorial',
+      description:
+        'One or two sentences shown on listing cards and link previews.',
+      validation: (rule) =>
+        rule.max(200).warning('Keep it under 200 characters.'),
     }),
     defineField({
       name: 'description',
@@ -269,6 +406,31 @@ export const vehicle = defineType({
       group: 'editorial',
       initialValue: () => new Date().toISOString(),
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'seoTitle',
+      title: 'Search result title',
+      type: 'string',
+      group: 'seo',
+      description:
+        'Optional override for the title shown in Google. Leave empty to use the vehicle title.',
+      validation: (rule) =>
+        rule
+          .max(60)
+          .warning('Titles over 60 characters get cut off in Google.'),
+    }),
+    defineField({
+      name: 'seoDescription',
+      title: 'Search result description',
+      type: 'text',
+      rows: 2,
+      group: 'seo',
+      description:
+        'Optional summary shown under the title in Google. Leave empty to use the short description.',
+      validation: (rule) =>
+        rule
+          .max(160)
+          .warning('Descriptions over 160 characters get cut off in Google.'),
     }),
   ],
   preview: {

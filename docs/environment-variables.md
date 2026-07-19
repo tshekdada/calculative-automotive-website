@@ -13,23 +13,27 @@ for local development; `.env.local` is git-ignored and must never be committed.
 
 ## Variables
 
-| Variable                         | Scope  | Required | Used by                                          |
-| -------------------------------- | ------ | -------- | ------------------------------------------------ |
-| `NEXT_PUBLIC_APP_URL`            | Client | Yes      | Metadata base URL, canonical URLs                |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID`  | Client | Yes      | Sanity client and embedded Studio                |
-| `NEXT_PUBLIC_SANITY_DATASET`     | Client | Yes      | Sanity client and embedded Studio                |
-| `SANITY_API_TOKEN`               | Server | Later    | Sanity preview/authenticated reads               |
-| `SANITY_WEBHOOK_SECRET`          | Server | Later    | CMS webhook signature verification               |
-| `RESEND_API_KEY`                 | Server | Later    | Resend email adapter (unused until implemented)  |
-| `ENQUIRY_FROM_EMAIL`             | Server | Later    | Sender identity for transactional email          |
-| `ENQUIRY_TO_EMAIL`               | Server | Later    | Destination mailbox for enquiries                |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Client | Later    | Cloudflare Turnstile widget (unused until forms) |
-| `TURNSTILE_SECRET_KEY`           | Server | Later    | Turnstile server-side token verification         |
+| Variable                         | Scope  | Required   | Used by                                          |
+| -------------------------------- | ------ | ---------- | ------------------------------------------------ |
+| `NEXT_PUBLIC_APP_URL`            | Client | Yes        | Metadata base URL, canonical URLs                |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID`  | Client | Yes        | Sanity client and embedded Studio                |
+| `NEXT_PUBLIC_SANITY_DATASET`     | Client | Yes        | Sanity client and embedded Studio                |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Client | Defaulted  | Sanity API date version (default `2026-07-01`)   |
+| `SANITY_API_READ_TOKEN`          | Server | Production | Private-dataset reads and draft preview          |
+| `SANITY_REVALIDATE_SECRET`       | Server | Production | Revalidation webhook signature verification      |
+| `RESEND_API_KEY`                 | Server | Later      | Resend email adapter (unused until implemented)  |
+| `ENQUIRY_FROM_EMAIL`             | Server | Later      | Sender identity for transactional email          |
+| `ENQUIRY_TO_EMAIL`               | Server | Later      | Destination mailbox for enquiries                |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Client | Later      | Cloudflare Turnstile widget (unused until forms) |
+| `TURNSTILE_SECRET_KEY`           | Server | Later      | Turnstile server-side token verification         |
 
-"Later" variables are declared ahead of their adapters so environments can be
-prepared, but they are not yet included in the validation schemas. Add each one
-to the appropriate schema in `src/lib/env/` in the same change that first uses
-it, together with a test.
+"Later" variables (Resend, Turnstile) are declared ahead of their adapters so
+environments can be prepared, but they are not yet included in the validation
+schemas. Add each one to the appropriate schema in `src/lib/env/` in the same
+change that first uses it, together with a test. The Sanity variables are
+validated in `src/lib/env/` today; "Production" secrets are optional locally
+(the public `development` dataset needs no token) but required in Vercel. See
+[cms-setup.md](cms-setup.md) for how to create them.
 
 ## Rules
 
