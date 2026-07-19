@@ -27,10 +27,28 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+!.env.example
 
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
+
+# tooling
+.eslintcache
+.stylelintcache
+.vitest
+playwright-report/
+test-results/
+
+# local IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# temporary files
+*.swp
+*.swo
+.cache/
