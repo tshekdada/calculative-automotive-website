@@ -65,6 +65,23 @@ For development only, in the `development` dataset:
   [04-content-confirmation-list.md](04-content-confirmation-list.md).
 - Never enter sample data into the `production` dataset.
 
+### Seeding the e2e/demo fixture vehicles
+
+`tests/e2e/catalogue.spec.ts` depends on four specific sample vehicles
+existing in the `development` dataset (matched by title, slug, and status).
+To (re-)create them:
+
+```bash
+npx sanity exec scripts/seed-development-vehicles.mjs --with-user-token
+npx sanity exec scripts/upload-vehicle-fixture-images.mjs --with-user-token
+```
+
+Both scripts read the target dataset from `.env.local`'s
+`NEXT_PUBLIC_SANITY_DATASET` and are idempotent — safe to re-run; each skips
+any vehicle/image that already exists rather than duplicating it. The first
+script creates the vehicle documents; the second attaches photos from
+`public/images/vehicles/` by stock number.
+
 ## Type generation
 
 `npm run typegen` extracts the schema and regenerates `sanity.types.ts`
