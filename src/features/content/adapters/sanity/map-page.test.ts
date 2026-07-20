@@ -42,4 +42,24 @@ describe('parsePageDocument', () => {
     expect(parsePageDocument(null)).toBeNull()
     expect(parsePageDocument(undefined)).toBeNull()
   })
+
+  it('parses an image with an empty alt text', () => {
+    const page = parsePageDocument({
+      title: 'About Us',
+      slug: 'about-us',
+      body: [
+        {
+          _type: 'image',
+          url: 'https://cdn.sanity.io/images/x/y/showroom.jpg',
+          alt: '',
+        },
+      ],
+    })
+
+    expect(page?.body[0]).toEqual({
+      _type: 'image',
+      url: 'https://cdn.sanity.io/images/x/y/showroom.jpg',
+      alt: '',
+    })
+  })
 })

@@ -15,7 +15,7 @@ export const pageBySlugQuery = defineQuery(
     "updatedAt": _updatedAt,
     body[]{
       ...,
-      _type == "image" => { "url": asset->url, "alt": alt }
+      _type == "image" => { "url": asset->url, "alt": coalesce(alt, "") }
     }
   }`,
 )
