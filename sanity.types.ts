@@ -82,6 +82,32 @@ export type SiteSettings = {
     description?: string
     _key: string
   }>
+  shippingDestinations?: Array<{
+    country: string
+    flag?: string
+    _key: string
+  }>
+  sellHeading: string
+  sellProposition?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+    listItem?: 'bullet' | 'number'
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
+  sellAcceptedTypes?: Array<string>
+  sellConfirmationMessage?: string
   defaultSeoTitle?: string
   defaultSeoDescription?: string
   enquiryAutoReply?: string
@@ -453,7 +479,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/features/inventory/adapters/sanity/repository.ts
 // Variable: listVehiclesQuery
-// Query: *[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  stockNumber,  status,  soldAt,  "make": make->name,  model,  "bodyType": bodyType->name,  year,  plateCode,  axleConfig,  transmission,  mileageKm,  colour,  registration,  fuelType,  engineSize,  powerHp,  condition,  emissionsClass,  cabType,  wheelbaseMm,  grossVehicleWeightTonnes,  price,  currency,  priceOnApplication,  priceQualifier,  shortDescription,  features,  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },  videoUrl,  exportAvailable,  ukDeliveryAvailable,  shippingQuoteAvailable,  featured,  publishedAt}
+// Query: *[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  stockNumber,  status,  soldAt,  "make": make->name,  model,  "bodyType": bodyType->name,  year,  plateCode,  axleConfig,  transmission,  mileageKm,  colour,  registration,  fuelType,  engineSize,  powerHp,  condition,  emissionsClass,  cabType,  wheelbaseMm,  grossVehicleWeightTonnes,  price,  currency,  priceOnApplication,  priceQualifier,  shortDescription,  description,  features,  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },  videoUrl,  exportAvailable,  ukDeliveryAvailable,  shippingQuoteAvailable,  featured,  publishedAt,  seoTitle,  seoDescription}
 export type ListVehiclesQueryResult = Array<{
   _id: string
   title: string
@@ -484,6 +510,24 @@ export type ListVehiclesQueryResult = Array<{
   priceOnApplication: boolean | null
   priceQualifier: 'exportVatFree' | 'none' | 'plusVat' | null
   shortDescription: string | null
+  description: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'h3' | 'normal'
+    listItem?: 'bullet'
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }> | null
   features: Array<string> | null
   images: Array<{
     url: string | null
@@ -495,11 +539,13 @@ export type ListVehiclesQueryResult = Array<{
   shippingQuoteAvailable: boolean | null
   featured: boolean | null
   publishedAt: string
+  seoTitle: string | null
+  seoDescription: string | null
 }>
 
 // Source: src/features/inventory/adapters/sanity/repository.ts
 // Variable: vehicleBySlugQuery
-// Query: *[_type == "vehicle" && !(_id in path("drafts.**")) && slug.current == $slug][0] {  _id,  title,  "slug": slug.current,  stockNumber,  status,  soldAt,  "make": make->name,  model,  "bodyType": bodyType->name,  year,  plateCode,  axleConfig,  transmission,  mileageKm,  colour,  registration,  fuelType,  engineSize,  powerHp,  condition,  emissionsClass,  cabType,  wheelbaseMm,  grossVehicleWeightTonnes,  price,  currency,  priceOnApplication,  priceQualifier,  shortDescription,  features,  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },  videoUrl,  exportAvailable,  ukDeliveryAvailable,  shippingQuoteAvailable,  featured,  publishedAt}
+// Query: *[_type == "vehicle" && !(_id in path("drafts.**")) && slug.current == $slug][0] {  _id,  title,  "slug": slug.current,  stockNumber,  status,  soldAt,  "make": make->name,  model,  "bodyType": bodyType->name,  year,  plateCode,  axleConfig,  transmission,  mileageKm,  colour,  registration,  fuelType,  engineSize,  powerHp,  condition,  emissionsClass,  cabType,  wheelbaseMm,  grossVehicleWeightTonnes,  price,  currency,  priceOnApplication,  priceQualifier,  shortDescription,  description,  features,  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },  videoUrl,  exportAvailable,  ukDeliveryAvailable,  shippingQuoteAvailable,  featured,  publishedAt,  seoTitle,  seoDescription}
 export type VehicleBySlugQueryResult = {
   _id: string
   title: string
@@ -530,6 +576,24 @@ export type VehicleBySlugQueryResult = {
   priceOnApplication: boolean | null
   priceQualifier: 'exportVatFree' | 'none' | 'plusVat' | null
   shortDescription: string | null
+  description: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'h3' | 'normal'
+    listItem?: 'bullet'
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }> | null
   features: Array<string> | null
   images: Array<{
     url: string | null
@@ -541,13 +605,42 @@ export type VehicleBySlugQueryResult = {
   shippingQuoteAvailable: boolean | null
   featured: boolean | null
   publishedAt: string
+  seoTitle: string | null
+  seoDescription: string | null
+} | null
+
+// Source: src/features/settings/adapters/sanity/repository.ts
+// Variable: siteSettingsQuery
+// Query: *[_type == "siteSettings"][0]{    businessName,    phone,    whatsappNumber,    email,    addressLines,    openingHours,    appointmentNotice,    socialLinks,    shippingDestinations,    organisationLegalName,    vatNumber,    companyRegNumber,    footerText  }
+export type SiteSettingsQueryResult = {
+  businessName: string
+  phone: string
+  whatsappNumber: string | null
+  email: string
+  addressLines: Array<string> | null
+  openingHours: string | null
+  appointmentNotice: string | null
+  socialLinks: {
+    facebook?: string
+    linkedin?: string
+  } | null
+  shippingDestinations: Array<{
+    country: string
+    flag?: string
+    _key: string
+  }> | null
+  organisationLegalName: string | null
+  vatNumber: string | null
+  companyRegNumber: string | null
+  footerText: string | null
 } | null
 
 // Query TypeMap
 import '@sanity/client'
 declare module '@sanity/client' {
   interface SanityQueries {
-    '*[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  stockNumber,\n  status,\n  soldAt,\n  "make": make->name,\n  model,\n  "bodyType": bodyType->name,\n  year,\n  plateCode,\n  axleConfig,\n  transmission,\n  mileageKm,\n  colour,\n  registration,\n  fuelType,\n  engineSize,\n  powerHp,\n  condition,\n  emissionsClass,\n  cabType,\n  wheelbaseMm,\n  grossVehicleWeightTonnes,\n  price,\n  currency,\n  priceOnApplication,\n  priceQualifier,\n  shortDescription,\n  features,\n  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },\n  videoUrl,\n  exportAvailable,\n  ukDeliveryAvailable,\n  shippingQuoteAvailable,\n  featured,\n  publishedAt\n}': ListVehiclesQueryResult
-    '*[_type == "vehicle" && !(_id in path("drafts.**")) && slug.current == $slug][0] {\n  _id,\n  title,\n  "slug": slug.current,\n  stockNumber,\n  status,\n  soldAt,\n  "make": make->name,\n  model,\n  "bodyType": bodyType->name,\n  year,\n  plateCode,\n  axleConfig,\n  transmission,\n  mileageKm,\n  colour,\n  registration,\n  fuelType,\n  engineSize,\n  powerHp,\n  condition,\n  emissionsClass,\n  cabType,\n  wheelbaseMm,\n  grossVehicleWeightTonnes,\n  price,\n  currency,\n  priceOnApplication,\n  priceQualifier,\n  shortDescription,\n  features,\n  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },\n  videoUrl,\n  exportAvailable,\n  ukDeliveryAvailable,\n  shippingQuoteAvailable,\n  featured,\n  publishedAt\n}': VehicleBySlugQueryResult
+    '*[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  stockNumber,\n  status,\n  soldAt,\n  "make": make->name,\n  model,\n  "bodyType": bodyType->name,\n  year,\n  plateCode,\n  axleConfig,\n  transmission,\n  mileageKm,\n  colour,\n  registration,\n  fuelType,\n  engineSize,\n  powerHp,\n  condition,\n  emissionsClass,\n  cabType,\n  wheelbaseMm,\n  grossVehicleWeightTonnes,\n  price,\n  currency,\n  priceOnApplication,\n  priceQualifier,\n  shortDescription,\n  description,\n  features,\n  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },\n  videoUrl,\n  exportAvailable,\n  ukDeliveryAvailable,\n  shippingQuoteAvailable,\n  featured,\n  publishedAt,\n  seoTitle,\n  seoDescription\n}': ListVehiclesQueryResult
+    '*[_type == "vehicle" && !(_id in path("drafts.**")) && slug.current == $slug][0] {\n  _id,\n  title,\n  "slug": slug.current,\n  stockNumber,\n  status,\n  soldAt,\n  "make": make->name,\n  model,\n  "bodyType": bodyType->name,\n  year,\n  plateCode,\n  axleConfig,\n  transmission,\n  mileageKm,\n  colour,\n  registration,\n  fuelType,\n  engineSize,\n  powerHp,\n  condition,\n  emissionsClass,\n  cabType,\n  wheelbaseMm,\n  grossVehicleWeightTonnes,\n  price,\n  currency,\n  priceOnApplication,\n  priceQualifier,\n  shortDescription,\n  description,\n  features,\n  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },\n  videoUrl,\n  exportAvailable,\n  ukDeliveryAvailable,\n  shippingQuoteAvailable,\n  featured,\n  publishedAt,\n  seoTitle,\n  seoDescription\n}': VehicleBySlugQueryResult
+    '*[_type == "siteSettings"][0]{\n    businessName,\n    phone,\n    whatsappNumber,\n    email,\n    addressLines,\n    openingHours,\n    appointmentNotice,\n    socialLinks,\n    shippingDestinations,\n    organisationLegalName,\n    vatNumber,\n    companyRegNumber,\n    footerText\n  }': SiteSettingsQueryResult
   }
 }
