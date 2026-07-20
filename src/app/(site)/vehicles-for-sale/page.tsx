@@ -73,8 +73,8 @@ export default async function CataloguePage({
               <div className="mb-6 flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <p aria-live="polite" className="text-navy-900 font-semibold">
                   {result.totalCount === 1
-                    ? '1 truck found'
-                    : `${result.totalCount} trucks found`}
+                    ? '1 vehicle found'
+                    : `${result.totalCount} vehicles found`}
                 </p>
                 <CatalogueSortControl
                   sort={query.sort}
