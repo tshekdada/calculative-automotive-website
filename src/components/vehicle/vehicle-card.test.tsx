@@ -39,4 +39,72 @@ describe('VehicleCard', () => {
     expect(screen.getByText('Stock #2458')).toBeInTheDocument()
     expect(screen.getByText('Image coming soon')).toBeInTheDocument()
   })
+
+  it('omits the status badge for available vehicles', () => {
+    render(<VehicleCard vehicle={{ ...vehicle, status: 'available' }} />)
+
+    expect(screen.queryByText('Available')).not.toBeInTheDocument()
+    expect(screen.queryByText('Reserved')).not.toBeInTheDocument()
+  })
+
+  it('shows a "New in" badge for a vehicle published within the last 14 days', () => {
+    const recentlyPublished = new Date()
+    recentlyPublished.setDate(recentlyPublished.getDate() - 2)
+
+    render(
+      <VehicleCard
+        vehicle={{
+          ...vehicle,
+          publishedAt: recentlyPublished.toISOString(),
+        }}
+      />,
+    )
+
+    expect(screen.getByText('New in')).toBeInTheDocument()
+  })
+
+  it('does not show a "New in" badge for an older publish date', () => {
+    render(
+      <VehicleCard
+        vehicle={{ ...vehicle, publishedAt: '2020-01-01T00:00:00Z' }}
+      />,
+    )
+
+    expect(screen.queryByText('New in')).not.toBeInTheDocument()
+  })
+
+  it('renders the primary image when one is present', () => {
+    render(
+      <VehicleCard
+        vehicle={{
+          ...vehicle,
+          images: [{ url: 'https://cdn.sanity.io/images/x/y/z.jpg', alt: '' }],
+        }}
+      />,
+    )
+
+    expect(screen.queryByText('Image coming soon')).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('img', { name: '2016 Scania P410 Tipper' }),
+    ).toBeInTheDocument()
+  })
+
+  it('omits the spec chips row when no specs are known', () => {
+    render(
+      <VehicleCard
+        vehicle={{
+          ...vehicle,
+          year: undefined,
+          plateCode: undefined,
+          transmission: undefined,
+          mileageKm: undefined,
+          colour: undefined,
+        }}
+      />,
+    )
+
+    expect(
+      screen.queryByRole('list', { name: 'Key specifications' }),
+    ).not.toBeInTheDocument()
+  })
 })

@@ -26,4 +26,12 @@ describe('getServerEnvironment', () => {
       getServerEnvironment({ NODE_ENV: 'test', SANITY_API_READ_TOKEN: '' }),
     ).toThrow()
   })
+
+  it('reads from process.env and caches the result when called with no argument', () => {
+    const first = getServerEnvironment()
+    const second = getServerEnvironment()
+
+    expect(first.NODE_ENV).toBe('test')
+    expect(second).toBe(first)
+  })
 })

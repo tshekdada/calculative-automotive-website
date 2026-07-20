@@ -55,4 +55,12 @@ describe('createSanityInventoryRepository', () => {
 
     expect(vehicle).toBeNull()
   })
+
+  it('throws when the listing query does not return an array', async () => {
+    const repository = createSanityInventoryRepository(async () => null)
+
+    await expect(repository.listVehicles()).rejects.toThrow(
+      'Expected the vehicle listing query to return an array',
+    )
+  })
 })

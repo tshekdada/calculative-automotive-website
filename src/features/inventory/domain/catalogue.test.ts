@@ -219,6 +219,61 @@ describe('applyCatalogueQuery', () => {
     ).toEqual([10000, 30000, 'POA'])
   })
 
+  it('sorts price descending with POA last', () => {
+    const vehicles = [
+      vehicle({
+        price: { priceOnApplication: true, qualifier: 'none' },
+      }),
+      vehicle({
+        price: {
+          priceOnApplication: false,
+          amountGbp: 10000,
+          qualifier: 'none',
+        },
+      }),
+      vehicle({
+        price: {
+          priceOnApplication: false,
+          amountGbp: 30000,
+          qualifier: 'none',
+        },
+      }),
+    ]
+
+    const result = applyCatalogueQuery(vehicles, {
+      ...defaultCatalogueQuery,
+      sort: 'price-desc',
+    })
+
+    expect(
+      result.vehicles.map((entry) => entry.price.amountGbp ?? 'POA'),
+    ).toEqual([30000, 10000, 'POA'])
+  })
+
+  it('sorts by year, newest and oldest first', () => {
+    const vehicles = [
+      vehicle({ year: 2014 }),
+      vehicle({ year: 2020 }),
+      vehicle({ year: 2017 }),
+    ]
+
+    const newestFirst = applyCatalogueQuery(vehicles, {
+      ...defaultCatalogueQuery,
+      sort: 'year-desc',
+    })
+    const oldestFirst = applyCatalogueQuery(vehicles, {
+      ...defaultCatalogueQuery,
+      sort: 'year-asc',
+    })
+
+    expect(newestFirst.vehicles.map((entry) => entry.year)).toEqual([
+      2020, 2017, 2014,
+    ])
+    expect(oldestFirst.vehicles.map((entry) => entry.year)).toEqual([
+      2014, 2017, 2020,
+    ])
+  })
+
   it('paginates twelve per page and clamps the page number', () => {
     const vehicles = Array.from({ length: 30 }, () => vehicle())
 
@@ -330,6 +385,34 @@ describe('catalogue URL state', () => {
     expect(new URLSearchParams(value).get('axle')).toBe('6x2')
     expect(new URLSearchParams(value).get('sort')).toBe('price-asc')
     expect(new URLSearchParams(value).get('page')).toBe('2')
+  })
+
+  it('serialises year/price ranges, body type, transmission and recently-sold', () => {
+    const value = catalogueQueryString({
+      ...defaultCatalogueQuery,
+      bodyTypes: ['tipper'],
+      transmissions: ['automatic'],
+      yearFrom: 2015,
+      yearTo: 2020,
+      priceFrom: 10000,
+      priceTo: 30000,
+      includeRecentlySold: true,
+    })
+    const params = new URLSearchParams(value)
+
+    expect(params.get('body')).toBe('tipper')
+    expect(params.get('transmission')).toBe('automatic')
+    expect(params.get('yearFrom')).toBe('2015')
+    expect(params.get('yearTo')).toBe('2020')
+    expect(params.get('priceFrom')).toBe('10000')
+    expect(params.get('priceTo')).toBe('30000')
+    expect(params.get('sold')).toBe('1')
+  })
+
+  it('omits default values from the query string', () => {
+    const value = catalogueQueryString(defaultCatalogueQuery)
+
+    expect(value).toBe('')
   })
 
   it('searches registration values', () => {

@@ -43,6 +43,12 @@ describe('parseSiteSettingsDocument', () => {
     expect(parseSiteSettingsDocument(undefined)).toBeNull()
   })
 
+  it('produces no wa.me link when the WhatsApp number has no digits', () => {
+    const settings = parseSiteSettingsDocument({ whatsappNumber: 'TBC' })
+
+    expect(settings?.whatsappHref).toBeUndefined()
+  })
+
   it('builds a wa.me link from the WhatsApp number', () => {
     const settings = parseSiteSettingsDocument({
       whatsappNumber: '+44 (0) 7827 342 388',

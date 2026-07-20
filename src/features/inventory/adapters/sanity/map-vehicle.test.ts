@@ -171,4 +171,15 @@ describe('parseVehicleDocument', () => {
     expect(vehicle.status).toBe('sold')
     expect(vehicle.soldAt).toBe('2026-06-20')
   })
+
+  it('treats Sanity nulls on optional fields as absent rather than rejecting them', () => {
+    const vehicle = parseVehicleDocument({
+      ...validDocument,
+      plateCode: null,
+      colour: null,
+    })
+
+    expect(vehicle.plateCode).toBeUndefined()
+    expect(vehicle.colour).toBeUndefined()
+  })
 })
