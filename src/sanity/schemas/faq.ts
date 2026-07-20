@@ -41,7 +41,32 @@ export const faq = defineType({
       name: 'answer',
       title: 'Answer',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [
+        {
+          type: 'block',
+          styles: [
+            { title: 'Normal', value: 'normal' },
+            { title: 'Heading 2', value: 'h2' },
+            { title: 'Heading 3', value: 'h3' },
+          ],
+          marks: {
+            annotations: [
+              {
+                type: 'object',
+                name: 'link',
+                fields: [
+                  defineField({
+                    name: 'href',
+                    title: 'URL',
+                    type: 'url',
+                    validation: (rule) => rule.required(),
+                  }),
+                ],
+              },
+            ],
+          },
+        },
+      ],
       validation: (rule) => rule.required(),
     }),
     defineField({
