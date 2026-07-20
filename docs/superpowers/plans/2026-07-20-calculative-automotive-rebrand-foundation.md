@@ -15,7 +15,7 @@
 - New route `/request-a-vehicle` is **not** built or added to navigation in this plan — routing placement only happens when that page actually exists (design spec §5, §7 "explicitly out of scope").
 - Visual identity (palette, fonts, spacing tokens) is **not** changed in this plan (design spec, decision 7).
 - Every task must leave `npm run check` (format:check, lint, typecheck, test) and `npm run build` passing before its commit.
-- Zero remaining case-insensitive matches for `jfxm` in `src/`, `README.md`, `package.json` after Task 6's verification sweep (excluding this plan document and the design spec, which are historical records).
+- Zero remaining case-insensitive matches for `jfxm` in `src/`, `tests/`, `README.md`, `package.json` after Task 6's verification sweep (excluding this plan document and the design spec, which are historical records, and excluding `.claude/settings.local.json`, which is operator-local tooling config, not product content).
 
 ## Deferred to future plans (intentionally not built here)
 
@@ -718,11 +718,12 @@ reference, and adds permanent redirects from the old paths."
 - Modify: `src/sanity/schemas/site-settings.ts` (two description strings)
 - Modify: `src/app/(site)/page.tsx`
 - Modify: `src/app/(site)/page.test.tsx`
+- Modify: `tests/e2e/home.spec.ts`
 - Modify: `src/features/settings/adapters/sanity/map-settings.test.ts` (fixture strings only)
 
 **Interfaces:** None — text-only changes, no signatures affected.
 
-- [ ] **Step 1: Update the homepage test first**
+- [ ] **Step 1: Update both homepage tests first**
 
 In `src/app/(site)/page.test.tsx`, change:
 
@@ -740,10 +741,29 @@ expect(
 ).toBeInTheDocument()
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+In `tests/e2e/home.spec.ts`, change:
+
+```ts
+await expect(
+  page.getByRole('heading', { level: 1, name: 'JFXM Exports' }),
+).toBeVisible()
+```
+
+to:
+
+```ts
+await expect(
+  page.getByRole('heading', { level: 1, name: 'Calculative Automotive' }),
+).toBeVisible()
+```
+
+- [ ] **Step 2: Run both tests to verify they fail**
 
 Run: `npx vitest run "src/app/(site)/page.test.tsx"`
 Expected: FAIL — the rendered heading is still "JFXM Exports".
+
+Run: `npx playwright test tests/e2e/home.spec.ts`
+Expected: FAIL on the "serves the placeholder homepage" test, same reason. (Playwright's `webServer` config auto-starts `npm run dev` if nothing is already listening on `localhost:3000`, so no manual server setup is needed.)
 
 - [ ] **Step 3: Update the homepage placeholder**
 
@@ -766,10 +786,13 @@ export default function HomePage() {
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [ ] **Step 4: Run both tests to verify they pass**
 
 Run: `npx vitest run "src/app/(site)/page.test.tsx"`
 Expected: PASS.
+
+Run: `npx playwright test tests/e2e/home.spec.ts`
+Expected: PASS, all three tests in the file green.
 
 - [ ] **Step 5: Update the site-wide metadata title (`src/app/layout.tsx`)**
 
@@ -1083,7 +1106,7 @@ No commit for this task — it changes Sanity content, not repository files. Not
 Run:
 
 ```bash
-grep -rniE "jfxm" src/ README.md package.json
+grep -rniE "jfxm" src/ tests/ README.md package.json
 ```
 
 Expected: no output. If anything prints, identify which earlier task's step was missed and fix it there (re-run that task's Step numbered for the quality gate afterward).
