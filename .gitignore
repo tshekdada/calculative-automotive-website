@@ -57,3 +57,6 @@ test-results/
 # Sanity generated artifacts
 schema.json
 .sanity/
+
+# Subagent-driven-development scratch state
+.superpowers/
