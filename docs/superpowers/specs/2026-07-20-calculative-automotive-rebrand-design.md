@@ -41,7 +41,7 @@ Each captured with the reasoning given at the time:
 1. **Vehicle specs: cars reuse the existing shared fields only.** No car-specific schema fields (doors, seats, boot space, body style) added now. Truck-only fields (`axleConfig`, `cabType`, `wheelbaseMm`, `grossVehicleWeightTonnes`) remain optional and simply stay blank for cars. Revisit only if the client asks for car-specific specs.
 2. **Pricing stays GBP-only.** Vehicles are priced and sold in the UK; no indicative multi-currency conversion (BWP/ZAR/NAD) is added. Avoids conversion-rate risk and matches how the business actually prices.
 3. **Route naming: `/vehicles-for-sale`** (not `/our-stock`), matching the client's own copy ("View Vehicles," "Featured Vehicles") and preserving the "-for-sale" SEO-intent suffix pattern the original IA used.
-4. **Keep both seller-facing forms.** `/sell-your-truck` is renamed and kept (business buying stock from private sellers) *and* a new `/request-a-vehicle` is added (customer asking the business to source a specific vehicle). These are different journeys with different intents, not a replacement of one by the other.
+4. **Keep both seller-facing forms.** `/sell-your-truck` is renamed and kept (business buying stock from private sellers) _and_ a new `/request-a-vehicle` is added (customer asking the business to source a specific vehicle). These are different journeys with different intents, not a replacement of one by the other.
 5. **Rename the repo, package, and (future) Vercel project** to a Calculative Automotive-style name now, rather than leaving them named after JFXM. GitHub redirects the old URL automatically, so this is low-risk.
 6. **Full re-spec (Approach A), not a targeted patch.** The four approved spec documents get rewritten via the same audit discipline used to build them originally, rather than find-and-replace patching. Reasoning: this project has run on documentation-before-code the entire session (ADRs, the content-confirmation-list process, spec-before-build); a patch risks leaving JFXM-specific assumptions (UK-only VAT framing, truck-only FAQ content, trust-signal claims) uncaught in a document that's supposed to be the source of truth for a real client engagement.
 7. **Visual identity (palette, type) is explicitly out of scope for this spec.** Nothing in the supplied copy specifies a palette or brand mark. Redesigning the visual identity is treated as a separate, later piece of work run through the frontend-design skill on its own — not folded into this content/architecture rebrand, to avoid scope creep in an already-large spec.
@@ -63,16 +63,16 @@ Each captured with the reasoning given at the time:
 
 ### 3. Routes & sitemap
 
-| Route | Change |
-|---|---|
-| `/` | Content rewritten; structure changes per §4 |
-| `/vehicles-for-sale` | Renamed from `/used-trucks-for-sale`; same catalogue mechanics |
-| `/vehicles-for-sale/[slug]` | Renamed from `/used-trucks-for-sale/[slug]`; same detail mechanics |
-| `/sell-your-vehicle` | Renamed from `/sell-your-truck`; same seller-intake concept, copy rewritten for cars+trucks |
-| `/request-a-vehicle` | **New.** Bespoke sourcing-request form: make, model, year, budget, contact details |
-| `/faqs`, `/about-us`, `/contact-us` | Unchanged in shape; content rewritten for the new business |
-| `/privacy-policy`, `/cookie-policy`, `/terms-and-conditions` | Unchanged; legal entity name pending confirmation (§6) |
-| `/studio` | Unchanged |
+| Route                                                        | Change                                                                                      |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `/`                                                          | Content rewritten; structure changes per §4                                                 |
+| `/vehicles-for-sale`                                         | Renamed from `/used-trucks-for-sale`; same catalogue mechanics                              |
+| `/vehicles-for-sale/[slug]`                                  | Renamed from `/used-trucks-for-sale/[slug]`; same detail mechanics                          |
+| `/sell-your-vehicle`                                         | Renamed from `/sell-your-truck`; same seller-intake concept, copy rewritten for cars+trucks |
+| `/request-a-vehicle`                                         | **New.** Bespoke sourcing-request form: make, model, year, budget, contact details          |
+| `/faqs`, `/about-us`, `/contact-us`                          | Unchanged in shape; content rewritten for the new business                                  |
+| `/privacy-policy`, `/cookie-policy`, `/terms-and-conditions` | Unchanged; legal entity name pending confirmation (§6)                                      |
+| `/studio`                                                    | Unchanged                                                                                   |
 
 Redirects `/used-trucks-for-sale*` → `/vehicles-for-sale*` and `/sell-your-truck*` → `/sell-your-vehicle*` are added to `next.config.ts` as a precaution, though this repository has not been deployed publicly under the JFXM name.
 
@@ -111,12 +111,12 @@ Same governance pattern as `docs/04-content-confirmation-list.md`. Nothing below
 ### Explicitly out of scope
 
 - Visual/palette redesign (deferred to a separate frontend-design pass).
-- Implementation itself — this document defines *what*, not *how*; a `superpowers:writing-plans` plan follows.
+- Implementation itself — this document defines _what_, not _how_; a `superpowers:writing-plans` plan follows.
 - Detailed field-level design of `/request-a-vehicle` and `/sell-your-vehicle` beyond their existence and routing (§5).
 
 ## Open questions for the client (not blocking implementation start)
 
-These do not block building the *structure* described above, but block actually publishing content into it:
+These do not block building the _structure_ described above, but block actually publishing content into it:
 
 1. Real phone number and confirmation that the given email is monitored.
 2. Legal entity name, company registration number, VAT-equivalent (if any) for footer/terms.
