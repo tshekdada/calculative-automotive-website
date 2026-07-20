@@ -478,7 +478,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/features/content/adapters/sanity/repository.ts
 // Variable: pageBySlugQuery
-// Query: *[_type == "page" && !(_id in path("drafts.**")) && slug.current == $slug][0]{    title,    "slug": slug.current,    "updatedAt": _updatedAt,    body[]{      ...,      _type == "image" => { "url": asset->url, "alt": alt }    }  }
+// Query: *[_type == "page" && !(_id in path("drafts.**")) && slug.current == $slug][0]{    title,    "slug": slug.current,    "updatedAt": _updatedAt,    body[]{      ...,      _type == "image" && !defined(asset) => null,      _type == "image" => { "url": asset->url, "alt": coalesce(alt, "") }    }  }
 export type PageBySlugQueryResult = {
   title: string
   slug: string
@@ -507,7 +507,7 @@ export type PageBySlugQueryResult = {
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
-        alt: string | null
+        alt: string | ''
         _type: 'image'
         _key: string
         url: string | null
@@ -677,7 +677,7 @@ export type SiteSettingsQueryResult = {
 import '@sanity/client'
 declare module '@sanity/client' {
   interface SanityQueries {
-    '*[_type == "page" && !(_id in path("drafts.**")) && slug.current == $slug][0]{\n    title,\n    "slug": slug.current,\n    "updatedAt": _updatedAt,\n    body[]{\n      ...,\n      _type == "image" => { "url": asset->url, "alt": alt }\n    }\n  }': PageBySlugQueryResult
+    '*[_type == "page" && !(_id in path("drafts.**")) && slug.current == $slug][0]{\n    title,\n    "slug": slug.current,\n    "updatedAt": _updatedAt,\n    body[]{\n      ...,\n      _type == "image" && !defined(asset) => null,\n      _type == "image" => { "url": asset->url, "alt": coalesce(alt, "") }\n    }\n  }': PageBySlugQueryResult
     '*[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  stockNumber,\n  status,\n  soldAt,\n  "make": make->name,\n  model,\n  "bodyType": bodyType->name,\n  year,\n  plateCode,\n  axleConfig,\n  transmission,\n  mileageKm,\n  colour,\n  registration,\n  fuelType,\n  engineSize,\n  powerHp,\n  condition,\n  emissionsClass,\n  cabType,\n  wheelbaseMm,\n  grossVehicleWeightTonnes,\n  price,\n  currency,\n  priceOnApplication,\n  priceQualifier,\n  shortDescription,\n  description,\n  features,\n  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },\n  videoUrl,\n  exportAvailable,\n  ukDeliveryAvailable,\n  shippingQuoteAvailable,\n  featured,\n  publishedAt,\n  seoTitle,\n  seoDescription\n}': ListVehiclesQueryResult
     '*[_type == "vehicle" && !(_id in path("drafts.**")) && slug.current == $slug][0] {\n  _id,\n  title,\n  "slug": slug.current,\n  stockNumber,\n  status,\n  soldAt,\n  "make": make->name,\n  model,\n  "bodyType": bodyType->name,\n  year,\n  plateCode,\n  axleConfig,\n  transmission,\n  mileageKm,\n  colour,\n  registration,\n  fuelType,\n  engineSize,\n  powerHp,\n  condition,\n  emissionsClass,\n  cabType,\n  wheelbaseMm,\n  grossVehicleWeightTonnes,\n  price,\n  currency,\n  priceOnApplication,\n  priceQualifier,\n  shortDescription,\n  description,\n  features,\n  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },\n  videoUrl,\n  exportAvailable,\n  ukDeliveryAvailable,\n  shippingQuoteAvailable,\n  featured,\n  publishedAt,\n  seoTitle,\n  seoDescription\n}': VehicleBySlugQueryResult
     '*[_type == "siteSettings"][0]{\n    businessName,\n    phone,\n    whatsappNumber,\n    email,\n    addressLines,\n    openingHours,\n    appointmentNotice,\n    socialLinks,\n    shippingDestinations,\n    organisationLegalName,\n    vatNumber,\n    companyRegNumber,\n    footerText\n  }': SiteSettingsQueryResult
