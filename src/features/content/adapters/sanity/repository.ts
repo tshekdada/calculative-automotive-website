@@ -13,9 +13,8 @@ export const pageBySlugQuery = defineQuery(
     title,
     "slug": slug.current,
     "updatedAt": _updatedAt,
-    body[]{
+    body[!(_type == "image" && !defined(asset))]{
       ...,
-      _type == "image" && !defined(asset) => null,
       _type == "image" => { "url": asset->url, "alt": coalesce(alt, "") }
     }
   }`,
