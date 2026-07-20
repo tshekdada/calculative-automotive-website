@@ -1,8 +1,8 @@
 {
-  "name": "jfxm-exports-website",
+  "name": "calculative-automotive-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Commercial vehicle marketplace for JFXM Exports",
+  "description": "Vehicle marketplace for Calculative Automotive",
   "engines": {
     "node": ">=22.13 <23",
     "npm": ">=10"

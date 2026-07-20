@@ -1,6 +1,6 @@
-# JFXM Exports Marketplace
+# Calculative Automotive Marketplace
 
-Production foundation for JFXM Exports' commercial vehicle marketplace.
+Production foundation for Calculative Automotive's vehicle marketplace.
 
 The repository contains the architecture, development tooling, quality gates,
 the Sanity content model with an embedded Studio at `/studio`, and public
@@ -72,5 +72,5 @@ vulnerability alerts.
 
 ## Ownership and support
 
-This is proprietary software owned by JFXM Exports. Report security concerns
+This is proprietary software owned by Calculative Automotive. Report security concerns
 using the private process in [SECURITY.md](SECURITY.md).
