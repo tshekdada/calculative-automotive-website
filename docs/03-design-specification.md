@@ -111,7 +111,7 @@ Mobile-first: this is the design baseline.
 Four columns desktop / stacked mobile:
 
 1. **JFXM Exports** — one-line description, "Viewing strictly by appointment only", social icons (Facebook, LinkedIn).
-2. **Explore** — the six main pages.
+2. **Explore** — the same four nav links as the header (§5): Sell Your Truck, FAQs, About Us, Contact Us. Matches the header nav exactly — no "Home" item (the logo/masthead link covers that) and no separate vehicle-catalogue item (reached via the header button and homepage hero CTAs).
 3. **Contact** — phone (tel:), mobile/WhatsApp (wa.me), email (mailto:), Ashby De La Zouch, Leicestershire, England; Mon–Sat 9.00–17.00, Sunday closed.
 4. **Legal & company** — Privacy Policy, Cookie Policy, Terms & Conditions; VAT No 980 6442 04; Company Reg No 7053726.
 
