@@ -21,10 +21,12 @@ The working forms (Turnstile bot protection, Resend email delivery, Sell's up-to
 ## Architecture
 
 **Two new features:**
+
 - `features/content` — domain + Sanity adapter + repository for the `page` document type, fetched by slug. Powers About Us and the three legal pages.
 - `features/faqs` — domain + adapter + repository for `faqCategory`/`faq`, returning categories with their questions grouped and sorted (matches design spec §14: grouped accordion, CMS-controlled order).
 
 **`features/settings` domain gains two new field groups**, mirroring the existing `sell*` pattern added in ADR 0005:
+
 - Sell Your Vehicle: `sellHeading`, `sellProposition` (portable text), `sellAcceptedTypes`, `sellConfirmationMessage` — schema and Studio tab already exist (ADR 0005); only the domain type, Zod mapper, and GROQ projection are missing.
 - Request a Vehicle: new `siteSettings` group `requestVehicle` with `requestHeading` (string), `requestIntro` (portable text), `requestConfirmationMessage` (text) — same shape as `sell`, added the same way (schema + domain + adapter + GROQ + typegen).
 
@@ -34,14 +36,14 @@ Contact Us and About Us need **no new settings fields** — phone, WhatsApp, ema
 
 ## Routes
 
-| Route | Content source | Notes |
-|---|---|---|
-| `/about-us` | `page` doc (slug `about-us`) + settings facts block | CTA panel to catalogue/Contact is static, code-owned |
-| `/faqs` | `faqCategory` + `faq` | Grouped accordion, disclosure pattern (`aria-expanded`/`aria-controls`), `#anchor` links, `FAQPage` structured data, closing CTA |
-| `/privacy-policy`, `/cookie-policy`, `/terms-and-conditions` | `page` docs, one shared dynamic route | Single `(legal)/[slug]/page.tsx`, slug allow-listed to exactly these three (404 otherwise) — route names stay code-controlled, not CMS-open |
-| `/sell-your-vehicle` | `siteSettings.sell*` | Stubbed form; alternative-contact block (call/WhatsApp) |
-| `/contact-us` | existing `SiteSettings` fields | Contact-details card + stubbed general enquiry form (Name/Email/Phone/Subject/Message/consent) |
-| `/request-a-vehicle` | `siteSettings.requestVehicle*` (new) | Stubbed form (make/model/year/budget/contact); added to `primaryNavigation` |
+| Route                                                        | Content source                                      | Notes                                                                                                                                       |
+| ------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/about-us`                                                  | `page` doc (slug `about-us`) + settings facts block | CTA panel to catalogue/Contact is static, code-owned                                                                                        |
+| `/faqs`                                                      | `faqCategory` + `faq`                               | Grouped accordion, disclosure pattern (`aria-expanded`/`aria-controls`), `#anchor` links, `FAQPage` structured data, closing CTA            |
+| `/privacy-policy`, `/cookie-policy`, `/terms-and-conditions` | `page` docs, one shared dynamic route               | Single `(legal)/[slug]/page.tsx`, slug allow-listed to exactly these three (404 otherwise) — route names stay code-controlled, not CMS-open |
+| `/sell-your-vehicle`                                         | `siteSettings.sell*`                                | Stubbed form; alternative-contact block (call/WhatsApp)                                                                                     |
+| `/contact-us`                                                | existing `SiteSettings` fields                      | Contact-details card + stubbed general enquiry form (Name/Email/Phone/Subject/Message/consent)                                              |
+| `/request-a-vehicle`                                         | `siteSettings.requestVehicle*` (new)                | Stubbed form (make/model/year/budget/contact); added to `primaryNavigation`                                                                 |
 
 ## Content & empty states
 

@@ -195,7 +195,12 @@ export const portableTextImageSchema = z.object({
 })
 
 export const portableTextContentSchema = z
-  .array(z.discriminatedUnion('_type', [portableTextBlockSchema, portableTextImageSchema]))
+  .array(
+    z.discriminatedUnion('_type', [
+      portableTextBlockSchema,
+      portableTextImageSchema,
+    ]),
+  )
   .nullish()
   .transform((value) => value ?? [])
 
@@ -279,9 +284,10 @@ describe('PortableText', () => {
 
     render(<PortableText content={content} />)
 
-    expect(
-      screen.getByRole('link', { name: 'contact us' }),
-    ).toHaveAttribute('href', '/contact-us')
+    expect(screen.getByRole('link', { name: 'contact us' })).toHaveAttribute(
+      'href',
+      '/contact-us',
+    )
   })
 
   it('groups consecutive bullet items into one list', () => {
@@ -369,7 +375,11 @@ type PortableTextProps = Readonly<{
 }>
 
 type Group =
-  | Readonly<{ type: 'list'; listItem: 'bullet' | 'number'; blocks: readonly PortableTextBlock[] }>
+  | Readonly<{
+      type: 'list'
+      listItem: 'bullet' | 'number'
+      blocks: readonly PortableTextBlock[]
+    }>
   | Readonly<{ type: 'node'; node: PortableTextNode }>
 
 export function PortableText({ content }: PortableTextProps) {
@@ -1408,9 +1418,7 @@ export const faqCategoriesQuery = defineQuery(
   }`,
 )
 
-export function createSanityFaqsRepository(
-  fetch: SanityFetch,
-): FaqsRepository {
+export function createSanityFaqsRepository(fetch: SanityFetch): FaqsRepository {
   return {
     async listFaqCategories() {
       return parseFaqCategories(await fetch(faqCategoriesQuery))
@@ -1785,9 +1793,10 @@ export default async function FaqsPage() {
               <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(
-                    faqStructuredData(categories),
-                  ).replace(/</g, '\\u003c'),
+                  __html: JSON.stringify(faqStructuredData(categories)).replace(
+                    /</g,
+                    '\\u003c',
+                  ),
                 }}
               />
               <FaqAccordion categories={categories} />
@@ -2210,7 +2219,7 @@ it('maps request-a-vehicle fields when present', () => {
         children: [
           {
             _type: 'span',
-            text: "Tell us the make, model, year, and your budget.",
+            text: 'Tell us the make, model, year, and your budget.',
           },
         ],
       },
@@ -2406,7 +2415,12 @@ export default async function SellYourVehiclePage() {
         <Container className="max-w-2xl">
           <form className="space-y-5" aria-describedby="sell-form-status">
             <div className="grid gap-5 sm:grid-cols-2">
-              <TextField id="sell-name" name="name" label="Full name" required />
+              <TextField
+                id="sell-name"
+                name="name"
+                label="Full name"
+                required
+              />
               <TextField
                 id="sell-company"
                 name="company"
@@ -2433,7 +2447,11 @@ export default async function SellYourVehiclePage() {
               <TextField id="sell-year" name="year" label="Year" required />
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
-              <TextField id="sell-mileage" name="mileage" label="Mileage (km)" />
+              <TextField
+                id="sell-mileage"
+                name="mileage"
+                label="Mileage (km)"
+              />
               <SelectField id="sell-gearbox" name="gearbox" label="Gearbox">
                 <option value="manual">Manual</option>
                 <option value="automatic">Automatic</option>
@@ -2456,20 +2474,18 @@ export default async function SellYourVehiclePage() {
                 Get a Price For Your Vehicle
               </Button>
               <p id="sell-form-status" className="mt-2 text-sm text-slate-600">
-                Online submission is coming soon. For now, call or WhatsApp us
-                — details below.
+                Online submission is coming soon. For now, call or WhatsApp us —
+                details below.
               </p>
             </div>
           </form>
         </Container>
       </Section>
       <Section>
-        <Container className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-slate-200 p-6 md:p-8">
+        <Container className="rounded-card flex flex-wrap items-center justify-between gap-4 border border-slate-200 p-6 md:p-8">
           <div>
             <h2 className="text-2xl font-semibold">Prefer to talk?</h2>
-            <p className="mt-1 text-slate-600">
-              Call or WhatsApp us directly.
-            </p>
+            <p className="mt-1 text-slate-600">Call or WhatsApp us directly.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             {settings?.phone ? (
@@ -2626,10 +2642,7 @@ export default async function ContactUsPage() {
                 <div>
                   <dt className="text-navy-900 font-semibold">Email</dt>
                   <dd>
-                    <a
-                      className="underline"
-                      href={`mailto:${settings.email}`}
-                    >
+                    <a className="underline" href={`mailto:${settings.email}`}>
                       {settings.email}
                     </a>
                   </dd>
@@ -2647,9 +2660,7 @@ export default async function ContactUsPage() {
               ) : null}
               {settings?.openingHours ? (
                 <div>
-                  <dt className="text-navy-900 font-semibold">
-                    Opening hours
-                  </dt>
+                  <dt className="text-navy-900 font-semibold">Opening hours</dt>
                   <dd>{settings.openingHours}</dd>
                 </div>
               ) : null}
@@ -2817,7 +2828,11 @@ Create `src/app/(site)/request-a-vehicle/page.tsx`:
 import type { Metadata } from 'next'
 
 import { PortableText } from '@/components/content/portable-text'
-import { CheckboxField, TextField, TextareaField } from '@/components/forms/field'
+import {
+  CheckboxField,
+  TextField,
+  TextareaField,
+} from '@/components/forms/field'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { Button } from '@/components/ui/button'
@@ -2846,8 +2861,8 @@ export default async function RequestAVehiclePage() {
             </div>
           ) : (
             <p className="mt-4 text-lg text-slate-600">
-              Tell us the make, model, year, and your budget, and our team
-              will source the right vehicle for you.
+              Tell us the make, model, year, and your budget, and our team will
+              source the right vehicle for you.
             </p>
           )}
         </Container>
@@ -2884,17 +2899,9 @@ export default async function RequestAVehiclePage() {
                 label="Model"
                 required
               />
-              <TextField
-                id="request-year"
-                name="year"
-                label="Year (approx.)"
-              />
+              <TextField id="request-year" name="year" label="Year (approx.)" />
             </div>
-            <TextField
-              id="request-budget"
-              name="budget"
-              label="Budget (GBP)"
-            />
+            <TextField id="request-budget" name="budget" label="Budget (GBP)" />
             <TextareaField
               id="request-notes"
               name="notes"
@@ -2915,8 +2922,8 @@ export default async function RequestAVehiclePage() {
                 id="request-form-status"
                 className="mt-2 text-sm text-slate-600"
               >
-                Online submission is coming soon. Please contact us directly
-                in the meantime.
+                Online submission is coming soon. Please contact us directly in
+                the meantime.
               </p>
             </div>
           </form>
