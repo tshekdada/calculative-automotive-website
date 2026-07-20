@@ -8,7 +8,7 @@ export function CatalogueSortControl({
   queryString: string
 }) {
   return (
-    <form action="/used-trucks-for-sale" className="flex items-center gap-2">
+    <form action="/vehicles-for-sale" className="flex items-center gap-2">
       {Array.from(new URLSearchParams(queryString)).map(
         ([name, value], index) =>
           name === 'sort' || name === 'page' ? null : (

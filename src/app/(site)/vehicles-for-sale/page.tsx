@@ -17,10 +17,10 @@ import {
 import { getInventoryRepository } from '@/server/inventory'
 
 export const metadata: Metadata = {
-  title: 'Used Trucks For Sale',
+  title: 'Vehicles For Sale',
   description:
-    'Browse used commercial vehicles available for UK sale and worldwide export from JFXM Exports.',
-  alternates: { canonical: '/used-trucks-for-sale' },
+    'Browse quality cars and trucks sourced from the UK for export to Botswana, Zimbabwe, Namibia, and South Africa.',
+  alternates: { canonical: '/vehicles-for-sale' },
 }
 
 type CataloguePageProps = Readonly<{
@@ -41,11 +41,9 @@ export default async function CataloguePage({
     <>
       <Section className="border-b border-slate-100 pb-8">
         <Container>
-          <h1 className="text-3xl font-bold md:text-4xl">
-            Used Trucks For Sale
-          </h1>
+          <h1 className="text-3xl font-bold md:text-4xl">Vehicles For Sale</h1>
           <p className="mt-3 max-w-3xl text-lg text-slate-600">
-            Browse commercial vehicles for UK use and worldwide export. Search
+            Browse quality cars and trucks for export to Southern Africa. Search
             by make, model, body type, registration, or stock number.
           </p>
         </Container>
@@ -95,7 +93,7 @@ export default async function CataloguePage({
                           ...query,
                           page,
                         })
-                        return `/used-trucks-for-sale${pageQuery ? `?${pageQuery}` : ''}`
+                        return `/vehicles-for-sale${pageQuery ? `?${pageQuery}` : ''}`
                       }}
                     />
                   </div>
@@ -103,7 +101,7 @@ export default async function CataloguePage({
               ) : (
                 <div className="rounded-card bg-grey-50 border border-slate-200 p-8 text-center">
                   <h2 className="text-2xl font-semibold">
-                    No trucks match your filters
+                    No vehicles match your filters
                   </h2>
                   <p className="mt-2 text-slate-600">
                     Clear the filters or contact us about the vehicle you need.
@@ -111,7 +109,7 @@ export default async function CataloguePage({
                   <div className="mt-5 flex flex-wrap justify-center gap-3">
                     <Link
                       className="rounded-button bg-navy-700 px-5 py-3 font-semibold text-white"
-                      href={'/used-trucks-for-sale' as Route}
+                      href={'/vehicles-for-sale' as Route}
                     >
                       Clear filters
                     </Link>

@@ -17,7 +17,7 @@ export function CatalogueFilters({
   const searchId = `${idPrefix}-search`
 
   return (
-    <form action="/used-trucks-for-sale" className="space-y-5">
+    <form action="/vehicles-for-sale" className="space-y-5">
       <div>
         <label htmlFor={searchId} className="font-medium">
           Search stock
@@ -88,7 +88,7 @@ export function CatalogueFilters({
           Apply filters
         </button>
         <Link
-          href={'/used-trucks-for-sale' as Route}
+          href={'/vehicles-for-sale' as Route}
           className="rounded-button border-navy-700 text-navy-700 inline-flex min-h-11 items-center justify-center border font-semibold"
         >
           Clear filters

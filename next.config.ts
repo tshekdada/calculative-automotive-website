@@ -18,6 +18,20 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/used-trucks-for-sale/:path*',
+        destination: '/vehicles-for-sale/:path*',
+        permanent: true,
+      },
+      {
+        source: '/sell-your-truck/:path*',
+        destination: '/sell-your-vehicle/:path*',
+        permanent: true,
+      },
+    ]
+  },
   turbopack: {
     root: process.cwd(),
   },

@@ -33,7 +33,7 @@ describe('VehicleCard', () => {
 
     expect(
       screen.getByRole('link', { name: /2016 Scania P410 Tipper/i }),
-    ).toHaveAttribute('href', '/used-trucks-for-sale/scania-p410-tipper-2458')
+    ).toHaveAttribute('href', '/vehicles-for-sale/scania-p410-tipper-2458')
     expect(screen.getByText('Reserved')).toBeInTheDocument()
     expect(screen.getByText('£17,950')).toBeInTheDocument()
     expect(screen.getByText('Stock #2458')).toBeInTheDocument()

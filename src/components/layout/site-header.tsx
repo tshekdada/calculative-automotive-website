@@ -47,7 +47,7 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
             </a>
           ) : null}
           <div className="hidden xl:block">
-            <ButtonLink href="/used-trucks-for-sale">View Trucks</ButtonLink>
+            <ButtonLink href="/vehicles-for-sale">View Vehicles</ButtonLink>
           </div>
           {settings?.phone ? (
             <a

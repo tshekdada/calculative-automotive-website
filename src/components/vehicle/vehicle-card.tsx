@@ -30,7 +30,7 @@ export function VehicleCard({ vehicle }: VehicleCardProps) {
   return (
     <article className="h-full">
       <Link
-        href={`/used-trucks-for-sale/${vehicle.slug}` as Route}
+        href={`/vehicles-for-sale/${vehicle.slug}` as Route}
         className="group rounded-card shadow-card hover:shadow-card-hover flex h-full flex-col overflow-hidden border border-slate-100 bg-white transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5"
       >
         <div className="relative aspect-4/3 overflow-hidden bg-slate-100">

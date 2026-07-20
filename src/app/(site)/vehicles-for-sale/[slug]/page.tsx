@@ -39,13 +39,13 @@ export async function generateMetadata({
   const description =
     vehicle.seoDescription ??
     vehicle.shortDescription ??
-    `${vehicle.title}, stock #${vehicle.stockNumber}, ${price}. Contact JFXM Exports for details.`
+    `${vehicle.title}, stock #${vehicle.stockNumber}, ${price}. Contact Calculative Automotive for details.`
   const image = vehicle.images[0]
 
   return {
     title,
     description,
-    alternates: { canonical: `/used-trucks-for-sale/${vehicle.slug}` },
+    alternates: { canonical: `/vehicles-for-sale/${vehicle.slug}` },
     openGraph: {
       title,
       description,
@@ -91,7 +91,7 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
         <Breadcrumbs
           items={[
             { label: 'Home', href: '/' },
-            { label: 'Used Trucks For Sale', href: '/used-trucks-for-sale' },
+            { label: 'Vehicles For Sale', href: '/vehicles-for-sale' },
             { label: vehicle.title },
           ]}
         />
@@ -197,7 +197,7 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
       </Suspense>
       <Container className="pb-12">
         <Link
-          href={'/used-trucks-for-sale' as Route}
+          href={'/vehicles-for-sale' as Route}
           className="text-navy-600 font-semibold hover:underline"
         >
           ← Back to inventory
