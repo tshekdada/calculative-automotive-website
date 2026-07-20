@@ -716,6 +716,7 @@ reference, and adds permanent redirects from the old paths."
 - Modify: `src/components/layout/site-footer.tsx:15`
 - Modify: `src/sanity/config.ts:13-14`
 - Modify: `src/sanity/schemas/site-settings.ts` (two description strings)
+- Modify: `src/sanity/schemas/vehicle.ts` (four truck-only field description hints)
 - Modify: `src/app/(site)/page.tsx`
 - Modify: `src/app/(site)/page.test.tsx`
 - Modify: `tests/e2e/home.spec.ts`
