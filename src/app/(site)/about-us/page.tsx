@@ -1,4 +1,5 @@
-import type { Metadata } from 'next'
+import type { Metadata, Route } from 'next'
+import Link from 'next/link'
 
 import { PortableText } from '@/components/content/portable-text'
 import { Container } from '@/components/layout/container'
@@ -44,9 +45,12 @@ export default async function AboutUsPage() {
             <p className="mt-6 max-w-2xl text-lg text-slate-600">
               We&rsquo;re putting the finishing touches on our story. In the
               meantime,{' '}
-              <a className="text-navy-600 underline" href="/contact-us">
+              <Link
+                className="text-navy-600 underline"
+                href={'/contact-us' as Route}
+              >
                 get in touch
-              </a>{' '}
+              </Link>{' '}
               — we&rsquo;d love to help.
             </p>
           )}

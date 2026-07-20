@@ -113,12 +113,12 @@ export default async function CataloguePage({
                     >
                       Clear filters
                     </Link>
-                    <a
+                    <Link
                       className="rounded-button border-navy-700 text-navy-700 border px-5 py-3 font-semibold"
-                      href="/contact-us"
+                      href={'/contact-us' as Route}
                     >
                       Contact us
-                    </a>
+                    </Link>
                   </div>
                 </div>
               )}
