@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 
 import { Button, ButtonLink } from './button'
 
@@ -43,5 +43,18 @@ describe('ButtonLink', () => {
     const link = screen.getByRole('link', { name: 'Call +44 1530 589033' })
     expect(link.tagName).toBe('A')
     expect(link).toHaveAttribute('href', 'tel:+441530589033')
+  })
+
+  it('calls onClick for an internal link, e.g. to close a menu on navigate', () => {
+    const onClick = vi.fn()
+    render(
+      <ButtonLink href="/vehicles-for-sale" onClick={onClick}>
+        View vehicles
+      </ButtonLink>,
+    )
+
+    fireEvent.click(screen.getByRole('link', { name: 'View vehicles' }))
+
+    expect(onClick).toHaveBeenCalledOnce()
   })
 })

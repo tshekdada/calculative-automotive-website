@@ -59,6 +59,28 @@ test.describe('application shell', () => {
     ).toBeInViewport()
   })
 
+  test('offers View Vehicles and Featured Vehicles in the mobile menu', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('dialog', { name: 'Main menu' })
+
+    await expect(
+      menu.getByRole('link', { name: 'View Vehicles' }),
+    ).toBeVisible()
+    await expect(
+      menu.getByRole('link', { name: 'Featured Vehicles' }),
+    ).toBeVisible()
+
+    await menu.getByRole('link', { name: 'View Vehicles' }).click()
+
+    await expect(page).toHaveURL('/vehicles-for-sale')
+    await expect(menu).not.toBeVisible()
+  })
+
   test('declares the document language', async ({ page }) => {
     await page.goto('/')
 

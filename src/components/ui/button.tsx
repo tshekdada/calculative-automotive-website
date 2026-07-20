@@ -61,6 +61,7 @@ type ButtonLinkProps = Readonly<{
   className?: string
   external?: boolean
   ariaLabel?: string
+  onClick?: () => void
 }>
 
 export function ButtonLink({
@@ -69,11 +70,13 @@ export function ButtonLink({
   className,
   external = false,
   href,
+  onClick,
   variant = 'primary',
 }: ButtonLinkProps) {
   const props = {
     className: buttonClassName(variant, className),
     'aria-label': ariaLabel,
+    onClick,
   }
 
   return external ? (

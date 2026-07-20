@@ -105,6 +105,23 @@ export function MobileNavigation({ settings }: MobileNavigationProps) {
                     <CloseIcon />
                   </button>
                 </div>
+                <div className="mt-4 shrink-0 space-y-3 sm:mt-6">
+                  <ButtonLink
+                    href="/vehicles-for-sale"
+                    className="w-full"
+                    onClick={() => setOpen(false)}
+                  >
+                    View Vehicles
+                  </ButtonLink>
+                  <ButtonLink
+                    href="/#featured-vehicles"
+                    variant="secondary"
+                    className="w-full"
+                    onClick={() => setOpen(false)}
+                  >
+                    Featured Vehicles
+                  </ButtonLink>
+                </div>
                 <nav className="mt-4 shrink-0 sm:mt-6" aria-label="Mobile">
                   <ul>
                     {primaryNavigation.map((item) => (
