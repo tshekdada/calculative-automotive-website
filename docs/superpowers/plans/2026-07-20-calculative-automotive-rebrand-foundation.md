@@ -711,6 +711,7 @@ reference, and adds permanent redirects from the old paths."
 
 **Files:**
 
+- Modify: `src/app/layout.tsx:26-27` (root metadata title/template — used site-wide via Next.js metadata inheritance)
 - Modify: `src/components/layout/site-header.tsx:22,24`
 - Modify: `src/components/layout/site-footer.tsx:15`
 - Modify: `src/sanity/config.ts:13-14`
@@ -770,7 +771,36 @@ export default function HomePage() {
 Run: `npx vitest run "src/app/(site)/page.test.tsx"`
 Expected: PASS.
 
-- [ ] **Step 5: Update the header brand mark**
+- [ ] **Step 5: Update the site-wide metadata title (`src/app/layout.tsx`)**
+
+This is the root layout's `metadata` export — Next.js uses `title.template` to build every page's browser-tab title (e.g. a page setting `title: 'Vehicles For Sale'` currently renders as "Vehicles For Sale | JFXM Exports"). Change:
+
+```tsx
+export const metadata: Metadata = {
+  metadataBase: new URL(appUrl),
+  title: {
+    default: 'JFXM Exports',
+    template: '%s | JFXM Exports',
+  },
+  description: 'Commercial vehicles sourced for businesses worldwide.',
+}
+```
+
+to:
+
+```tsx
+export const metadata: Metadata = {
+  metadataBase: new URL(appUrl),
+  title: {
+    default: 'Calculative Automotive',
+    template: '%s | Calculative Automotive',
+  },
+  description:
+    'Quality cars and trucks sourced from the UK for export to Southern Africa.',
+}
+```
+
+- [ ] **Step 6: Update the header brand mark**
 
 In `src/components/layout/site-header.tsx`, change:
 
@@ -788,7 +818,7 @@ to:
           Calculative <span className="text-navy-600">Automotive</span>
 ```
 
-- [ ] **Step 6: Update the footer fallback business name**
+- [ ] **Step 7: Update the footer fallback business name**
 
 In `src/components/layout/site-footer.tsx`, change:
 
@@ -802,7 +832,7 @@ to:
 const businessName = settings?.businessName ?? 'Calculative Automotive'
 ```
 
-- [ ] **Step 7: Update the Sanity Studio config**
+- [ ] **Step 8: Update the Sanity Studio config**
 
 In `src/sanity/config.ts`, change:
 
@@ -818,7 +848,7 @@ to:
   title: 'Calculative Automotive',
 ```
 
-- [ ] **Step 8: Update Sanity schema description hints**
+- [ ] **Step 9: Update Sanity schema description hints**
 
 In `src/sanity/schemas/site-settings.ts`, change:
 
@@ -846,7 +876,7 @@ to:
         'Used when a page has no title of its own, e.g. "Vehicles for Sale & Export | Calculative Automotive".',
 ```
 
-- [ ] **Step 9: Mark truck-only vehicle fields as such**
+- [ ] **Step 10: Mark truck-only vehicle fields as such**
 
 Cars now share the `vehicle` schema with trucks (design spec §2 — no new fields). In `src/sanity/schemas/vehicle.ts`, update four field descriptions so editors don't feel obliged to fill truck-only specs for a car:
 
@@ -926,16 +956,16 @@ to:
     }),
 ```
 
-- [ ] **Step 10: Update test fixture strings for consistency**
+- [ ] **Step 11: Update test fixture strings for consistency**
 
 In `src/features/settings/adapters/sanity/map-settings.test.ts`, replace every occurrence of `'JFXM Exports'` with `'Calculative Automotive'` and `'JFXM Exports Ltd'` with `'Calculative Automotive Ltd'` (four occurrences total: the `businessName` field in the first test's input, the same test's assertion, the sparse-document test's input, and `organisationLegalName`). These are arbitrary fixture values with no behavioral significance — the change is for repository hygiene only.
 
-- [ ] **Step 11: Run the full quality gate**
+- [ ] **Step 12: Run the full quality gate**
 
 Run: `npm run check && npm run build`
 Expected: all pass.
 
-- [ ] **Step 12: Commit**
+- [ ] **Step 13: Commit**
 
 ```bash
 git add -A
