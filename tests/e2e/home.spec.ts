@@ -1,13 +1,62 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('application shell', () => {
-  test('serves the placeholder homepage', async ({ page }) => {
+  test('serves the homepage', async ({ page }) => {
     await page.goto('/')
 
     await expect(
       page.getByRole('heading', { level: 1, name: 'Calculative Automotive' }),
     ).toBeVisible()
     await expect(page.getByRole('contentinfo')).toBeVisible()
+  })
+
+  test('omits Home and Vehicles For Sale from the primary nav', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', {
+        name: 'Home',
+        exact: true,
+      }),
+    ).toHaveCount(0)
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Main' })
+        .getByRole('link', { name: 'Vehicles For Sale' }),
+    ).toHaveCount(0)
+  })
+
+  test('routes the hero\'s "View Vehicles" CTA to the catalogue', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    // The header also carries a persistent "View Vehicles" button to the
+    // same destination — scope to the hero (main landmark) specifically.
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: 'View Vehicles' })
+      .click()
+
+    await expect(page).toHaveURL('/vehicles-for-sale')
+  })
+
+  test('scrolls "Featured Vehicles" to the on-page featured section', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: 'Featured Vehicles' })
+      .click()
+
+    await expect(page).toHaveURL('/#featured-vehicles')
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'Latest Trucks In Stock' }),
+    ).toBeInViewport()
   })
 
   test('declares the document language', async ({ page }) => {

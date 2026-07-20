@@ -1,14 +1,34 @@
-export default function HomePage() {
+import { Hero } from '@/components/home/hero'
+import { Container } from '@/components/layout/container'
+import { Section } from '@/components/layout/section'
+import { VehicleGrid } from '@/components/vehicle/vehicle-grid'
+import { selectLatestVehicles } from '@/features/inventory/domain/catalogue'
+import { getInventoryRepository } from '@/server/inventory'
+
+const FEATURED_VEHICLES_LIMIT = 8
+
+export default async function HomePage() {
+  const vehicles = await getInventoryRepository().listVehicles()
+  const featured = selectLatestVehicles(vehicles, FEATURED_VEHICLES_LIMIT)
+
   return (
-    <section className="mx-auto max-w-3xl px-4 py-16">
-      <h1 className="text-3xl font-bold">Calculative Automotive</h1>
-      <p className="mt-4 text-lg">
-        Quality cars and trucks, sourced from the UK for export to Botswana,
-        Zimbabwe, Namibia, and South Africa.
-      </p>
-      <p className="text-muted mt-2">
-        Our new website is being built. This page is a temporary placeholder.
-      </p>
-    </section>
+    <>
+      <Hero />
+      <Section id="featured-vehicles" tone="muted">
+        <Container>
+          <h2 className="text-2xl font-semibold">Latest Trucks In Stock</h2>
+          {featured.length > 0 ? (
+            <div className="mt-6">
+              <VehicleGrid vehicles={featured} />
+            </div>
+          ) : (
+            <p className="mt-4 text-slate-600">
+              New stock is on its way — check back soon, or contact us for
+              what&rsquo;s coming in.
+            </p>
+          )}
+        </Container>
+      </Section>
+    </>
   )
 }
