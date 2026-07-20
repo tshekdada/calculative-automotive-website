@@ -24,6 +24,10 @@ const settingsDocumentSchema = z.object({
     .transform(
       (value): { facebook?: string; linkedin?: string } => value ?? {},
     ),
+  shippingDestinations: z
+    .array(z.object({ country: z.string(), flag: optionalString }))
+    .nullish()
+    .transform((value) => value ?? []),
   organisationLegalName: optionalString,
   vatNumber: optionalString,
   companyRegNumber: optionalString,
@@ -62,6 +66,7 @@ export function parseSiteSettingsDocument(data: unknown): SiteSettings | null {
       facebook: document.socialLinks.facebook,
       linkedin: document.socialLinks.linkedin,
     },
+    shippingDestinations: document.shippingDestinations,
     organisationLegalName: document.organisationLegalName,
     vatNumber: document.vatNumber,
     companyRegNumber: document.companyRegNumber,

@@ -191,6 +191,35 @@ export const siteSettings = defineType({
       ],
     }),
     defineField({
+      name: 'shippingDestinations',
+      title: 'Countries we ship to',
+      type: 'array',
+      group: 'export',
+      description: 'Shown as a "We ship to" list on the homepage.',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'country',
+              title: 'Country',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'flag',
+              title: 'Flag emoji',
+              type: 'string',
+              description: 'Optional, e.g. 🇧🇼',
+            }),
+          ],
+          preview: {
+            select: { title: 'country', subtitle: 'flag' },
+          },
+        },
+      ],
+    }),
+    defineField({
       name: 'defaultSeoTitle',
       title: 'Default search result title',
       type: 'string',

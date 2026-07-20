@@ -48,4 +48,26 @@ describe('parseSiteSettingsDocument', () => {
 
     expect(settings?.whatsappHref).toBe('https://wa.me/447827342388')
   })
+
+  it('maps shipping destinations when present', () => {
+    const settings = parseSiteSettingsDocument({
+      shippingDestinations: [
+        { country: 'Botswana', flag: '🇧🇼' },
+        { country: 'South Africa', flag: '🇿🇦' },
+      ],
+    })
+
+    expect(settings?.shippingDestinations).toEqual([
+      { country: 'Botswana', flag: '🇧🇼' },
+      { country: 'South Africa', flag: '🇿🇦' },
+    ])
+  })
+
+  it('defaults shipping destinations to an empty array when absent', () => {
+    const settings = parseSiteSettingsDocument({
+      businessName: 'Calculative Automotive',
+    })
+
+    expect(settings?.shippingDestinations).toEqual([])
+  })
 })

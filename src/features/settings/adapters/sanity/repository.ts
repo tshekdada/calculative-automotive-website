@@ -18,6 +18,7 @@ export const siteSettingsQuery = defineQuery(
     openingHours,
     appointmentNotice,
     socialLinks,
+    shippingDestinations,
     organisationLegalName,
     vatNumber,
     companyRegNumber,

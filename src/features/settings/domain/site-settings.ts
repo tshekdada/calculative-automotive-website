@@ -3,6 +3,11 @@ export type SocialLinks = Readonly<{
   linkedin?: string
 }>
 
+export type ShippingDestination = Readonly<{
+  country: string
+  flag?: string
+}>
+
 export type SiteSettings = Readonly<{
   businessName?: string
   phone?: string
@@ -14,6 +19,7 @@ export type SiteSettings = Readonly<{
   openingHours?: string
   appointmentNotice?: string
   socialLinks: SocialLinks
+  shippingDestinations: readonly ShippingDestination[]
   organisationLegalName?: string
   vatNumber?: string
   companyRegNumber?: string
