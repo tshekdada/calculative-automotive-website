@@ -146,11 +146,10 @@ export type Page = {
           _type: 'span'
           _key: string
         }>
-        style?:
-          'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+        style?: 'normal' | 'h2' | 'h3'
         listItem?: 'bullet' | 'number'
         markDefs?: Array<{
-          href?: string
+          href: string
           _type: 'link'
           _key: string
         }>
@@ -477,6 +476,45 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint
 
+// Source: src/features/content/adapters/sanity/repository.ts
+// Variable: pageBySlugQuery
+// Query: *[_type == "page" && !(_id in path("drafts.**")) && slug.current == $slug][0]{    title,    "slug": slug.current,    "updatedAt": _updatedAt,    body[]{      ...,      _type == "image" => { "url": asset->url, "alt": alt }    }  }
+export type PageBySlugQueryResult = {
+  title: string
+  slug: string
+  updatedAt: string
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>
+          text?: string
+          _type: 'span'
+          _key: string
+        }>
+        style?: 'h2' | 'h3' | 'normal'
+        listItem?: 'bullet' | 'number'
+        markDefs?: Array<{
+          href: string
+          _type: 'link'
+          _key: string
+        }>
+        level?: number
+        _type: 'block'
+        _key: string
+      }
+    | {
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt: string | null
+        _type: 'image'
+        _key: string
+        url: string | null
+      }
+  >
+} | null
+
 // Source: src/features/inventory/adapters/sanity/repository.ts
 // Variable: listVehiclesQuery
 // Query: *[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  stockNumber,  status,  soldAt,  "make": make->name,  model,  "bodyType": bodyType->name,  year,  plateCode,  axleConfig,  transmission,  mileageKm,  colour,  registration,  fuelType,  engineSize,  powerHp,  condition,  emissionsClass,  cabType,  wheelbaseMm,  grossVehicleWeightTonnes,  price,  currency,  priceOnApplication,  priceQualifier,  shortDescription,  description,  features,  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },  videoUrl,  exportAvailable,  ukDeliveryAvailable,  shippingQuoteAvailable,  featured,  publishedAt,  seoTitle,  seoDescription}
@@ -639,6 +677,7 @@ export type SiteSettingsQueryResult = {
 import '@sanity/client'
 declare module '@sanity/client' {
   interface SanityQueries {
+    '*[_type == "page" && !(_id in path("drafts.**")) && slug.current == $slug][0]{\n    title,\n    "slug": slug.current,\n    "updatedAt": _updatedAt,\n    body[]{\n      ...,\n      _type == "image" => { "url": asset->url, "alt": alt }\n    }\n  }': PageBySlugQueryResult
     '*[_type == "vehicle" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  stockNumber,\n  status,\n  soldAt,\n  "make": make->name,\n  model,\n  "bodyType": bodyType->name,\n  year,\n  plateCode,\n  axleConfig,\n  transmission,\n  mileageKm,\n  colour,\n  registration,\n  fuelType,\n  engineSize,\n  powerHp,\n  condition,\n  emissionsClass,\n  cabType,\n  wheelbaseMm,\n  grossVehicleWeightTonnes,\n  price,\n  currency,\n  priceOnApplication,\n  priceQualifier,\n  shortDescription,\n  description,\n  features,\n  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },\n  videoUrl,\n  exportAvailable,\n  ukDeliveryAvailable,\n  shippingQuoteAvailable,\n  featured,\n  publishedAt,\n  seoTitle,\n  seoDescription\n}': ListVehiclesQueryResult
     '*[_type == "vehicle" && !(_id in path("drafts.**")) && slug.current == $slug][0] {\n  _id,\n  title,\n  "slug": slug.current,\n  stockNumber,\n  status,\n  soldAt,\n  "make": make->name,\n  model,\n  "bodyType": bodyType->name,\n  year,\n  plateCode,\n  axleConfig,\n  transmission,\n  mileageKm,\n  colour,\n  registration,\n  fuelType,\n  engineSize,\n  powerHp,\n  condition,\n  emissionsClass,\n  cabType,\n  wheelbaseMm,\n  grossVehicleWeightTonnes,\n  price,\n  currency,\n  priceOnApplication,\n  priceQualifier,\n  shortDescription,\n  description,\n  features,\n  "images": images[]{ "url": asset->url, "alt": coalesce(alt, "") },\n  videoUrl,\n  exportAvailable,\n  ukDeliveryAvailable,\n  shippingQuoteAvailable,\n  featured,\n  publishedAt,\n  seoTitle,\n  seoDescription\n}': VehicleBySlugQueryResult
     '*[_type == "siteSettings"][0]{\n    businessName,\n    phone,\n    whatsappNumber,\n    email,\n    addressLines,\n    openingHours,\n    appointmentNotice,\n    socialLinks,\n    shippingDestinations,\n    organisationLegalName,\n    vatNumber,\n    companyRegNumber,\n    footerText\n  }': SiteSettingsQueryResult
