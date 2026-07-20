@@ -144,7 +144,8 @@ export const vehicle = defineType({
       title: 'Axle configuration',
       type: 'string',
       group: 'specification',
-      description: 'e.g. 4x2, 6x2, 8x4 — needed for filters wherever known.',
+      description:
+        'Commercial trucks only, e.g. 4x2, 6x2, 8x4 — leave blank for cars.',
     }),
     defineField({
       name: 'transmission',
@@ -232,13 +233,15 @@ export const vehicle = defineType({
       title: 'Cab type',
       type: 'string',
       group: 'specification',
-      description: 'e.g. "Day cab", "Sleeper cab", "Crew cab".',
+      description:
+        'Commercial trucks only, e.g. "Day cab", "Sleeper cab". Leave blank for cars.',
     }),
     defineField({
       name: 'wheelbaseMm',
       title: 'Wheelbase (mm)',
       type: 'number',
       group: 'specification',
+      description: 'Commercial trucks only — leave blank for cars.',
       validation: (rule) => rule.min(0),
     }),
     defineField({
@@ -246,6 +249,7 @@ export const vehicle = defineType({
       title: 'Gross vehicle weight (tonnes)',
       type: 'number',
       group: 'specification',
+      description: 'Commercial trucks only — leave blank for cars.',
       validation: (rule) => rule.min(0),
     }),
     defineField({

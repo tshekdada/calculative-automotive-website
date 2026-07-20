@@ -8,7 +8,7 @@ describe('HomePage', () => {
     render(<HomePage />)
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'JFXM Exports' }),
+      screen.getByRole('heading', { level: 1, name: 'Calculative Automotive' }),
     ).toBeInTheDocument()
   })
 })

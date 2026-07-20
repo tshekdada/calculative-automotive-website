@@ -5,7 +5,7 @@ import { parseSiteSettingsDocument } from './map-settings'
 describe('parseSiteSettingsDocument', () => {
   it('maps a full settings document', () => {
     const settings = parseSiteSettingsDocument({
-      businessName: 'JFXM Exports',
+      businessName: 'Calculative Automotive',
       phone: '+44 (0) 1530 589 033',
       whatsappNumber: '+44 7827 342 388',
       email: 'info@example.com',
@@ -13,13 +13,13 @@ describe('parseSiteSettingsDocument', () => {
       openingHours: 'Mon–Sat 9.00–17.00, Sunday closed',
       appointmentNotice: 'Viewing strictly by appointment only',
       socialLinks: { facebook: 'https://facebook.com/x', linkedin: null },
-      organisationLegalName: 'JFXM Exports Ltd',
+      organisationLegalName: 'Calculative Automotive Ltd',
       vatNumber: '980 6442 04',
       companyRegNumber: '7053726',
       footerText: 'Global suppliers of used commercial vehicles.',
     })
 
-    expect(settings?.businessName).toBe('JFXM Exports')
+    expect(settings?.businessName).toBe('Calculative Automotive')
     expect(settings?.addressLines).toEqual([
       'Ashby De La Zouch',
       'Leicestershire, England',
@@ -29,7 +29,9 @@ describe('parseSiteSettingsDocument', () => {
   })
 
   it('tolerates a sparse document', () => {
-    const settings = parseSiteSettingsDocument({ businessName: 'JFXM Exports' })
+    const settings = parseSiteSettingsDocument({
+      businessName: 'Calculative Automotive',
+    })
 
     expect(settings?.phone).toBeUndefined()
     expect(settings?.addressLines).toEqual([])

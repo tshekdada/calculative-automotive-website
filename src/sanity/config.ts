@@ -10,8 +10,8 @@ import { structure } from './structure'
 const environment = getClientEnvironment()
 
 export const sanityConfig = defineConfig({
-  name: 'jfxm-exports',
-  title: 'JFXM Exports',
+  name: 'calculative-automotive',
+  title: 'Calculative Automotive',
   basePath: '/studio',
   projectId: environment.NEXT_PUBLIC_SANITY_PROJECT_ID,
   dataset: environment.NEXT_PUBLIC_SANITY_DATASET,

@@ -18,7 +18,7 @@ export const siteSettings = defineType({
       title: 'Business name',
       type: 'string',
       group: 'company',
-      description: 'The public trading name, e.g. "JFXM Exports".',
+      description: 'The public trading name, e.g. "Calculative Automotive".',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -225,7 +225,7 @@ export const siteSettings = defineType({
       type: 'string',
       group: 'seo',
       description:
-        'Used when a page has no title of its own, e.g. "Used Trucks for Sale & Export | JFXM Exports".',
+        'Used when a page has no title of its own, e.g. "Vehicles for Sale & Export | Calculative Automotive".',
       validation: (rule) =>
         rule
           .max(60)

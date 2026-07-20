@@ -5,7 +5,7 @@ test.describe('application shell', () => {
     await page.goto('/')
 
     await expect(
-      page.getByRole('heading', { level: 1, name: 'JFXM Exports' }),
+      page.getByRole('heading', { level: 1, name: 'Calculative Automotive' }),
     ).toBeVisible()
     await expect(page.getByRole('contentinfo')).toBeVisible()
   })

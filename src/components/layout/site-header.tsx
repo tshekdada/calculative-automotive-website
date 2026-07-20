@@ -19,9 +19,9 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
         <Link
           href="/"
           className="font-display text-navy-900 shrink-0 text-xl font-bold"
-          aria-label="JFXM Exports home"
+          aria-label="Calculative Automotive home"
         >
-          JFXM <span className="text-navy-600">Exports</span>
+          Calculative <span className="text-navy-600">Automotive</span>
         </Link>
         <nav className="ml-auto hidden lg:block" aria-label="Main">
           <ul className="flex items-center gap-5">

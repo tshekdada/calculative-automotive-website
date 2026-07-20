@@ -23,10 +23,11 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: 'JFXM Exports',
-    template: '%s | JFXM Exports',
+    default: 'Calculative Automotive',
+    template: '%s | Calculative Automotive',
   },
-  description: 'Commercial vehicles sourced for businesses worldwide.',
+  description:
+    'Quality cars and trucks sourced from the UK for export to Southern Africa.',
 }
 
 type RootLayoutProps = Readonly<{

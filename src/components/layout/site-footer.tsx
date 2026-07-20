@@ -12,7 +12,7 @@ type SiteFooterProps = Readonly<{
 }>
 
 export function SiteFooter({ settings }: SiteFooterProps) {
-  const businessName = settings?.businessName ?? 'JFXM Exports'
+  const businessName = settings?.businessName ?? 'Calculative Automotive'
 
   return (
     <footer className="bg-navy-900 text-white">
