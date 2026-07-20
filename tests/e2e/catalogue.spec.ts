@@ -2,9 +2,9 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 
 test.describe('vehicle catalogue', () => {
   test('searches, filters, clears, and opens a vehicle', async ({ page }) => {
-    await page.goto('/used-trucks-for-sale')
+    await page.goto('/vehicles-for-sale')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Used Trucks For Sale',
+      'Vehicles For Sale',
     )
     await expect(
       page.getByText('2017 MAN TGX 26.480 6x2 Tractor Unit'),
@@ -22,7 +22,7 @@ test.describe('vehicle catalogue', () => {
       filters = await openMobileFilters(page)
     }
     await filters.getByRole('link', { name: 'Clear filters' }).click()
-    await expect(page).toHaveURL('/used-trucks-for-sale')
+    await expect(page).toHaveURL('/vehicles-for-sale')
 
     filters = await openMobileFilters(page)
     await filters.getByRole('checkbox', { name: /DAF/ }).check()
@@ -42,11 +42,11 @@ test.describe('vehicle catalogue', () => {
       }),
     ).toBeVisible()
     await page.getByRole('link', { name: 'Back to inventory' }).click()
-    await expect(page).toHaveURL('/used-trucks-for-sale')
+    await expect(page).toHaveURL('/vehicles-for-sale')
   })
 
   test('supports keyboard access to filters', async ({ page }) => {
-    await page.goto('/used-trucks-for-sale')
+    await page.goto('/vehicles-for-sale')
     const filters = await openMobileFilters(page)
     await filters.getByLabel('Search stock').focus()
     await page.keyboard.type('Scania')
@@ -62,15 +62,13 @@ test.describe('vehicle catalogue', () => {
   test('renders sold and reserved status-specific actions', async ({
     page,
   }) => {
-    await page.goto('/used-trucks-for-sale/man-tgx-tractor-unit-3005')
+    await page.goto('/vehicles-for-sale/man-tgx-tractor-unit-3005')
     await expect(page.getByText('Sold', { exact: true }).first()).toBeVisible()
     await expect(
       page.getByRole('link', { name: 'Find a Similar Vehicle' }),
     ).toBeVisible()
 
-    await page.goto(
-      '/used-trucks-for-sale/mercedes-benz-arocs-rigid-truck-3004',
-    )
+    await page.goto('/vehicles-for-sale/mercedes-benz-arocs-rigid-truck-3004')
     await expect(
       page.getByText('Reserved', { exact: true }).first(),
     ).toBeVisible()
@@ -80,9 +78,9 @@ test.describe('vehicle catalogue', () => {
   })
 
   test('returns the vehicle not-found state', async ({ page }) => {
-    await page.goto('/used-trucks-for-sale/not-a-real-truck')
+    await page.goto('/vehicles-for-sale/not-a-real-truck')
     await expect(
-      page.getByRole('heading', { name: 'This truck is no longer listed' }),
+      page.getByRole('heading', { name: 'This vehicle is no longer listed' }),
     ).toBeVisible()
   })
 })
