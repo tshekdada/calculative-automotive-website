@@ -261,9 +261,9 @@ Target: WCAG 2.2 AA.
 
 ## 14. Page Acceptance Criteria
 
-**Global**: header/footer per design spec; mobile nav fully keyboard/SR operable; all contact links functional (`tel:`, `wa.me`, `mailto:`); Lighthouse a11y ≥ 95; no CLS from images; legal pages linked in footer; 404 branded.
+**Global**: header/footer per design spec; nav has no "Home" item and no vehicle-catalogue item — the logo alone routes to `/`, and the catalogue is reached via the header button and homepage hero CTAs; mobile nav fully keyboard/SR operable; all contact links functional (`tel:`, `wa.me`, `mailto:`); Lighthouse a11y ≥ 95; no CLS from images; legal pages linked in footer; 404 branded.
 
-**Home**: renders 4–8 available vehicles only, newest/featured first; both hero CTAs route correctly; no full catalogue, no duplicate contact forms; export messaging present; page usable with zero vehicles published.
+**Home**: renders 4–8 available vehicles only, newest/featured first; both hero CTAs work correctly ("View Vehicles" routes to the catalogue; "Featured Vehicles" scrolls to/links directly to the on-page featured vehicles section) with "View Vehicles" visually dominant at every viewport width; no full catalogue, no duplicate contact forms; export messaging present; page usable with zero vehicles published.
 
 **Catalogue**: search, ≥5 filter facets, 5 sort options, result count, numbered pagination all function and serialise to URL; default view excludes sold; every card links to a detail page; empty state per §10; state survives back/forward.
 

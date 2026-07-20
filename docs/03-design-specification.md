@@ -13,7 +13,7 @@ Order is top-to-bottom. Shared header (§5) and footer (§6) on every page.
 
 ### 1.1 Home (`/`)
 
-1. Hero: H1 + subline + primary CTA "View All Trucks" + secondary CTA "Sell Your Truck", background photo of real stock.
+1. Hero: H1 + subline + primary CTA "View Vehicles" + secondary CTA "Featured Vehicles" (scrolls to/links directly to the featured vehicles section, §8), background photo of real stock.
 2. Trust/services strip: 3–4 concise items (export shipping, inspection, documentation, buy trucks). Icons + one line each. No unverifiable numbers.
 3. Latest vehicles: 4–8 available vehicles (§8) + "View All Trucks" button.
 4. Export explainer: short "How buying for export works" (3–4 steps: Enquire → Agree price & terms (FOB/CIF) → Payment & documentation → Shipped/collected). Wording CLIENT TO CONFIRM.
@@ -81,7 +81,8 @@ Single-column prose from Sanity portable text; H1 + dated "last updated"; table 
 
 Mobile-first: this is the design baseline.
 
-- Header: 56–64px bar — logo left; call icon + hamburger right.
+- Header: 56–64px bar — logo left (links home); call icon + hamburger right.
+- Homepage hero CTAs: stacked vertically, full-width, "View Vehicles" (primary) above "Featured Vehicles" (secondary); both remain visible without horizontal scroll. "View Vehicles" stays visually dominant (primary button styling per §20) at every width.
 - Catalogue: 1-column cards; sticky "Filters & Sort" bar under the header opening a full-screen sheet; result count always visible.
 - Vehicle detail: swipeable gallery at top; price + status directly beneath; **sticky bottom action bar** with Call · WhatsApp · Enquire (three equal buttons, ≥48px tall).
 - Forms: single column, correct `inputmode`/`autocomplete`, 16px+ input font (prevents iOS zoom), submit button full-width.
@@ -93,15 +94,15 @@ Mobile-first: this is the design baseline.
 
 **Desktop header**
 
-- Left: logo (links home).
-- Nav: Home · Used Trucks For Sale · Sell Your Truck · FAQs · About Us · Contact Us. Active page underlined/bold with `aria-current="page"`.
+- Left: logo (links home). The logo is the only way to reach `/` from the header/nav — there is no separate "Home" nav item.
+- Nav: Sell Your Truck · FAQs · About Us · Contact Us. "Home" and the vehicle-catalogue link are deliberately not nav items — the catalogue is reached via the header's primary button and the homepage hero CTAs instead. Active page underlined/bold with `aria-current="page"`.
 - Right: phone number (tel link, with icon) + primary button "View Trucks" → `/used-trucks-for-sale`.
 - Optional slim top bar: opening hours + email (desktop only).
 
 **Mobile navigation**
 
 - Hamburger (labelled "Menu", `aria-expanded`) opens a full-height sheet from the right.
-- Sheet contents: the six nav links (large, 48px rows), divider, then contact block: Call button, WhatsApp button, email, hours.
+- Sheet contents: the four nav links (large, 48px rows), divider, then contact block: Call button, WhatsApp button, email, hours.
 - Close on: X button, Esc, backdrop tap, route change. Focus is trapped while open and returned to the trigger on close.
 - Body scroll locked while open.
 
@@ -121,12 +122,14 @@ All footer contact data comes from the Sanity Site Settings singleton.
 
 - H1 communicates used commercial vehicles + export in plain words; no slogan-only hero.
 - Hero photo must be a real JFXM vehicle (CLIENT TO CONFIRM asset); dark scrim overlay to guarantee text contrast (≥4.5:1).
-- Exactly two hero CTAs: **View All Trucks** (primary) and **Sell Your Truck** (secondary).
+- Exactly two hero CTAs: **View Vehicles** (primary, routes to the catalogue) and **Featured Vehicles** (secondary, scrolls to/links directly to the featured vehicles section, §8). Desktop: side by side, "View Vehicles" first. Mobile (<768px): stacked vertically per §4. At every width "View Vehicles" uses primary button styling (§20) and remains the visually dominant of the two.
 - No stats/counters unless client supplies verified figures.
 - The homepage must never render the full catalogue; the latest-vehicles query is capped at 8 server-side.
 - One general enquiry entry point only (contact strip linking to `/contact-us` + phone/WhatsApp); no embedded duplicate contact form on the homepage.
 
 ## 8. Latest-Added Vehicle Section
+
+This section is the target of the hero's "Featured Vehicles" CTA (§7) — it carries an anchor (e.g. `id="featured-vehicles"`) so the CTA can scroll to it on the homepage or link to it directly (`/#featured-vehicles`) from elsewhere. No separate, additional "featured vehicles" section is introduced; the featured-first ordering below already surfaces them here.
 
 - Title: "Latest Trucks In Stock". Subline optional.
 - Query: newest first by `publishedAt`, `status == "available"` only (never sold; reserved excluded here), limit 8, minimum 4 shown — if fewer than 4 available vehicles exist, show however many exist with no layout breakage.
@@ -375,7 +378,7 @@ All copy below is draft for client sign-off; anything asserting a fact is CLIENT
 
 - **Home hero H1**: "Used Trucks for Sale in the UK & Worldwide Export"
 - Hero subline: "Quality used commercial vehicles, inspected and prepared for export or UK use." _(inspection claim per current site — CONFIRM)_
-- Hero CTAs: "View All Trucks" / "Sell Your Truck"
+- Hero CTAs: "View Vehicles" (primary) / "Featured Vehicles" (secondary)
 - Latest section: "Latest Trucks In Stock"
 - Export section: "How Export Buying Works"
 - Sell banner: "We Buy Trucks, Trailers & Plant" → "Get a Price for Your Truck"

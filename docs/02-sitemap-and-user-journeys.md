@@ -22,6 +22,7 @@ This is a multi-page website. Do not merge routes into one scrolling page.
 /terms-and-conditions           Legal
 ```
 
+- Nav menu vs. routes: every route above is reachable, but the primary nav (design spec §5) intentionally omits "Home" (the logo alone links to `/`) and the vehicle-catalogue route (reached instead via the header button and the homepage hero CTAs). This is a navigation-presentation decision, not a change to the route list.
 - Slug convention: `make-model-bodytype-stocknumber` (stock number guarantees uniqueness; slug is immutable after publish — 301 redirect if ever renamed).
 - Legal pages appear in footer only.
 - 404 page and a vehicle-specific fallback ("This truck is no longer listed") are part of the sitemap deliverable.
