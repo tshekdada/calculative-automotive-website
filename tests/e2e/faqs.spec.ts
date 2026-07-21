@@ -16,7 +16,9 @@ test.describe('FAQs page', () => {
     await page.goto('/faqs')
 
     await expect(
-      page.getByRole('main').getByRole('link', { name: 'Contact Us' }),
+      page
+        .getByRole('main')
+        .getByRole('link', { name: 'Contact Us', exact: true }),
     ).toHaveAttribute('href', '/contact-us')
   })
 })
