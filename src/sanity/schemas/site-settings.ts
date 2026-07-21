@@ -9,7 +9,7 @@ export const siteSettings = defineType({
     { name: 'contact', title: 'Contact details' },
     { name: 'homepage', title: 'Homepage' },
     { name: 'export', title: 'Export information' },
-    { name: 'sell', title: 'Sell your truck' },
+    { name: 'sell', title: 'Sell your vehicle' },
     { name: 'seo', title: 'Search (SEO)' },
     { name: 'operations', title: 'Operations' },
   ],
@@ -232,7 +232,32 @@ export const siteSettings = defineType({
       title: 'Sell proposition',
       type: 'array',
       group: 'sell',
-      of: [{ type: 'block' }],
+      of: [
+        {
+          type: 'block',
+          styles: [
+            { title: 'Normal', value: 'normal' },
+            { title: 'Heading 2', value: 'h2' },
+            { title: 'Heading 3', value: 'h3' },
+          ],
+          marks: {
+            annotations: [
+              {
+                type: 'object',
+                name: 'link',
+                fields: [
+                  defineField({
+                    name: 'href',
+                    title: 'URL',
+                    type: 'url',
+                    validation: (rule) => rule.required(),
+                  }),
+                ],
+              },
+            ],
+          },
+        },
+      ],
       description: 'What we buy and why sell to us — shown above the form.',
     }),
     defineField({
@@ -241,7 +266,7 @@ export const siteSettings = defineType({
       type: 'array',
       group: 'sell',
       of: [{ type: 'string' }],
-      description: 'e.g. Trucks, Trailers, Pickups, Plant.',
+      description: 'e.g. Cars, Trucks, Trailers, Pickups, Plant.',
     }),
     defineField({
       name: 'sellConfirmationMessage',

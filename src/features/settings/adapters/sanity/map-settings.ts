@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { portableTextBlocksOnlySchema } from '@/lib/sanity/portable-text'
 import type { SiteSettings } from '../../domain/site-settings'
 
 const optionalString = z
@@ -32,6 +33,13 @@ const settingsDocumentSchema = z.object({
   vatNumber: optionalString,
   companyRegNumber: optionalString,
   footerText: optionalString,
+  sellHeading: optionalString,
+  sellProposition: portableTextBlocksOnlySchema,
+  sellAcceptedTypes: z
+    .array(z.string())
+    .nullish()
+    .transform((value) => value ?? []),
+  sellConfirmationMessage: optionalString,
 })
 
 function toWhatsAppHref(number: string | undefined): string | undefined {
@@ -71,5 +79,9 @@ export function parseSiteSettingsDocument(data: unknown): SiteSettings | null {
     vatNumber: document.vatNumber,
     companyRegNumber: document.companyRegNumber,
     footerText: document.footerText,
+    sellHeading: document.sellHeading,
+    sellProposition: document.sellProposition,
+    sellAcceptedTypes: document.sellAcceptedTypes,
+    sellConfirmationMessage: document.sellConfirmationMessage,
   }
 }

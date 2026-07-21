@@ -78,4 +78,43 @@ describe('parseSiteSettingsDocument', () => {
 
     expect(settings?.shippingDestinations).toEqual([])
   })
+
+  it('maps sell fields when present', () => {
+    const settings = parseSiteSettingsDocument({
+      sellHeading: 'We Buy Vehicles',
+      sellProposition: [
+        {
+          _type: 'block',
+          children: [
+            { _type: 'span', text: 'Cars, trucks, trailers and plant.' },
+          ],
+        },
+      ],
+      sellAcceptedTypes: ['Cars', 'Trucks', 'Trailers', 'Plant'],
+      sellConfirmationMessage:
+        'Thanks — we will call you back within 24 hours.',
+    })
+
+    expect(settings?.sellHeading).toBe('We Buy Vehicles')
+    expect(settings?.sellProposition).toHaveLength(1)
+    expect(settings?.sellAcceptedTypes).toEqual([
+      'Cars',
+      'Trucks',
+      'Trailers',
+      'Plant',
+    ])
+    expect(settings?.sellConfirmationMessage).toBe(
+      'Thanks — we will call you back within 24 hours.',
+    )
+  })
+
+  it('defaults sell fields to empty when absent', () => {
+    const settings = parseSiteSettingsDocument({
+      businessName: 'Calculative Automotive',
+    })
+
+    expect(settings?.sellHeading).toBeUndefined()
+    expect(settings?.sellProposition).toEqual([])
+    expect(settings?.sellAcceptedTypes).toEqual([])
+  })
 })

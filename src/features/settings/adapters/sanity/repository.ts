@@ -22,7 +22,11 @@ export const siteSettingsQuery = defineQuery(
     organisationLegalName,
     vatNumber,
     companyRegNumber,
-    footerText
+    footerText,
+    sellHeading,
+    sellProposition,
+    sellAcceptedTypes,
+    sellConfirmationMessage
   }`,
 )
 

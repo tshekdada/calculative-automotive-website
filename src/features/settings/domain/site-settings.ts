@@ -1,3 +1,5 @@
+import type { PortableTextBlock } from '@/lib/sanity/portable-text'
+
 export type SocialLinks = Readonly<{
   facebook?: string
   linkedin?: string
@@ -24,4 +26,8 @@ export type SiteSettings = Readonly<{
   vatNumber?: string
   companyRegNumber?: string
   footerText?: string
+  sellHeading?: string
+  sellProposition: readonly PortableTextBlock[]
+  sellAcceptedTypes: readonly string[]
+  sellConfirmationMessage?: string
 }>
