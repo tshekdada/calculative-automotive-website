@@ -14,7 +14,8 @@ export const faqCategoriesQuery = defineQuery(
     "faqs": *[
       _type == "faq" &&
       references(^._id) &&
-      !(_id in path("drafts.**"))
+      !(_id in path("drafts.**")) &&
+      published != false
     ] | order(order asc){
       question,
       answer,

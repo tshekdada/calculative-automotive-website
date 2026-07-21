@@ -71,19 +71,41 @@ code does not spread raw Sanity shapes throughout the repository.
 - Anchor slug
 - Publication state
 
+### Structured marketing content
+
+Use a hybrid CMS approach:
+
+- Page structure, layout, forms, routes, CTA destinations, responsive behaviour,
+  query logic, and security-sensitive settings stay in code.
+- Business content, headings, supporting text, images, FAQs, testimonials,
+  export-market copy, and CTA wording live in Sanity.
+
+Do not use a fully open page builder for this project. The owner should edit
+content inside known sections, not arbitrarily create sections, routes, forms,
+or layouts.
+
 ### Site settings
 
 A singleton containing organization name and legal name, contact channels
 (landline, mobile/WhatsApp number, email), address lines, opening hours, the
 appointment-only notice, VAT and company registration numbers, social links,
-default SEO, homepage hero and services content, the shared export-information
-block and export steps, enquiry auto-reply copy, and the sold-retention window.
-Secrets and deployment configuration do not belong in Sanity.
+default SEO, homepage hero and services content, request-a-vehicle copy,
+sell-your-vehicle copy, the shared export-information block and export steps,
+enquiry auto-reply copy, and the sold-retention window. Secrets and deployment
+configuration do not belong in Sanity.
 
-### Editorial page
+### Controlled editorial page
 
-Use a controlled page type only where flexible editorial pages are genuinely
-needed. Legal content should have named ownership and review dates.
+Use the controlled `page` type only where rich editorial copy is needed:
+
+- About Us
+- Privacy Policy
+- Cookie Policy
+- Terms & Conditions
+
+The slug must match one of the approved routes. Legal pages should record named
+ownership and review dates. Do not use this document type for arbitrary campaign
+pages unless a matching coded route and template have been approved.
 
 ## Validation rules
 

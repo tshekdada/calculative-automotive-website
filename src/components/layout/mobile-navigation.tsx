@@ -11,6 +11,10 @@ import type { SiteSettings } from '@/features/settings/domain/site-settings'
 
 import { primaryNavigation } from './navigation'
 
+const primaryPhone = '+44 7869 701476'
+const primaryPhoneHref = 'tel:+447869701476'
+const whatsappHref = 'https://wa.me/447869701476'
+
 type MobileNavigationProps = Readonly<{
   settings: SiteSettings | null
 }>
@@ -113,14 +117,6 @@ export function MobileNavigation({ settings }: MobileNavigationProps) {
                   >
                     View Vehicles
                   </ButtonLink>
-                  <ButtonLink
-                    href="/#featured-vehicles"
-                    variant="secondary"
-                    className="w-full"
-                    onClick={() => setOpen(false)}
-                  >
-                    Featured Vehicles
-                  </ButtonLink>
                 </div>
                 <nav className="mt-4 shrink-0 sm:mt-6" aria-label="Mobile">
                   <ul>
@@ -141,26 +137,22 @@ export function MobileNavigation({ settings }: MobileNavigationProps) {
                   </ul>
                 </nav>
                 <div className="mt-auto shrink-0 space-y-3 border-t border-slate-200 pt-5">
-                  {settings?.phone ? (
-                    <ButtonLink
-                      href={`tel:${settings.phone}`}
-                      variant="secondary"
-                      className="w-full"
-                      external
-                    >
-                      Call {settings.phone}
-                    </ButtonLink>
-                  ) : null}
-                  {settings?.whatsappHref ? (
-                    <ButtonLink
-                      href={settings.whatsappHref}
-                      variant="whatsapp"
-                      className="w-full"
-                      external
-                    >
-                      WhatsApp us
-                    </ButtonLink>
-                  ) : null}
+                  <ButtonLink
+                    href={primaryPhoneHref}
+                    variant="secondary"
+                    className="w-full"
+                    external
+                  >
+                    Call {primaryPhone}
+                  </ButtonLink>
+                  <ButtonLink
+                    href={whatsappHref}
+                    variant="whatsapp"
+                    className="w-full"
+                    external
+                  >
+                    WhatsApp us
+                  </ButtonLink>
                   {settings?.email ? (
                     <a
                       className="text-navy-600 block py-2 underline"

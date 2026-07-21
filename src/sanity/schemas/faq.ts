@@ -16,6 +16,13 @@ export const faqCategory = defineType({
       title: 'Sort order',
       type: 'number',
     }),
+    defineField({
+      name: 'published',
+      title: 'Published',
+      type: 'boolean',
+      initialValue: true,
+      description: 'Untick to hide this FAQ without deleting it.',
+    }),
   ],
   orderings: [
     {

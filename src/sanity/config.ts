@@ -9,6 +9,53 @@ import { structure } from './structure'
 
 const environment = getClientEnvironment()
 
+const controlledPageTemplates = [
+  {
+    id: 'page-about-us',
+    title: 'About Us page',
+    schemaType: 'page',
+    value: {
+      pageType: 'about',
+      title: 'About Us',
+      slug: { _type: 'slug', current: 'about-us' },
+      body: [],
+    },
+  },
+  {
+    id: 'page-privacy-policy',
+    title: 'Privacy Policy page',
+    schemaType: 'page',
+    value: {
+      pageType: 'privacyPolicy',
+      title: 'Privacy Policy',
+      slug: { _type: 'slug', current: 'privacy-policy' },
+      body: [],
+    },
+  },
+  {
+    id: 'page-cookie-policy',
+    title: 'Cookie Policy page',
+    schemaType: 'page',
+    value: {
+      pageType: 'cookiePolicy',
+      title: 'Cookie Policy',
+      slug: { _type: 'slug', current: 'cookie-policy' },
+      body: [],
+    },
+  },
+  {
+    id: 'page-terms-and-conditions',
+    title: 'Terms & Conditions page',
+    schemaType: 'page',
+    value: {
+      pageType: 'termsConditions',
+      title: 'Terms & Conditions',
+      slug: { _type: 'slug', current: 'terms-and-conditions' },
+      body: [],
+    },
+  },
+]
+
 export const sanityConfig = defineConfig({
   name: 'calculative-automotive',
   title: 'Calculative Automotive',
@@ -21,8 +68,14 @@ export const sanityConfig = defineConfig({
   ],
   schema: {
     types: schemaTypes,
-    templates: (templates) =>
-      templates.filter((template) => template.schemaType !== 'siteSettings'),
+    templates: (templates) => [
+      ...controlledPageTemplates,
+      ...templates.filter(
+        (template) =>
+          template.schemaType !== 'siteSettings' &&
+          template.schemaType !== 'page',
+      ),
+    ],
   },
   document: {
     actions: (actions, context) =>

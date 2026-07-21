@@ -7,6 +7,12 @@ import type { SiteSettings } from '@/features/settings/domain/site-settings'
 import { Container } from './container'
 import { legalNavigation, primaryNavigation } from './navigation'
 
+const primaryPhone = '+44 7869 701476'
+const primaryPhoneHref = 'tel:+447869701476'
+const whatsappHref = 'https://wa.me/447869701476'
+const primaryEmail = 'info@calculativeautomotive.co.uk'
+const primaryAddress = '86 Howland, Peterborough PE2 5RA'
+
 type SiteFooterProps = Readonly<{
   settings: SiteSettings | null
 }>
@@ -42,39 +48,28 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           ))}
         </FooterColumn>
         <FooterColumn title="Contact">
-          {settings?.phone ? (
-            <li>
-              <a
-                className="hover:text-white hover:underline"
-                href={`tel:${settings.phone}`}
-              >
-                {settings.phone}
-              </a>
-            </li>
-          ) : null}
-          {settings?.whatsappHref ? (
-            <li>
-              <a
-                className="hover:text-white hover:underline"
-                href={settings.whatsappHref}
-              >
-                WhatsApp {settings.whatsappNumber}
-              </a>
-            </li>
-          ) : null}
-          {settings?.email ? (
-            <li>
-              <a
-                className="hover:text-white hover:underline"
-                href={`mailto:${settings.email}`}
-              >
-                {settings.email}
-              </a>
-            </li>
-          ) : null}
-          {settings?.addressLines.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
+          <li>
+            <a
+              className="hover:text-white hover:underline"
+              href={primaryPhoneHref}
+            >
+              {primaryPhone}
+            </a>
+          </li>
+          <li>
+            <a className="hover:text-white hover:underline" href={whatsappHref}>
+              WhatsApp {primaryPhone}
+            </a>
+          </li>
+          <li>
+            <a
+              className="hover:text-white hover:underline"
+              href={`mailto:${primaryEmail}`}
+            >
+              {primaryEmail}
+            </a>
+          </li>
+          <li>{primaryAddress}</li>
           {settings?.openingHours ? <li>{settings.openingHours}</li> : null}
         </FooterColumn>
         <FooterColumn title="Legal & company">

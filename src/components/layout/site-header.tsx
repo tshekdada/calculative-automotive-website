@@ -8,6 +8,9 @@ import { Container } from './container'
 import { MobileNavigation } from './mobile-navigation'
 import { primaryNavigation } from './navigation'
 
+const primaryPhone = '+44 7869 701476'
+const primaryPhoneHref = 'tel:+447869701476'
+
 type SiteHeaderProps = Readonly<{
   settings: SiteSettings | null
 }>
@@ -38,29 +41,22 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          {settings?.phone ? (
-            <a
-              href={`tel:${settings.phone}`}
-              className="text-navy-700 hidden min-h-11 items-center font-semibold xl:inline-flex"
-            >
-              {settings.phone}
-            </a>
-          ) : null}
+          <a
+            href={primaryPhoneHref}
+            className="text-navy-700 hidden min-h-11 items-center font-semibold xl:inline-flex"
+          >
+            {primaryPhone}
+          </a>
           <div className="hidden items-center gap-2 xl:flex">
             <ButtonLink href="/vehicles-for-sale">View Vehicles</ButtonLink>
-            <ButtonLink href="/#featured-vehicles" variant="secondary">
-              Featured Vehicles
-            </ButtonLink>
           </div>
-          {settings?.phone ? (
-            <a
-              href={`tel:${settings.phone}`}
-              className="rounded-button text-navy-700 inline-flex size-11 items-center justify-center lg:hidden"
-              aria-label={`Call ${settings.phone}`}
-            >
-              <PhoneIcon />
-            </a>
-          ) : null}
+          <a
+            href={primaryPhoneHref}
+            className="rounded-button text-navy-700 inline-flex size-11 items-center justify-center lg:hidden"
+            aria-label={`Call ${primaryPhone}`}
+          >
+            <PhoneIcon />
+          </a>
           <MobileNavigation settings={settings} />
         </div>
       </Container>

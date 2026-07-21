@@ -5,8 +5,19 @@ test.describe('application shell', () => {
     await page.goto('/')
 
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Calculative Automotive' }),
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Find Your Next Car or Truck with Confidence',
+      }),
     ).toBeVisible()
+    await expect(
+      page.getByRole('link', {
+        name: 'WhatsApp Calculative Automotive on +44 7869 701476',
+      }),
+    ).toHaveAttribute('href', 'https://wa.me/447869701476')
+    await expect(
+      page.getByRole('link', { name: 'WhatsApp +44 7869 701476' }).first(),
+    ).not.toBeInViewport()
     await expect(page.getByRole('contentinfo')).toBeVisible()
   })
 
@@ -26,6 +37,9 @@ test.describe('application shell', () => {
         .getByRole('navigation', { name: 'Main' })
         .getByRole('link', { name: 'Vehicles For Sale' }),
     ).toHaveCount(0)
+    await expect(
+      page.getByRole('banner').getByRole('link', { name: /44 7869 701476/ }),
+    ).toHaveAttribute('href', 'tel:+447869701476')
   })
 
   test('routes the hero\'s "View Vehicles" CTA to the catalogue', async ({
@@ -38,30 +52,13 @@ test.describe('application shell', () => {
     await page
       .getByRole('main')
       .getByRole('link', { name: 'View Vehicles' })
+      .first()
       .click()
 
     await expect(page).toHaveURL('/vehicles-for-sale')
   })
 
-  test('scrolls "Featured Vehicles" to the on-page featured section', async ({
-    page,
-  }) => {
-    await page.goto('/')
-
-    await page
-      .getByRole('main')
-      .getByRole('link', { name: 'Featured Vehicles' })
-      .click()
-
-    await expect(page).toHaveURL('/#featured-vehicles')
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'Latest Trucks In Stock' }),
-    ).toBeInViewport()
-  })
-
-  test('offers View Vehicles and Featured Vehicles in the mobile menu', async ({
-    page,
-  }) => {
+  test('offers View Vehicles in the mobile menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
 
@@ -73,12 +70,30 @@ test.describe('application shell', () => {
     ).toBeVisible()
     await expect(
       menu.getByRole('link', { name: 'Featured Vehicles' }),
-    ).toBeVisible()
+    ).toHaveCount(0)
 
     await menu.getByRole('link', { name: 'View Vehicles' }).click()
 
     await expect(page).toHaveURL('/vehicles-for-sale')
     await expect(menu).not.toBeVisible()
+  })
+
+  test('includes sell and contact forms on the homepage', async ({ page }) => {
+    await page.goto('/#sell')
+
+    await expect(page.getByLabel('Make')).toBeVisible()
+    await expect(page.getByLabel('Mileage (km)')).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: 'Get a Price For Your Vehicle' }),
+    ).toBeDisabled()
+
+    await page.goto('/#contact')
+
+    await expect(page.getByLabel('Subject')).toBeVisible()
+    await expect(page.getByLabel('Message')).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: 'Send Message' }),
+    ).toBeDisabled()
   })
 
   test('declares the document language', async ({ page }) => {

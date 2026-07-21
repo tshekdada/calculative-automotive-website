@@ -36,7 +36,9 @@ export default async function AboutUsPage() {
     <>
       <Section className="pb-8">
         <Container>
-          <h1 className="text-3xl font-bold md:text-4xl">About Us</h1>
+          <h1 className="text-3xl font-bold md:text-4xl">
+            {page?.title ?? 'About Us'}
+          </h1>
           {page ? (
             <div className="mt-6 max-w-3xl">
               <PortableText content={page.body} />

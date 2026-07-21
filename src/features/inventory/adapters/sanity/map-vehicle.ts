@@ -95,6 +95,26 @@ const fixtureImages: Readonly<
     url: '/images/vehicles/3006-volvo-fmx.jpg',
     alt: 'Yellow Volvo FMX tipper truck, front three-quarter view',
   },
+  '3007': {
+    url: '/images/home/calculative-automotive-hero.png',
+    alt: 'Premium SUV on a coastal road',
+  },
+  '3008': {
+    url: '/images/home/calculative-automotive-hero.png',
+    alt: 'Premium sedan-style vehicle on a coastal road',
+  },
+  '3009': {
+    url: '/images/home/calculative-automotive-hero.png',
+    alt: 'Premium pickup-style vehicle on a coastal road',
+  },
+  '3010': {
+    url: '/images/vehicles/3002-daf-cf-450.jpg',
+    alt: 'Commercial truck, front three-quarter view',
+  },
+  '3011': {
+    url: '/images/home/calculative-automotive-hero.png',
+    alt: 'Premium luxury vehicle on a coastal road',
+  },
 }
 
 export function parseVehicleDocument(data: unknown): Vehicle {

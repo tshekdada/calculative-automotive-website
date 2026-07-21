@@ -15,6 +15,22 @@ const vehicleStatusList = (
         .apiVersion('2026-07-01'),
     )
 
+const pageDocument = (
+  S: StructureBuilder,
+  title: string,
+  documentId: string,
+  templateId: string,
+) =>
+  S.listItem()
+    .title(title)
+    .child(
+      S.document()
+        .title(title)
+        .schemaType('page')
+        .documentId(documentId)
+        .initialValueTemplate(templateId),
+    )
+
 export const structure: StructureResolver = (S) =>
   S.list()
     .title('Content')
@@ -96,7 +112,27 @@ export const structure: StructureResolver = (S) =>
           S.list()
             .title('Website')
             .items([
-              S.documentTypeListItem('page').title('Pages'),
+              pageDocument(S, 'About Us', 'page.about-us', 'page-about-us'),
+              pageDocument(
+                S,
+                'Privacy Policy',
+                'page.privacy-policy',
+                'page-privacy-policy',
+              ),
+              pageDocument(
+                S,
+                'Cookie Policy',
+                'page.cookie-policy',
+                'page-cookie-policy',
+              ),
+              pageDocument(
+                S,
+                'Terms & Conditions',
+                'page.terms-and-conditions',
+                'page-terms-and-conditions',
+              ),
+              S.divider(),
+              S.documentTypeListItem('page').title('All controlled pages'),
               S.documentTypeListItem('faqCategory').title('FAQ categories'),
               S.documentTypeListItem('faq').title('FAQs'),
               S.documentTypeListItem('testimonial').title('Testimonials'),

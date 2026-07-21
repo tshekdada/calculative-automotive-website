@@ -338,12 +338,21 @@ describe('buildFacetOptions', () => {
       vehicle({ make: 'Scania', bodyType: 'Flatbed', year: 2018 }),
       vehicle({ make: 'Volvo', bodyType: 'Tipper', year: 2016 }),
       vehicle({ make: 'DAF', bodyType: 'Tipper', status: 'archived' }),
+      vehicle({ make: 'Toyota', bodyType: 'SUV', year: 2022 }),
+      vehicle({ make: 'BMW', bodyType: 'Sedan', year: 2020 }),
+      vehicle({ make: 'Ford', bodyType: 'Pickup', year: 2021 }),
+      vehicle({ make: 'Ford', bodyType: 'Commercial Truck', year: 2019 }),
+      vehicle({ make: 'Range Rover', bodyType: 'Luxury Vehicle', year: 2021 }),
     ]
 
     const facets = buildFacetOptions(vehicles)
 
     expect(facets.makes).toEqual([
+      { value: 'ford', label: 'Ford', count: 2 },
       { value: 'scania', label: 'Scania', count: 2 },
+      { value: 'bmw', label: 'BMW', count: 1 },
+      { value: 'range rover', label: 'Range Rover', count: 1 },
+      { value: 'toyota', label: 'Toyota', count: 1 },
       { value: 'volvo', label: 'Volvo', count: 1 },
     ])
     expect(facets.bodyTypes[0]).toEqual({
@@ -351,7 +360,24 @@ describe('buildFacetOptions', () => {
       label: 'Tipper',
       count: 2,
     })
-    expect(facets.yearRange).toEqual({ min: 2014, max: 2018 })
+    expect(facets.bodyTypes).toEqual(
+      expect.arrayContaining([
+        { value: 'suv', label: 'SUV', count: 1 },
+        { value: 'sedan', label: 'Sedan', count: 1 },
+        { value: 'pickup', label: 'Pickup', count: 1 },
+        {
+          value: 'commercial truck',
+          label: 'Commercial Truck',
+          count: 1,
+        },
+        {
+          value: 'luxury vehicle',
+          label: 'Luxury Vehicle',
+          count: 1,
+        },
+      ]),
+    )
+    expect(facets.yearRange).toEqual({ min: 2014, max: 2022 })
   })
 })
 

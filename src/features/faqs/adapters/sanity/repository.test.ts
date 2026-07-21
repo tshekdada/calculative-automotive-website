@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { createSanityFaqsRepository } from './repository'
+import { createSanityFaqsRepository, faqCategoriesQuery } from './repository'
 
 describe('createSanityFaqsRepository', () => {
   it('lists FAQ categories parsed into domain models', async () => {
@@ -31,5 +31,9 @@ describe('createSanityFaqsRepository', () => {
     const repository = createSanityFaqsRepository(async () => null)
 
     expect(await repository.listFaqCategories()).toEqual([])
+  })
+
+  it('excludes FAQs that have been manually unpublished', () => {
+    expect(faqCategoriesQuery).toContain('published != false')
   })
 })

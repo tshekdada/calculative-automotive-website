@@ -12,11 +12,15 @@ export function getInventoryRepository(): InventoryRepository {
   if (!repository) {
     const client = createSanityServerClient()
 
-    repository = createSanityInventoryRepository((query, params) =>
-      client.fetch(query, params ?? {}, {
+    repository = createSanityInventoryRepository((query, params) => {
+      if (process.env.NODE_ENV === 'development') {
+        return client.fetch(query, params ?? {}, { cache: 'no-store' })
+      }
+
+      return client.fetch(query, params ?? {}, {
         next: { tags: [vehicleCacheTag] },
-      }),
-    )
+      })
+    })
   }
 
   return repository
