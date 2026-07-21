@@ -17,6 +17,11 @@ test.describe('Request a Vehicle page', () => {
   })
 
   test('is reachable from the primary navigation', async ({ page }) => {
+    // The header's <nav aria-label="Main"> is `hidden lg:block` — force a
+    // desktop viewport so this test is deterministic under the
+    // mobile-chrome project too (mobile reachability is covered by the
+    // mobile-menu test below).
+    await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
 
     await page
@@ -25,5 +30,18 @@ test.describe('Request a Vehicle page', () => {
       .click()
 
     await expect(page).toHaveURL('/request-a-vehicle')
+  })
+
+  test('is reachable from the mobile menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('dialog', { name: 'Main menu' })
+
+    await menu.getByRole('link', { name: 'Request a Vehicle' }).click()
+
+    await expect(page).toHaveURL('/request-a-vehicle')
+    await expect(menu).not.toBeVisible()
   })
 })

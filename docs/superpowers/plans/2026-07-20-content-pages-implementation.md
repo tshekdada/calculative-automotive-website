@@ -2814,6 +2814,11 @@ test.describe('Request a Vehicle page', () => {
   })
 
   test('is reachable from the primary navigation', async ({ page }) => {
+    // The header's <nav aria-label="Main"> is `hidden lg:block` — force a
+    // desktop viewport so this test is deterministic under the
+    // mobile-chrome project too (mobile reachability is covered by the
+    // mobile-menu test below).
+    await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
 
     await page
@@ -2822,6 +2827,19 @@ test.describe('Request a Vehicle page', () => {
       .click()
 
     await expect(page).toHaveURL('/request-a-vehicle')
+  })
+
+  test('is reachable from the mobile menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('dialog', { name: 'Main menu' })
+
+    await menu.getByRole('link', { name: 'Request a Vehicle' }).click()
+
+    await expect(page).toHaveURL('/request-a-vehicle')
+    await expect(menu).not.toBeVisible()
   })
 })
 ```
@@ -2975,7 +2993,7 @@ This single array feeds both the desktop header nav (`SiteHeader`) and the mobil
 - [ ] **Step 5: Run the e2e spec to verify it passes**
 
 Run: `npx playwright test tests/e2e/request-a-vehicle.spec.ts`
-Expected: PASS, both tests green.
+Expected: PASS, all three tests green.
 
 - [ ] **Step 6: Run the full quality gate**
 
