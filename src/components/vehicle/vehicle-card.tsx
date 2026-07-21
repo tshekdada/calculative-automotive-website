@@ -88,7 +88,7 @@ export function VehicleCard({ vehicle }: VehicleCardProps) {
                 Stock #{vehicle.stockNumber}
               </span>
               <span className="text-navy-600 text-sm font-semibold">
-                View details →
+                View details
               </span>
             </div>
           </div>

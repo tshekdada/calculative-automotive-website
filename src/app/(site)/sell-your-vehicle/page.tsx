@@ -111,8 +111,8 @@ export default async function SellYourVehiclePage() {
                 Get a Price For Your Vehicle
               </Button>
               <p id="sell-form-status" className="mt-2 text-sm text-slate-600">
-                Online submission is coming soon. For now, call or WhatsApp us —
-                details below.
+                Online submission is coming soon. For now, call or WhatsApp us.
+                Details are below.
               </p>
             </div>
           </form>

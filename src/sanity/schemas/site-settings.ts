@@ -36,7 +36,7 @@ export const siteSettings = defineType({
       type: 'string',
       group: 'contact',
       description:
-        'Used for wa.me links — official WhatsApp status is a pending client confirmation.',
+        'Used for wa.me links. Official WhatsApp status is pending client confirmation.',
     }),
     defineField({
       name: 'email',
@@ -67,7 +67,7 @@ export const siteSettings = defineType({
       title: 'Opening hours',
       type: 'string',
       group: 'contact',
-      description: 'e.g. "Mon–Sat 9.00–17.00, Sunday closed".',
+      description: 'e.g. "Mon-Sat 9.00-17.00, Sunday closed".',
     }),
     defineField({
       name: 'appointmentNotice',
@@ -259,7 +259,7 @@ export const siteSettings = defineType({
           },
         },
       ],
-      description: 'What we buy and why sell to us — shown above the form.',
+      description: 'What we buy and why sell to us. Shown above the form.',
     }),
     defineField({
       name: 'sellAcceptedTypes',
@@ -363,7 +363,7 @@ export const siteSettings = defineType({
       type: 'number',
       group: 'operations',
       description:
-        'How long sold vehicles stay behind the "recently sold" toggle. Recommend 60–90 — pending client confirmation.',
+        'How long sold vehicles stay behind the "recently sold" toggle. Recommend 60-90 days, pending client confirmation.',
       validation: (rule) => rule.integer().min(0),
     }),
   ],

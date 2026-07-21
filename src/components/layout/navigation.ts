@@ -1,4 +1,4 @@
-// "Home" and the vehicle-catalogue route are deliberately not nav items —
+// "Home" and the vehicle-catalogue route are deliberately not nav items.
 // the logo alone routes to "/", and the catalogue is reached via the header
 // button and the homepage hero CTAs (design spec §5, §7).
 export const primaryNavigation = [

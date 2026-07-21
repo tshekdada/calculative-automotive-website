@@ -261,7 +261,7 @@ function Availability({ vehicle }: { vehicle: Vehicle }) {
       <h2 className="text-2xl font-semibold">Buying and delivery</h2>
       <ul className="mt-4 space-y-2">
         {items.map((item) => (
-          <li key={item}>✓ {item}</li>
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </div>

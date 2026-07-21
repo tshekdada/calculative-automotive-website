@@ -175,7 +175,7 @@ export default async function HomePage() {
             </div>
           ) : (
             <p className="mt-4 text-slate-600">
-              New stock is on its way — check back soon, or contact us for
+              New stock is on its way. Check back soon, or contact us for
               what&rsquo;s coming in.
             </p>
           )}
@@ -250,7 +250,7 @@ export default async function HomePage() {
                   className="border border-white/15 bg-white/8 p-5"
                 >
                   <span className="text-amber-500 text-sm font-bold">
-                    Step {index + 1}
+                    {index + 1}
                   </span>
                   <h3 className="mt-3 text-xl font-bold">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-white/75">
@@ -337,7 +337,7 @@ export default async function HomePage() {
                 className="border border-slate-200 bg-grey-50 p-6"
               >
                 <blockquote className="text-lg leading-8 text-navy-900">
-                  “{testimonial.quote}”
+                  {testimonial.quote}
                 </blockquote>
                 <figcaption className="mt-4 text-sm font-semibold text-slate-600">
                   {testimonial.name}

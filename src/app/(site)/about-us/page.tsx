@@ -11,7 +11,7 @@ import { getSiteSettings } from '@/server/settings'
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'About Calculative Automotive — quality cars and trucks sourced from the UK for export to Southern Africa.',
+    'About Calculative Automotive, quality cars and trucks sourced from the UK for export to Southern Africa.',
   alternates: { canonical: '/about-us' },
 }
 
@@ -53,7 +53,7 @@ export default async function AboutUsPage() {
               >
                 get in touch
               </Link>{' '}
-              — we&rsquo;d love to help.
+              and we&rsquo;d be happy to help.
             </p>
           )}
         </Container>

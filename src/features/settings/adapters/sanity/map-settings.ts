@@ -50,7 +50,7 @@ function toWhatsAppHref(number: string | undefined): string | undefined {
     return undefined
   }
 
-  // "+44 (0) 7827 342 388" → 447827342388: drop the domestic "(0)" then all
+  // "+44 (0) 7827 342 388" becomes 447827342388: drop the domestic "(0)" then all
   // remaining non-digits.
   const digits = number.replace(/\(0\)/g, '').replace(/\D/g, '')
 

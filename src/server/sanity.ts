@@ -8,7 +8,7 @@ import { getServerEnvironment } from '@/lib/env/server'
 type ClientOptions = Readonly<{
   /**
    * When true, the client reads draft documents using the server-side read
-   * token. Only ever use from preview flows guarded by Next.js draft mode —
+   * token. Only ever use from preview flows guarded by Next.js draft mode.
    * drafts must never reach public pages.
    */
   draftMode?: boolean

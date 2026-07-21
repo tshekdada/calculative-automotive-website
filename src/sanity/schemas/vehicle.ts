@@ -33,7 +33,7 @@ export const vehicle = defineType({
       type: 'slug',
       group: 'identity',
       description:
-        'Immutable after publish — never change it once the vehicle is live. Convention: make-model-bodytype-stocknumber.',
+        'Immutable after publish. Never change it once the vehicle is live. Convention: make-model-bodytype-stocknumber.',
       options: {
         source: (document) =>
           [document.title, document.stockNumber].filter(Boolean).join(' '),
@@ -234,7 +234,7 @@ export const vehicle = defineType({
       type: 'string',
       group: 'specification',
       description:
-        'Public display or masking is a pending client decision — see docs/04-content-confirmation-list.md.',
+        'Public display or masking is a pending client decision. See docs/04-content-confirmation-list.md.',
     }),
     defineField({
       name: 'vin',
@@ -364,7 +364,7 @@ export const vehicle = defineType({
       title: 'Wheelbase (mm)',
       type: 'number',
       group: 'commercial',
-      description: 'Commercial trucks only — leave blank for cars.',
+      description: 'Commercial trucks only. Leave blank for cars.',
       validation: (rule) => rule.min(0),
       hidden: ({ document }) => document?.vehicleSegment !== 'commercial',
     }),
@@ -373,7 +373,7 @@ export const vehicle = defineType({
       title: 'Gross vehicle weight (tonnes)',
       type: 'number',
       group: 'commercial',
-      description: 'Commercial trucks only — leave blank for cars.',
+      description: 'Commercial trucks only. Leave blank for cars.',
       validation: (rule) => rule.min(0),
       hidden: ({ document }) => document?.vehicleSegment !== 'commercial',
     }),
@@ -447,7 +447,7 @@ export const vehicle = defineType({
       options: { list: [{ title: 'GBP (£)', value: 'GBP' }] },
       initialValue: 'GBP',
       description:
-        'GBP only for now — showing indicative EUR/USD prices is a pending client decision.',
+        'GBP only for now. Showing indicative EUR/USD prices is a pending client decision.',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -579,7 +579,7 @@ export const vehicle = defineType({
               title: 'Photo description',
               type: 'string',
               description:
-                'Describe the photo in a few words, e.g. "Front three-quarter view". Required — it helps screen-reader users and search engines.',
+                'Describe the photo in a few words, e.g. "Front three-quarter view". Required for screen-reader users and search engines.',
               validation: (rule) => rule.required(),
             }),
             defineField({
