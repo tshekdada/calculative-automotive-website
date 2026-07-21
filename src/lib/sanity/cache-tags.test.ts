@@ -7,12 +7,15 @@ import {
 } from './cache-tags'
 
 describe('resolveCacheTags', () => {
-  it.each(['vehicle', 'make', 'bodyType'])(
-    'maps %s changes to the vehicle tag',
-    (type) => {
-      expect(resolveCacheTags(type)).toEqual([vehicleCacheTag])
-    },
-  )
+  it.each([
+    'vehicle',
+    'make',
+    'bodyType',
+    'vehicleCategory',
+    'commercialVehicleType',
+  ])('maps %s changes to the vehicle tag', (type) => {
+    expect(resolveCacheTags(type)).toEqual([vehicleCacheTag])
+  })
 
   it.each(['faq', 'faqCategory', 'page', 'siteSettings', 'testimonial'])(
     'maps %s changes to the content tag',

@@ -31,6 +31,32 @@ export const make = defineType({
       ],
     }),
     defineField({
+      name: 'vehicleSegment',
+      title: 'Vehicle segment',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Passenger and light vehicles', value: 'passenger' },
+          { title: 'Commercial vehicles', value: 'commercial' },
+          { title: 'Both', value: 'both' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'active',
+      title: 'Active',
+      type: 'boolean',
+      initialValue: true,
+    }),
+    defineField({
+      name: 'seoDescription',
+      title: 'SEO description',
+      type: 'text',
+      rows: 3,
+      validation: (rule) =>
+        rule.max(160).warning('Keep this under 160 characters.'),
+    }),
+    defineField({
       name: 'order',
       title: 'Sort order',
       type: 'number',
@@ -47,7 +73,7 @@ export const make = defineType({
 
 export const bodyType = defineType({
   name: 'bodyType',
-  title: 'Body type',
+  title: 'Body style',
   type: 'document',
   fields: [
     defineField({
@@ -81,6 +107,57 @@ export const bodyType = defineType({
       type: 'number',
     }),
   ],
+  orderings: [
+    {
+      title: 'Sort order',
+      name: 'orderAsc',
+      by: [{ field: 'order', direction: 'asc' }],
+    },
+  ],
+})
+
+const classificationFields = [
+  defineField({
+    name: 'name',
+    title: 'Name',
+    type: 'string',
+    validation: (rule) => rule.required(),
+  }),
+  defineField({
+    name: 'slug',
+    title: 'Slug',
+    type: 'slug',
+    options: { source: 'name' },
+    validation: (rule) => rule.required(),
+  }),
+  defineField({
+    name: 'description',
+    title: 'Description',
+    type: 'text',
+    rows: 2,
+  }),
+  defineField({ name: 'order', title: 'Sort order', type: 'number' }),
+]
+
+export const vehicleCategory = defineType({
+  name: 'vehicleCategory',
+  title: 'Vehicle category',
+  type: 'document',
+  fields: classificationFields,
+  orderings: [
+    {
+      title: 'Sort order',
+      name: 'orderAsc',
+      by: [{ field: 'order', direction: 'asc' }],
+    },
+  ],
+})
+
+export const commercialVehicleType = defineType({
+  name: 'commercialVehicleType',
+  title: 'Commercial vehicle type',
+  type: 'document',
+  fields: classificationFields,
   orderings: [
     {
       title: 'Sort order',

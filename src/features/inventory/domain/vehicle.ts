@@ -10,15 +10,36 @@ export const vehicleStatuses = [
 
 export type VehicleStatus = (typeof vehicleStatuses)[number]
 
-export const fuelTypes = ['diesel', 'petrol', 'electric', 'hybrid'] as const
+export const fuelTypes = [
+  'diesel',
+  'petrol',
+  'electric',
+  'hybrid',
+  'plugInHybrid',
+  'other',
+] as const
 
 export type FuelType = (typeof fuelTypes)[number]
 
-export const vehicleConditions = ['new', 'used'] as const
+export const vehicleConditions = [
+  'new',
+  'used',
+  'excellent',
+  'veryGood',
+  'good',
+  'fair',
+  'requiresAttention',
+] as const
 
 export type VehicleCondition = (typeof vehicleConditions)[number]
 
-export const transmissions = ['manual', 'automatic', 'semiAutomatic'] as const
+export const transmissions = [
+  'manual',
+  'automatic',
+  'semiAutomatic',
+  'cvt',
+  'other',
+] as const
 
 export type Transmission = (typeof transmissions)[number]
 

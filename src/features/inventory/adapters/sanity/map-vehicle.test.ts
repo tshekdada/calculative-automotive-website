@@ -89,10 +89,10 @@ describe('parseVehicleDocument', () => {
   it('maps extended specification and service fields', () => {
     const vehicle = parseVehicleDocument({
       ...validDocument,
-      fuelType: 'diesel',
+      fuelType: 'plugInHybrid',
       engineSize: '12.7L',
       powerHp: 410,
-      condition: 'used',
+      condition: 'veryGood',
       emissionsClass: 'Euro 6',
       cabType: 'Sleeper cab',
       wheelbaseMm: 3900,
@@ -106,15 +106,32 @@ describe('parseVehicleDocument', () => {
     })
 
     expect(vehicle).toMatchObject({
-      fuelType: 'diesel',
+      fuelType: 'plugInHybrid',
       powerHp: 410,
-      condition: 'used',
+      condition: 'veryGood',
       emissionsClass: 'Euro 6',
       wheelbaseMm: 3900,
       grossVehicleWeightTonnes: 32,
       shortDescription: 'Clean 8x4 tipper, ready for export.',
       exportAvailable: true,
       ukDeliveryAvailable: false,
+    })
+  })
+
+  it('accepts richer classification values from the updated Sanity schema', () => {
+    const vehicle = parseVehicleDocument({
+      ...validDocument,
+      bodyType: 'SUV',
+      transmission: 'cvt',
+      fuelType: 'other',
+      condition: 'requiresAttention',
+    })
+
+    expect(vehicle).toMatchObject({
+      bodyType: 'SUV',
+      transmission: 'cvt',
+      fuelType: 'other',
+      condition: 'requiresAttention',
     })
   })
 

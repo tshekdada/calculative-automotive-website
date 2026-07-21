@@ -43,7 +43,50 @@ export const structure: StructureResolver = (S) =>
                 ),
               S.divider(),
               S.documentTypeListItem('make').title('Makes'),
-              S.documentTypeListItem('bodyType').title('Body types'),
+              S.documentTypeListItem('vehicleCategory').title(
+                'Vehicle categories',
+              ),
+              S.documentTypeListItem('bodyType').title('Body styles'),
+              S.documentTypeListItem('commercialVehicleType').title(
+                'Commercial types',
+              ),
+              S.divider(),
+              S.listItem()
+                .title('Vehicles missing images')
+                .child(
+                  S.documentList()
+                    .title('Vehicles missing images')
+                    .filter('_type == "vehicle" && count(images) == 0')
+                    .apiVersion('2026-07-01'),
+                ),
+              S.listItem()
+                .title('Vehicles missing price')
+                .child(
+                  S.documentList()
+                    .title('Vehicles missing price')
+                    .filter(
+                      '_type == "vehicle" && !defined(price) && priceOnApplication != true',
+                    )
+                    .apiVersion('2026-07-01'),
+                ),
+              S.listItem()
+                .title('Vehicles missing SEO')
+                .child(
+                  S.documentList()
+                    .title('Vehicles missing SEO')
+                    .filter(
+                      '_type == "vehicle" && (!defined(seoTitle) || !defined(seoDescription))',
+                    )
+                    .apiVersion('2026-07-01'),
+                ),
+              S.listItem()
+                .title('Draft vehicles')
+                .child(
+                  S.documentList()
+                    .title('Draft vehicles')
+                    .filter('_type == "vehicle" && _id in path("drafts.**")')
+                    .apiVersion('2026-07-01'),
+                ),
             ]),
         ),
       S.divider(),

@@ -6,6 +6,8 @@ const tagsByDocumentType: Record<string, readonly string[]> = {
   vehicle: [vehicleCacheTag],
   make: [vehicleCacheTag],
   bodyType: [vehicleCacheTag],
+  vehicleCategory: [vehicleCacheTag],
+  commercialVehicleType: [vehicleCacheTag],
   faq: [contentCacheTag],
   faqCategory: [contentCacheTag],
   page: [contentCacheTag],

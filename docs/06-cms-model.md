@@ -126,6 +126,23 @@ Schema changes require migration scripts, preview verification, and a rollback
 plan. Export frequency, retention, restore procedure, dataset ownership, and
 recovery objectives must be agreed before launch.
 
+### Vehicle taxonomy migration
+
+Legacy single-category values should be migrated into the split taxonomy below.
+Commercial stock uses `commercialVehicleType` instead of `bodyType`; passenger
+and light vehicles keep a `bodyType` where the vehicle shape is filterable.
+
+| Existing value   | New category       | New body style     | Commercial type |
+| ---------------- | ------------------ | ------------------ | --------------- |
+| Commercial Truck | Commercial Vehicle |                    | Other           |
+| Luxury Vehicle   | Luxury Vehicle     | Depends on vehicle |                 |
+| Pickup Truck     | Pickup             | Pickup             |                 |
+| Sedan            | Passenger Car      | Sedan              |                 |
+| SUV              | SUV / 4x4          | SUV                |                 |
+| Rigid truck      | Commercial Vehicle |                    | Rigid Truck     |
+| Tipper           | Commercial Vehicle |                    | Tipper          |
+| Tractor unit     | Commercial Vehicle |                    | Tractor Unit    |
+
 ## Resolved modelling decisions
 
 - Status vocabulary is `comingSoon | available | reserved | sold | archived`
