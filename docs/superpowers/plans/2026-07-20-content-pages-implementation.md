@@ -2347,9 +2347,10 @@ test.describe('Sell Your Vehicle page', () => {
   test('serves the page with a stubbed sell form', async ({ page }) => {
     await page.goto('/sell-your-vehicle')
 
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Sell Your Vehicle' }),
-    ).toBeVisible()
+    // The heading falls back to a literal nav-label string only when
+    // `sellHeading` is unset in Sanity; assert structurally (an h1 exists)
+    // rather than on exact text, since live CMS content can supply any string.
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByLabel('Make')).toBeVisible()
     await expect(page.getByLabel('Model')).toBeVisible()
     await expect(
@@ -2800,9 +2801,11 @@ test.describe('Request a Vehicle page', () => {
   test('serves the page with a stubbed request form', async ({ page }) => {
     await page.goto('/request-a-vehicle')
 
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Request a Vehicle' }),
-    ).toBeVisible()
+    // The heading falls back to a literal nav-label string only when
+    // `requestHeading` is unset in Sanity; assert structurally (an h1
+    // exists) rather than on exact text, since live CMS content can supply
+    // any string (see the analogous fix applied to Task 9's e2e spec).
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByLabel('Make')).toBeVisible()
     await expect(page.getByLabel('Budget (GBP)')).toBeVisible()
     await expect(
