@@ -7,7 +7,10 @@ import type { FaqCategory } from '../../domain/faq'
 const faqSchema = z.object({
   question: z.string().min(1),
   answer: portableTextBlocksOnlySchema,
-  anchor: z.string().optional(),
+  anchor: z
+    .string()
+    .nullish()
+    .transform((value) => value ?? undefined),
 })
 
 const faqCategoryDocumentSchema = z.object({

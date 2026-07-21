@@ -35,4 +35,26 @@ describe('parseFaqCategories', () => {
     expect(parseFaqCategories(null)).toEqual([])
     expect(parseFaqCategories(undefined)).toEqual([])
   })
+
+  it('tolerates a FAQ with no anchor set (GROQ returns null, not undefined)', () => {
+    const categories = parseFaqCategories([
+      {
+        title: 'General',
+        faqs: [
+          {
+            question: 'What payment methods do you accept?',
+            answer: [
+              {
+                _type: 'block',
+                children: [{ _type: 'span', text: 'Bank transfer or card.' }],
+              },
+            ],
+            anchor: null,
+          },
+        ],
+      },
+    ])
+
+    expect(categories[0]?.faqs[0]?.anchor).toBeUndefined()
+  })
 })
