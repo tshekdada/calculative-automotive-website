@@ -40,6 +40,9 @@ const settingsDocumentSchema = z.object({
     .nullish()
     .transform((value) => value ?? []),
   sellConfirmationMessage: optionalString,
+  requestHeading: optionalString,
+  requestIntro: portableTextBlocksOnlySchema,
+  requestConfirmationMessage: optionalString,
 })
 
 function toWhatsAppHref(number: string | undefined): string | undefined {
@@ -83,5 +86,8 @@ export function parseSiteSettingsDocument(data: unknown): SiteSettings | null {
     sellProposition: document.sellProposition,
     sellAcceptedTypes: document.sellAcceptedTypes,
     sellConfirmationMessage: document.sellConfirmationMessage,
+    requestHeading: document.requestHeading,
+    requestIntro: document.requestIntro,
+    requestConfirmationMessage: document.requestConfirmationMessage,
   }
 }

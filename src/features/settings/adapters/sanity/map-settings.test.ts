@@ -117,4 +117,37 @@ describe('parseSiteSettingsDocument', () => {
     expect(settings?.sellProposition).toEqual([])
     expect(settings?.sellAcceptedTypes).toEqual([])
   })
+
+  it('maps request-a-vehicle fields when present', () => {
+    const settings = parseSiteSettingsDocument({
+      requestHeading: 'Request a Vehicle',
+      requestIntro: [
+        {
+          _type: 'block',
+          children: [
+            {
+              _type: 'span',
+              text: 'Tell us the make, model, year, and your budget.',
+            },
+          ],
+        },
+      ],
+      requestConfirmationMessage: 'Thanks — we will be in touch shortly.',
+    })
+
+    expect(settings?.requestHeading).toBe('Request a Vehicle')
+    expect(settings?.requestIntro).toHaveLength(1)
+    expect(settings?.requestConfirmationMessage).toBe(
+      'Thanks — we will be in touch shortly.',
+    )
+  })
+
+  it('defaults request-a-vehicle fields to empty when absent', () => {
+    const settings = parseSiteSettingsDocument({
+      businessName: 'Calculative Automotive',
+    })
+
+    expect(settings?.requestHeading).toBeUndefined()
+    expect(settings?.requestIntro).toEqual([])
+  })
 })

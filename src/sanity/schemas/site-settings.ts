@@ -10,6 +10,7 @@ export const siteSettings = defineType({
     { name: 'homepage', title: 'Homepage' },
     { name: 'export', title: 'Export information' },
     { name: 'sell', title: 'Sell your vehicle' },
+    { name: 'requestVehicle', title: 'Request a vehicle' },
     { name: 'seo', title: 'Search (SEO)' },
     { name: 'operations', title: 'Operations' },
   ],
@@ -275,6 +276,54 @@ export const siteSettings = defineType({
       rows: 4,
       group: 'sell',
       description: 'Shown and emailed to the seller after submission.',
+    }),
+    defineField({
+      name: 'requestHeading',
+      title: 'Request page headline',
+      type: 'string',
+      group: 'requestVehicle',
+    }),
+    defineField({
+      name: 'requestIntro',
+      title: 'Request intro',
+      type: 'array',
+      group: 'requestVehicle',
+      of: [
+        {
+          type: 'block',
+          styles: [
+            { title: 'Normal', value: 'normal' },
+            { title: 'Heading 2', value: 'h2' },
+            { title: 'Heading 3', value: 'h3' },
+          ],
+          marks: {
+            annotations: [
+              {
+                type: 'object',
+                name: 'link',
+                fields: [
+                  defineField({
+                    name: 'href',
+                    title: 'URL',
+                    type: 'url',
+                    validation: (rule) => rule.required(),
+                  }),
+                ],
+              },
+            ],
+          },
+        },
+      ],
+      description:
+        'Shown above the form, e.g. "Tell us the make, model, year, and your budget."',
+    }),
+    defineField({
+      name: 'requestConfirmationMessage',
+      title: 'Requester confirmation message',
+      type: 'text',
+      rows: 4,
+      group: 'requestVehicle',
+      description: 'Shown and emailed to the customer after submission.',
     }),
     defineField({
       name: 'defaultSeoTitle',

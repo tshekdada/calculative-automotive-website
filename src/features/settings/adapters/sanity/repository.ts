@@ -26,7 +26,10 @@ export const siteSettingsQuery = defineQuery(
     sellHeading,
     sellProposition,
     sellAcceptedTypes,
-    sellConfirmationMessage
+    sellConfirmationMessage,
+    requestHeading,
+    requestIntro,
+    requestConfirmationMessage
   }`,
 )
 

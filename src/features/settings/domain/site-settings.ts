@@ -30,4 +30,7 @@ export type SiteSettings = Readonly<{
   sellProposition: readonly PortableTextBlock[]
   sellAcceptedTypes: readonly string[]
   sellConfirmationMessage?: string
+  requestHeading?: string
+  requestIntro: readonly PortableTextBlock[]
+  requestConfirmationMessage?: string
 }>
