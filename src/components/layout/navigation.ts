@@ -3,6 +3,7 @@
 // button and the homepage hero CTAs (design spec §5, §7).
 export const primaryNavigation = [
   { href: '/sell-your-vehicle', label: 'Sell Your Vehicle' },
+  { href: '/request-a-vehicle', label: 'Request a Vehicle' },
   { href: '/faqs', label: 'FAQs' },
   { href: '/about-us', label: 'About Us' },
   { href: '/contact-us', label: 'Contact Us' },
