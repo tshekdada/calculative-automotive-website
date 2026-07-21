@@ -228,17 +228,17 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      <Section className="home-reveal bg-navy-900 text-white">
+      <Section className="home-reveal bg-grey-50">
         <Container>
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
-              <p className="text-sm font-semibold tracking-[0.2em] text-white/70 uppercase">
+              <p className="text-navy-600 text-sm font-semibold tracking-[0.2em] uppercase">
                 How it works
               </p>
               <h2 className="mt-3 text-3xl font-bold">
                 A simple route from enquiry to export.
               </h2>
-              <p className="mt-4 text-white/75">
+              <p className="mt-4 text-slate-600">
                 Buyers should never feel lost in the process. This gives them a
                 clear idea of what happens next before they contact the business.
               </p>
@@ -247,13 +247,15 @@ export default async function HomePage() {
               {processSteps.map((step, index) => (
                 <li
                   key={step.title}
-                  className="border border-white/15 bg-white/8 p-5"
+                  className="border border-slate-200 bg-white p-5 shadow-sm"
                 >
-                  <span className="text-amber-500 text-sm font-bold">
+                  <span className="text-navy-600 text-sm font-bold">
                     {index + 1}
                   </span>
-                  <h3 className="mt-3 text-xl font-bold">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/75">
+                  <h3 className="text-navy-900 mt-3 text-xl font-bold">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
                     {step.body}
                   </p>
                 </li>
